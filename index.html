@@ -464,9 +464,8 @@ h1 .it{font-family:inherit;font-style:normal;font-weight:600;color:var(--mut2)}
 .fch button{flex-shrink:0;height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;transition:all .2s}
 .fch button.on{background:var(--ink);color:#fff}
 .shelf{position:relative;margin:0 -20px}
-.shelf .hs{margin:0;padding:8px 26px 0;align-items:flex-end;gap:12px;scroll-padding:0 26px}
-.shelf .cv{width:112px;border-radius:2px 5px 0 0;box-shadow:0 -1px 2px rgba(0,0,0,.08),0 0 14px rgba(0,0,0,.12)}
-.shelf::after{content:"";display:block;position:relative;height:12px;margin:0 12px;border-radius:3px 3px 10px 10px;background:linear-gradient(180deg,#FFFFFF,#ECECE9);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(17,17,17,.05),0 12px 18px -6px rgba(17,17,17,.18);pointer-events:none}
+.shelf .hs{margin:0;padding:6px 20px 22px;align-items:flex-end;gap:12px;scroll-padding:0 20px}
+.shelf .cv{width:118px;box-shadow:0 1px 2px rgba(0,0,0,.14),0 10px 18px rgba(0,0,0,.14)}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:20px}
 .tgrid b{display:block;font-size:15px;font-weight:500;margin-top:12px}.tgrid span{font-size:13px;color:var(--mut)}
 /* экран шаблона */
@@ -598,6 +597,13 @@ h1 .it{font-family:inherit;font-style:normal;font-weight:600;color:var(--mut2)}
 .tray{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .tray div{aspect-ratio:1;border-radius:12px;background:center/cover var(--soft);cursor:pointer;position:relative;transition:transform .15s}.tray div:active{transform:scale(.92)}
 .tray div.used::after{content:"";position:absolute;right:5px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:0 0 0 1.5px #fff}
+.apgw{margin:0 -20px;background:var(--soft);padding:22px 0 12px;background-image:radial-gradient(rgba(17,17,17,.07) 1px,transparent 1px);background-size:12px 12px;--g:0;--b:1;--c:1;--s:1}
+.apgw.rt{--b:1.07;--c:1.1;--s:1.25}.apgw.bw{--g:1}
+.apgw .pp i,.apgw .pp.f,.apgw .cv .ph{filter:grayscale(var(--g)) brightness(var(--b)) contrast(var(--c)) saturate(var(--s))}
+.apg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.apg::-webkit-scrollbar{display:none}
+.apg>div{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:0 20px 14px;height:262px}
+.apg .spread{width:100%;margin:0}.apg .cv{height:232px;width:auto;transform:rotate(-3deg);box-shadow:0 2px 4px rgba(0,0,0,.18),0 22px 40px rgba(0,0,0,.22)}
+.apgw .bnav{margin:0 20px}
 </style>
 </head>
 <body>
@@ -863,14 +869,16 @@ function drawAlbums(){const list=ALBUMS.filter(a=>filt==="all"||(filt==="work"?a
  $("agrid").innerHTML=`<div class="ag new" onclick="openFlow()"><div class="c"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></div><b>Новый альбом</b><span>за 4 шага</span></div>`+list.map(a=>`<div class="ag" onclick="openAlbum(${a.id})"><div class="c" style="background-image:url(${IMG(a.photos[0])})"></div><b>${a.title}</b><span>${statusText(a)} · ${a.when}</span></div>`).join("")}
 
 /* ---------- экран альбома ---------- */
-function openAlbum(id){sheetFade(false);const a=ALBUMS.find(x=>x.id===id);let body="";
+function albumSpreads(a){if(a.sp)return a.sp;const ph=a.photos.map(IMG),q=ph.slice(1).concat(ph[0]),n=PER[a.lay||"air"],o=[];for(let i=0;i<q.length;i+=n){const c=q.slice(i,i+n);while(c.length<n)c.push(null);o.push({lay:a.lay||"air",ph:c,cap:a.title})}return o}
+function openAlbum(id){sheetFade(false);const a=ALBUMS.find(x=>x.id===id),_sp=albumSpreads(a);let body="";
  if(a.status==="draft")body=`<div class="track"><div style="display:flex;justify-content:space-between;font-weight:500"><span>Собрано</span><span>${a.pct}%</span></div><div class="bar3" style="height:6px;margin-top:10px"><i style="width:${a.pct}%"></i></div><p class="sub" style="margin-top:10px;font-size:14px">Осталось выбрать альбом и доставку</p></div><button class="pill" style="width:100%;margin-top:12px;height:54px" onclick="continueDraft(${a.id})">Продолжить сборку</button>`;
  else{const s=a.status==="done"?STAGES.length-1:a.stage;
   body=`<div class="track">${STAGES.map((n,i)=>`<div class="st ${i<s?"done":i===s?"cur":"later"}"><i>${i<=s?CHK("#fff"):""}</i><div><b>${n}</b>${i===s?`<span>${a.status==="done"?a.when:"сейчас"}</span>`:""}</div></div>`).join("")}</div>`+(a.status==="done"?`<button class="pill" style="width:100%;margin-top:12px;height:54px" onclick="toast('Копия добавлена в заказ')">Заказать ещё копию</button>`:"")}
  $("dscroll").innerHTML=`<div class="dhero" style="background-image:url(${IMG(a.photos[0])})"></div>
  <div class="dtop"><button class="cbtn" onclick="closeSheet('detail')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button class="pill light" style="height:42px;padding:0 16px;font-size:15px" onclick="share()">Поделиться</button></div>
  <div class="dtitle"><h1>${a.title.replace(/^(\S+)/,'<span class="it">$1</span>')}</h1><div class="meta">${a.book}${a.no?` · заказ № ${a.no}`:""} · ${a.when}</div></div>
- ${body}<div class="sec"><b>Все фото</b><span>${a.photos.length}</span></div><div class="grid">${a.photos.map((p,i)=>`<div style="background-image:url(${IMG(p)});animation-delay:${i*40}ms"></div>`).join("")}</div><div style="height:60px"></div>`;
+ ${body}<div class="sec"><b>Развороты</b><span>${_sp.length*2} стр. в макете</span></div><div class="apgw ${a.rt!==false?"rt":""} ${a.bw?"bw":""}"><div class="apg" id="apg"><div>${cv({style:a.cvs||"day",c:a.c},{title:a.title,photo:IMG(a.cov||a.photos[0]),date:a.date||""})}</div>${_sp.map(x=>{const h=pageHTML(x);return `<div><div class="spread">${h.L}${h.R}</div></div>`}).join("")}</div><div class="bnav"><button id="aprev" aria-label="Назад">‹</button><span id="acnt">Обложка</span><button id="anext" aria-label="Листать">›</button></div></div>${a.status==="work"&&a.stage<2?`<p class="sub" style="font-size:13px;margin-top:10px">Макет уходит в печать таким. Поменять развороты можно на шаге «Вот ваш альбом» до оплаты.</p>`:""}<div class="sec"><b>Все фото</b><span>${a.photos.length}</span></div><div class="grid">${a.photos.map((p,i)=>`<div style="background-image:url(${IMG(p)});animation-delay:${i*40}ms"></div>`).join("")}</div><div style="height:60px"></div>`;
+ {const g=$("apg"),n=_sp.length,upd=()=>{const i=Math.round(g.scrollLeft/g.clientWidth);$("acnt").textContent=i?`Разворот ${i} из ${n}`:"Обложка";$("aprev").disabled=i<=0;$("anext").disabled=i>=n};g.onscroll=upd;upd();$("aprev").onclick=()=>g.scrollBy({left:-g.clientWidth,behavior:"smooth"});$("anext").onclick=()=>g.scrollBy({left:g.clientWidth,behavior:"smooth"})}
  $("dscroll").scrollTop=0;$("detail").classList.add("open")}
 function closeSheet(id){$(id).classList.remove("open")}
 
@@ -921,7 +929,7 @@ function pay(){const c=calc();const d=new Date();d.setDate(d.getDate()+3+(S.deli
  const when="будет "+d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"});const no=String(48300+Math.floor(Math.random()*600)).replace(/(\d\d)(\d{3})/,"$1 $2");
  let a=S.draft&&ALBUMS.find(x=>x.id===S.draft);
  if(!a){a={id:Date.now(),title:S.title};ALBUMS.unshift(a)}
- Object.assign(a,{status:"work",stage:0,book:`${c.B.name} ${S.fmt}`,no,when,photos:S.photos.slice(),cvs:curTpl().style,bw:S.bw,c:curTpl().c,date:new Date().toLocaleDateString("ru-RU",{month:"2-digit",year:"numeric"})});
+ Object.assign(a,{status:"work",stage:0,book:`${c.B.name} ${S.fmt}`,no,when,photos:S.photos.slice(),cvs:curTpl().style,bw:S.bw,rt:S.rt,lay:S.lay,cov:S.cov,sp:S.sp?JSON.parse(JSON.stringify(S.sp)):null,c:curTpl().c,date:new Date().toLocaleDateString("ru-RU",{month:"2-digit",year:"numeric"})});
  setPik(PIK-c.pkUsed);drawHome();
  $("done").innerHTML=`<div class="ring"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>Заказ <span class="it">оформлен</span></h1><div class="sub">№ ${no} · оплачено ${byn(c.total)} · ${when}</div>${cv({...curTpl(),bw:S.bw},cvOpts())}<button class="pill" id="doneGo">Следить за заказом</button><button class="demo" id="doneHome">На главную</button>`;
  $("done").classList.add("on");
