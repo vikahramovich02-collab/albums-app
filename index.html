@@ -750,6 +750,26 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .pn .lay.sel svg{box-shadow:0 0 0 2px var(--ink);background:#fff}.pn .lay.sel svg rect.p{fill:var(--soft)}.pn .lay.sel svg rect.f{fill:var(--ink)}
 #layAll{display:flex;width:100%;height:44px;margin-top:14px;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
 .pn .cvpick .cv.on{outline:2px solid var(--ink);outline-offset:3px}
+/* уведомления и поддержка */
+.hbtn.r{justify-self:end;margin:0 -8px 0 0;position:relative}.hbtn.r u{position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:#E5332A;box-shadow:0 0 0 2px #fff}
+.hbtn.r.seen u{display:none}
+#inbox .ihd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(var(--st) + 10px) 20px 8px}#inbox .ihd b{font-size:17px;font-weight:700}
+.itabs{display:flex;border-bottom:1px solid var(--line);padding:0 20px}
+.itabs button{flex:1;height:44px;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--mut2);cursor:pointer;box-shadow:inset 0 -2px 0 transparent;transition:all .2s}
+.itabs button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.ibody{flex:1;position:relative;overflow:hidden}
+.ipane{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:8px 20px 30px;display:none}.ipane.on{display:block}
+.nt{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;animation:pop .4s cubic-bezier(.2,.8,.2,1) both}
+.nt i{width:48px;height:48px;border-radius:12px;background:center/cover var(--soft);flex-shrink:0}
+.nt div{flex:1;min-width:0;font-size:14px;line-height:1.35}.nt div b{font-weight:600}.nt div span{display:block;color:var(--mut);font-size:13px;margin-top:1px}
+.nt em{width:8px;height:8px;border-radius:50%;background:var(--ac);flex-shrink:0}.nt.rd em{visibility:hidden}
+.ipane.chat{display:none;flex-direction:column;padding:0}.ipane.chat.on{display:flex}
+.msgs{flex:1;overflow-y:auto;scrollbar-width:none;padding:14px 20px 8px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:78%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.35;background:var(--soft);align-self:flex-start;animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
+.msg.me{align-self:flex-end;background:var(--ink);color:#fff}
+.qk{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 20px}.qk button{flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px var(--soft2);background:none;font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
+.send{display:flex;gap:8px;padding:8px 16px calc(var(--sb) + 14px)}.send input{flex:1;min-width:0;height:46px;border-radius:999px;border:0;background:var(--soft);padding:0 18px;font:inherit;font-size:15px;outline:0;color:var(--ink)}
+.send button{width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -767,7 +787,7 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 
   <!-- ===== ГЛАВНАЯ ===== -->
   <div class="tab scroll on" data-t="home">
-   <div class="hrow h3"><button class="hbtn" onclick="tab('me')" aria-label="Настройки"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><div class="logo">pic<span class="it">Pac</span></div><button class="piks" data-pk onclick="tab('me')"><span class="pkn">350</span><span class="coin"><i>P</i></span></button></div>
+   <div class="hrow h3"><button class="hbtn" onclick="tab('me')" aria-label="Настройки"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><div class="logo">pic<span class="it">Pac</span></div><button class="hbtn r" id="bell" onclick="openInbox()" aria-label="Уведомления"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><u></u></button></div>
    <div class="st-row" id="stories"></div>
    <div id="nowBox"></div>
    <div class="sec"><b>Мои альбомы</b><span onclick="tab('albums')"><span id="acount"></span> ›</span></div>
@@ -840,6 +860,13 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
     <div class="ob"><div class="obv"><div class="o3"><span class="coin"><i>P</i></span><span class="tagp">Пики — бонусы picPac</span></div></div><h1>Пики <span class="it">за друзей</span></h1><p>Приглашайте друзей и оплачивайте пиками до 30% альбома.</p></div>
    </div>
    <div class="obf"><div class="obd" id="obd"><i class="on"></i><i></i><i></i><i></i></div><button class="pill" id="obNext">Дальше</button></div>
+  </div>
+  <div class="sheet" id="inbox">
+   <div class="ihd"><button class="cbtn" onclick="closeSheet('inbox')" aria-label="Назад" style="box-shadow:none;background:var(--soft)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><b>Сообщения</b><span></span></div>
+   <div class="itabs" id="itabs"><button class="on" data-p="nt">Уведомления</button><button data-p="chat">Поддержка</button></div>
+   <div class="ibody"><div class="ipane on" id="ntList"></div>
+    <div class="ipane chat" id="chat"><div class="msgs" id="msgs"></div><div class="qk" id="qk"><button>Где мой заказ?</button><button>Поменять фото в заказе</button><button>Как списать пики?</button><button>Доставка и сроки</button></div>
+     <div class="send"><input id="msgIn" placeholder="Напишите нам" maxlength="200"><button id="msgGo" aria-label="Отправить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div></div>
   </div>
   <div class="sheet" id="flow">
    <div class="ftop">
@@ -946,6 +973,13 @@ const CHK=c=>`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke
 function statusText(a){return a.status==="draft"?`Собрано ${a.pct}%`:a.status==="work"?STAGES[a.stage]:"Готов"}
 function setPik(n){PIK=n;document.querySelectorAll(".pkn").forEach(e=>e.textContent=n);$("pkByn").textContent=(n*PIK_VALUE).toFixed(2).replace(".",",");document.querySelectorAll("[data-pk]").forEach(b=>{b.classList.add("bump");setTimeout(()=>b.classList.remove("bump"),260)})}
 function toast(t){$("toast").innerHTML=t;$("toast").classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.remove("on"),2200)}
+const CHAT=[["Здравствуйте! Это поддержка picPac. Напишите вопрос или выберите тему ниже.",0]];let ntRead=false;
+function drawInbox(){$("ntList").innerHTML=ALBUMS.map((a,i)=>{const st=a.status,Q=a.title.includes("«")?a.title:`«${a.title}»`,t=st==="done"?`<b>${Q}</b> готов и получен`:st==="work"?`<b>${Q}</b>: ${STAGES[a.stage].toLowerCase()}`:`<b>${Q}</b> ждёт: собрано ${a.pct}%`,sub=st==="draft"?"Продолжите, осталось немного":`${a.no?"Заказ № "+a.no+" · ":""}${a.when}`;
+  return `<div class="nt ${ntRead||st==="done"?"rd":""}" style="animation-delay:${i*50}ms" onclick="closeSheet('inbox');setTimeout(()=>openAlbum(${a.id}),350)"><i style="background-image:url(${IMG(a.photos[0])})"></i><div>${t}<span>${sub}</span></div><em></em></div>`}).join("")+`<div class="nt rd" onclick="closeSheet('inbox');tab('me')"><i style="display:grid;place-items:center"><span class="coin" style="width:30px;height:30px"><i style="font-size:21px;background:none;width:auto;height:auto">P</i></span></i><div><b>${PIK} пиков</b> на счету<span>Можно оплатить до 30% альбома</span></div><em></em></div>`;
+ $("msgs").innerHTML=CHAT.map(([t,me])=>`<div class="msg ${me?"me":""}">${esc(t)}</div>`).join("");$("msgs").scrollTop=1e6}
+function openInbox(p){drawInbox();inTab(p||"nt");$("inbox").classList.add("open");setTimeout(()=>{ntRead=true;$("bell").classList.add("seen")},600)}
+function inTab(p){[...$("itabs").children].forEach(b=>b.classList.toggle("on",b.dataset.p===p));$("ntList").classList.toggle("on",p==="nt");$("chat").classList.toggle("on",p==="chat");if(p==="chat")$("msgs").scrollTop=1e6}
+function sendMsg(t){t=t.trim();if(!t)return;CHAT.push([t,1]);$("msgIn").value="";drawInbox();setTimeout(()=>{CHAT.push(["Передали оператору. Ответ придёт сюда и в уведомления.",0]);drawInbox()},900)}
 function share(){toast("Ссылка-приглашение скопирована")}
 
 /* ---------- шаблоны ---------- */
@@ -1226,6 +1260,7 @@ function go(n){SEL.clear();$("toast").classList.remove("on");const cur=document.
  if(n===1)drawStack();if(n===2)drawLayout();if(n===3)drawBooks();sync()}
 function next(){if(S.step===1&&SEL.size){delSel();return}if(S.step===3){pay();return}if(S.step===2&&S.title.length<2){S.title="Мой альбом";$("title").value=S.title}go(S.step+1)}
 $("cta").onclick=next;$("back").onclick=()=>S.step===0?closeSheet("flow"):go(S.step-1);
+$("itabs").onclick=e=>{const b=e.target.closest("button");if(b)inTab(b.dataset.p)};$("qk").onclick=e=>{const b=e.target.closest("button");if(b)sendMsg(b.textContent)};$("msgGo").onclick=()=>sendMsg($("msgIn").value);$("msgIn").onkeydown=e=>{if(e.key==="Enter")sendMsg($("msgIn").value)};
 drawHome();sync();
 </script>
 </body>
