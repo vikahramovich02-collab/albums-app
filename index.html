@@ -618,6 +618,23 @@ h1 .it{font-family:inherit;font-style:normal;font-weight:600;color:var(--mut2)}
 .fsp small,.fcv small{display:block;text-align:center;font-size:12px;color:var(--mut);margin-top:10px}
 .pp.emp2{background:var(--soft);display:grid;place-items:center;color:var(--mut2);font-size:12px;padding:0}
 .fsum{font-size:14px;color:var(--mut);margin:0 0 14px}
+.oA{position:relative;width:300px;height:300px}
+.oA .cv{position:absolute;left:50%;top:50%;width:122px;margin:-81px 0 0 -61px;transform:var(--t);box-shadow:0 2px 4px rgba(0,0,0,.18),0 20px 36px rgba(0,0,0,.2)}
+.oA .cv:nth-child(1){--t:translate(-92px,-34px) rotate(-11deg)}.oA .cv:nth-child(2){--t:translate(86px,-46px) rotate(9deg)}.oA .cv:nth-child(3){--t:translate(-44px,58px) rotate(5deg)}.oA .cv:nth-child(4){--t:translate(60px,48px) rotate(-6deg);z-index:2}
+.ob.in .oA .cv{animation:cvin .9s cubic-bezier(.2,1,.3,1) both}.ob.in .oA .cv:nth-child(2){animation-delay:.12s}.ob.in .oA .cv:nth-child(3){animation-delay:.24s}.ob.in .oA .cv:nth-child(4){animation-delay:.36s}
+@keyframes cvin{from{opacity:0;transform:translateY(90px) scale(.7) rotate(0deg)}to{opacity:1;transform:var(--t)}}
+.o2 .tagp.t1{left:-6px;top:-22px}.o2 .tagp.t2{right:-4px;top:150px;left:auto;bottom:auto}
+.o2 .pp.one i{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.o2 .tr{display:flex;gap:7px;justify-content:center;margin-top:34px}.o2 .tr i{width:46px;height:46px;border-radius:12px;background:center/cover;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.o2 .tr i.s{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.ob.in .o2 .tr i{animation:rv .5s .9s cubic-bezier(.2,.8,.2,1) both}.ob.in .o2 .tr i:nth-child(2){animation-delay:1s}.ob.in .o2 .tr i:nth-child(3){animation-delay:1.1s}.ob.in .o2 .tr i:nth-child(4){animation-delay:1.2s}
+.oC{position:relative;width:236px;height:300px;border-radius:26px;overflow:hidden;box-shadow:0 24px 44px rgba(0,0,0,.2)}
+.oC div{position:absolute;inset:0;background:center/cover}
+.oC .bf{filter:saturate(.55) brightness(.86) contrast(.88)}
+.oC .af{clip-path:inset(0 0 0 100%)}.oC b{position:absolute;top:0;bottom:0;left:100%;width:2px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.3)}
+.ob.in .oC .af{animation:wipe 3.2s .4s cubic-bezier(.6,0,.3,1) infinite alternate}.ob.in .oC b{animation:wipeL 3.2s .4s cubic-bezier(.6,0,.3,1) infinite alternate}
+@keyframes wipe{0%,12%{clip-path:inset(0 0 0 100%)}88%,100%{clip-path:inset(0 0 0 0)}}@keyframes wipeL{0%,12%{left:100%}88%,100%{left:0}}
+.oC span{position:absolute;bottom:12px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.9)}.oC .l1{left:12px}.oC .l2{right:12px}
 </style>
 </head>
 <body>
@@ -706,11 +723,12 @@ h1 .it{font-family:inherit;font-style:normal;font-weight:600;color:var(--mut2)}
   <div class="onb off" id="onb">
    <button class="skip" id="obSkip">Пропустить</button>
    <div class="obs" id="obs">
-    <div class="ob"><div class="obv"><div class="o1" id="o1"></div></div><h1>Фото из телефона <span class="it">в настоящий альбом</span></h1><p>Выберите снимки, остальное соберём сами: порядок, раскладку и обложку.</p></div>
-    <div class="ob"><div class="obv"><div class="o2" id="o2"></div></div><h1>Сначала смотрите, <span class="it">потом платите</span></h1><p>Листайте готовый альбом со своими фото. Авторетушь подтянет свет и резкость.</p></div>
+    <div class="ob"><div class="obv"><div class="oA" id="oA"></div></div><h1>Любой альбом <span class="it">за пару минут</span></h1><p>Свадебный, школьный, семейный, из путешествия. Начните с повода или с готового шаблона.</p></div>
+    <div class="ob"><div class="obv"><div class="o2" id="o2"></div></div><h1>Собирается сам, <span class="it">правите как хотите</span></h1><p>Альбом сразу готов с вашими фото. Меняйте снимки, раскладку и подписи на любом развороте.</p></div>
+    <div class="ob"><div class="obv"><div class="oC" id="oC"></div></div><h1>Фото станут <span class="it">лучше</span></h1><p>Авторетушь подтянет свет, цвет и резкость. И покажем, какие снимки маловаты для печати.</p></div>
     <div class="ob"><div class="obv"><div class="o3"><span class="coin"><i>P</i></span><span class="tagp">Пики — бонусы picPac</span></div></div><h1>Пики <span class="it">за друзей</span></h1><p>Приглашайте друзей и оплачивайте пиками до 30% альбома.</p></div>
    </div>
-   <div class="obf"><div class="obd" id="obd"><i class="on"></i><i></i><i></i></div><button class="pill" id="obNext">Дальше</button></div>
+   <div class="obf"><div class="obd" id="obd"><i class="on"></i><i></i><i></i><i></i></div><button class="pill" id="obNext">Дальше</button></div>
   </div>
   <div class="sheet" id="flow">
    <div class="ftop">
@@ -1041,15 +1059,16 @@ function fly(src,dst){if(!src||!dst)return;const P=$("phone").getBoundingClientR
  g.animate([{left:a.left-P.left+"px",top:a.top-P.top+"px",width:a.width+"px",transform:"rotate(0deg)"},{left:L+"px",top:T+"px",width:w+"px",transform:"rotate(-3deg)"}],{duration:560,easing:"cubic-bezier(.3,.9,.3,1)",fill:"forwards"}).onfinish=()=>{dst.style.visibility="";g.remove()}}
 
 /* ---------- знакомство ---------- */
-$("o1").innerHTML=["grad-girl","sea","newyear"].map(p=>`<img src="${IMG(p)}" alt="">`).join("")+cv({style:"day"},{title:"Наш год",photo:IMG("dacha"),date:"2026"});
-$("o2").innerHTML=`<div class="spread"><div class="pp f" ${bg(IMG("wedding-field"))}></div><div class="pp one"><i ${bg(IMG("peonies"))}></i></div></div><span class="tagp">${CHK("#111")} Авторетушь</span><span class="tagp">${CHK("#111")} Раскладка готова</span>`;
+$("oA").innerHTML=["w1","f1","t1","s2"].map(id=>cv(TPL.find(t=>t.id===id))).join("");
+$("o2").innerHTML=`<div class="spread"><div class="pp f" ${bg(IMG("wedding-field"))}></div><div class="pp one"><i ${bg(IMG("peonies"))}></i></div></div><span class="tagp t1">${CHK("#111")} Раскладка готова</span><span class="tagp t2">Меняйте фото</span><div class="tr"><i ${bg(IMG("couple"))}></i><i class="s" ${bg(IMG("peonies"))}></i><i ${bg(IMG("grad-girl"))}></i><i ${bg(IMG("sea"))}></i></div>`;
+$("oC").innerHTML=`<div class="bf" ${bg(IMG("grad-girl"))}></div><div class="af" ${bg(IMG("grad-girl"))}></div><b></b><span class="l1">До</span><span class="l2">После</span>`;
 let obI=0;
-function obSet(i){obI=i;[...$("obd").children].forEach((d,k)=>d.classList.toggle("on",k===i));[...$("obs").children].forEach((o,k)=>o.classList.toggle("in",k===i));$("obNext").textContent=i===2?"Собрать альбом":"Дальше"}
+function obSet(i){obI=i;[...$("obd").children].forEach((d,k)=>d.classList.toggle("on",k===i));[...$("obs").children].forEach((o,k)=>o.classList.toggle("in",k===i));$("obNext").textContent=i===3?"Собрать альбом":"Дальше"}
 $("obs").onscroll=()=>{const i=Math.round($("obs").scrollLeft/$("obs").clientWidth);if(i!==obI)obSet(i)};
 function hideOnb(){$("onb").classList.add("off");try{localStorage.setItem("pp_onb","1")}catch(e){}}
 function showOnb(){$("obs").scrollLeft=0;obSet(-1);$("onb").classList.remove("off");setTimeout(()=>obSet(0),60)}
 $("obSkip").onclick=hideOnb;
-$("obNext").onclick=()=>{if(obI>=2){hideOnb();setTimeout(()=>openFlow(),250)}else $("obs").scrollTo({left:$("obs").clientWidth*(obI+1),behavior:"smooth"})};
+$("obNext").onclick=()=>{if(obI>=3){hideOnb();setTimeout(()=>openFlow(),250)}else $("obs").scrollTo({left:$("obs").clientWidth*(obI+1),behavior:"smooth"})};
 {let seen=false;try{seen=!!localStorage.getItem("pp_onb")}catch(e){}if(!seen)showOnb()}
 function canNext(){return[()=>$("title").value.trim().length>1,()=>S.photos.length>=1,()=>true,()=>true,()=>true][S.step]()}
 function sync(){S.title=$("title").value.trim();
