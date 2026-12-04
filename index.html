@@ -817,6 +817,12 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .tar.sel{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .tar .tag{background:var(--soft)}
 .pn .rows,.pn .rows.pkrow{background:var(--soft);box-shadow:none}
+.scr[data-s="2"] .bookv{position:relative;overflow:hidden}
+.scr[data-s="2"] .bstage{margin:auto 0;touch-action:none;transform-origin:center}
+.scr[data-s="2"].up .bstage{margin:0}
+.scr[data-s="2"] .bnav{position:relative;z-index:6}
+#zchip{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:6;height:32px;padding:0 14px;border:0;border-radius:999px;background:rgba(18,21,27,.72);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.selbox{border-width:calc(2px*var(--iz,1))}.selbox i{scale:var(--iz,1)}
 </style>
 </head>
 <body>
@@ -950,7 +956,7 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
     </section>
     <section class="scr" data-s="2">
      <div class="bookv"><div class="bstage rt" id="bstage"></div>
-      <div class="bnav"><button id="bprev" aria-label="Назад">‹</button><span id="bcount"></span><button id="bnext" aria-label="Листать">›</button></div></div>
+      <div class="bnav"><button id="bprev" aria-label="Назад">‹</button><span id="bcount"></span><button id="bnext" aria-label="Листать">›</button></div><button id="zchip" style="display:none" onclick="zReset(true)"></button></div>
      <div class="pstrip" id="pstrip"></div>
      <div class="edock">
       <div class="panel" id="panel"><div class="phd"><b id="pnT"></b><button id="pnX" aria-label="Готово"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
@@ -1218,8 +1224,8 @@ function showBook(noan){const st=$("bstage");st.classList.toggle("rt",S.rt);st.c
  if(BI>0)st.querySelectorAll("[data-k]").forEach(e=>e.classList.toggle("sel",+e.dataset.k===EK));
  $("bcount").textContent=BI===0?"Обложка":`Разворот ${BI} из ${BSP.length}`;$("bprev").disabled=BI===0;$("bnext").disabled=BI>=BSP.length;drawStrip();drawPanel();drawSel()}
 function drawSel(){const st=$("bstage");let el=null;if(OBT==="ftx")el=st.querySelector(`[data-ft="${FID}"]`);else if(OBT==="txt")el=st.querySelector(BI===0?'[data-o="t"]':"p b");else if(OBT==="ph")el=BI===0?st.querySelector(".cv .ph"):st.querySelector(`[data-k="${EK}"]`);
- if(!el)return;const r=el.getBoundingClientRect(),R=st.getBoundingClientRect(),d=document.createElement("div");d.className="selbox";d.style.cssText=`left:${r.left-R.left-4}px;top:${r.top-R.top-4}px;width:${r.width+8}px;height:${r.height+8}px`;d.innerHTML="<i></i><i></i><i></i><i></i>";st.appendChild(d)}
-function flipTo(n){if(flipping||n<0||n>BSP.length||n===BI)return;const st=$("bstage"),dir=n>BI?1:-1,old=BI;EK=null;OBT=null;FID=null;
+ if(!el)return;const r=el.getBoundingClientRect(),R=st.getBoundingClientRect(),d=document.createElement("div");d.className="selbox";const z=Z.z;d.style.cssText=`left:${(r.left-R.left)/z-4}px;top:${(r.top-R.top)/z-4}px;width:${r.width/z+8}px;height:${r.height/z+8}px`;d.innerHTML="<i></i><i></i><i></i><i></i>";st.appendChild(d)}
+function flipTo(n){if(flipping||n<0||n>BSP.length||n===BI)return;const st=$("bstage"),dir=n>BI?1:-1,old=BI;EK=null;OBT=null;FID=null;zReset();
  if(old===0||n===0){flipping=true;st.classList.add("sw");setTimeout(()=>{BI=n;showBook();st.classList.remove("sw");flipping=false},240);return}
  flipping=true;const A=BSP[old-1],B=BSP[n-1];BI=n;showBook(true);const sp=st.querySelector(".spread");
  const stat=document.createElement("div");stat.className="fstat "+(dir>0?"l":"r");stat.innerHTML=dir>0?A.L:A.R;
@@ -1268,12 +1274,22 @@ $("pnX").onclick=()=>{PAN=null;if(!OBT)EK=null;showBook(true)};
 $("pstrip").onclick=e=>{const b=e.target.closest(".pt");if(b)flipTo(+b.dataset.i)};
 $("useRt").onclick=()=>{S.rt=!S.rt;drawLayout(true)};$("useBw").onclick=()=>{S.bw=!S.bw;drawLayout(true)};
 $("bprev").onclick=()=>flipTo(BI-1);$("bnext").onclick=()=>flipTo(BI+1);
+const Z={z:1,x:0,y:0};let ZB=false;
+function zApply(an){const st=$("bstage");st.style.transition=an?"transform .25s":"none";st.style.transform=Z.z===1&&!Z.x&&!Z.y?"":`translate(${Z.x}px,${Z.y}px) scale(${Z.z})`;st.style.setProperty("--iz",1/Z.z);const c=$("zchip");c.style.display=Z.z>1.02?"":"none";c.textContent=Math.round(Z.z*100)+"% · сбросить";if(an)setTimeout(()=>st.style.transition="",260)}
+function zReset(an){if(Z.z===1&&!Z.x&&!Z.y)return;Z.z=1;Z.x=Z.y=0;zApply(an);if(!an)$("bstage").style.transition=""}
+{const st=$("bstage"),P=new Map();let d0=1,z0=1,last=null,ft=false;const cl=()=>{const m=(Z.z-1)*st.offsetWidth/2,n=(Z.z-1)*st.offsetHeight/2;Z.x=Math.max(-m,Math.min(m,Z.x));Z.y=Math.max(-n,Math.min(n,Z.y))};
+ st.addEventListener("pointerdown",e=>{P.set(e.pointerId,e);ft=!!e.target.closest(".ftx");last={x:e.clientX,y:e.clientY};if(P.size===2){const [a,b]=[...P.values()];d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1;z0=Z.z;ZB=true}});
+ st.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,e);
+  if(P.size===2){const [a,b]=[...P.values()];Z.z=Math.max(1,Math.min(3,z0*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/d0));cl();zApply()}
+  else if(P.size===1&&Z.z>1.02&&!ft){const dx=e.clientX-last.x,dy=e.clientY-last.y;if(ZB||Math.hypot(dx,dy)>4){ZB=true;Z.x+=dx;Z.y+=dy;cl();last={x:e.clientX,y:e.clientY};zApply()}}});
+ const up=e=>{P.delete(e.pointerId);if(!P.size){st.style.transition="";setTimeout(()=>ZB=false,0)}};st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
+ st.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();Z.z=Math.max(1,Math.min(3,Z.z*(1-e.deltaY*.01)));cl();zApply();st.style.transition=""},{passive:false})}
 {const st=$("bstage");let x0=null,D=null;
  st.addEventListener("pointerdown",e=>{x0=e.clientX;const f=e.target.closest(".ftx");if(f&&!flipping){D={el:f,id:+f.dataset.ft,x:e.clientX,y:e.clientY,mv:false,box:f.parentNode.getBoundingClientRect()};try{st.setPointerCapture(e.pointerId)}catch(_){}}});
- st.addEventListener("pointermove",e=>{if(!D)return;if(!D.mv&&Math.hypot(e.clientX-D.x,e.clientY-D.y)<5)return;D.mv=true;const q=st.querySelector(".selbox");if(q)q.remove();
+ st.addEventListener("pointermove",e=>{if(!D||ZB)return;if(!D.mv&&Math.hypot(e.clientX-D.x,e.clientY-D.y)<5)return;D.mv=true;const q=st.querySelector(".selbox");if(q)q.remove();
   D.el.style.left=(e.clientX-D.box.left)/D.box.width*100+"%";D.el.style.top=(e.clientY-D.box.top)/D.box.height*100+"%";D.el.parentNode.style.overflow="visible";D.el.parentNode.style.zIndex=4});
  st.addEventListener("pointercancel",()=>{D=null;x0=null});
- st.addEventListener("pointerup",e=>{if(D){const d=D;D=null;x0=null;const o=pgTx().find(t=>t.id===d.id);if(!o)return;
+ st.addEventListener("pointerup",e=>{if(ZB){D=null;x0=null;return}if(D){const d=D;D=null;x0=null;const o=pgTx().find(t=>t.id===d.id);if(!o)return;
    if(d.mv){let box=d.box;if(BI>0){const pg=[...st.querySelectorAll(".spread>.pp")],h=e.clientX<pg[1].getBoundingClientRect().left?0:1;o.h=h;box=pg[h].getBoundingClientRect()}
     const cl=v=>Math.max(6,Math.min(94,v));o.x=cl((e.clientX-box.left)/box.width*100);o.y=cl((e.clientY-box.top)/box.height*100)}
    OBT="ftx";FID=d.id;EK=null;if(PAN!=="txt"&&PAN!=="font"&&PAN!=="size"&&PAN!=="color")PAN=null;drawLayout(true);return}
@@ -1345,7 +1361,7 @@ function sync(){S.title=$("title").value.trim();
  {const sl=S.step===1&&SEL.size>0;document.querySelector(".fbar .cap").classList.toggle("sel",sl);if(sl){$("cta").innerHTML=`Удалить ${SEL.size} фото`;$("cta").disabled=false}}
  document.querySelectorAll("#prog i").forEach((p,i)=>p.classList.toggle("on",i<=S.step));
  $("backIc").setAttribute("d",S.step===0?"M18 6L6 18M6 6l12 12":"M15 18l-6-6 6-6")}
-function go(n){SEL.clear();$("toast").classList.remove("on");const cur=document.querySelector(".scr.on");cur.classList.remove("on");cur.classList.toggle("left",n>S.step);
+function go(n){SEL.clear();zReset();$("toast").classList.remove("on");const cur=document.querySelector(".scr.on");cur.classList.remove("on");cur.classList.toggle("left",n>S.step);
  S.step=n;const nx=document.querySelector(`.scr[data-s="${n}"]`);nx.classList.remove("left");void nx.offsetWidth;nx.classList.add("on");nx.scrollTop=0;
  [...nx.querySelectorAll(".rv")].forEach((c,i)=>{c.style.animation="none";void c.offsetWidth;c.style.animation="";c.style.animationDelay=i*50+"ms"});
  if(n===1)drawStack();if(n===2)drawLayout();if(n===3)drawBooks();sync()}
