@@ -676,6 +676,23 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .sty{flex-direction:row;width:auto;gap:10px;padding:6px 16px 6px 6px;background:var(--soft);border-radius:16px;font-size:15px;font-weight:600;white-space:nowrap}
 .sty i{width:44px;height:44px;border-radius:11px;box-shadow:none;margin:0}
 .sty.add{background:var(--ink);color:#fff}.sty.add i{background:rgba(255,255,255,.14);color:#fff}
+.tab[data-t=tpl]{padding-top:0}
+.phero{position:relative;margin:0 -20px;height:calc(var(--st) + 330px);background:center/cover #222;color:#fff;transition:background-image .35s}
+.phero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.08) 38%,rgba(0,0,0,.62))}
+.phero .fch{position:absolute;left:0;right:0;top:calc(var(--st) + 14px);margin:0;padding:0 20px;gap:22px}
+.phero .fch button,.phero .fch button.on{height:38px;padding:0;border-radius:0;background:none;color:#fff;font-size:17px;font-weight:600;box-shadow:none;opacity:.86}
+.phero .fch button.on{opacity:1;box-shadow:inset 0 -2.5px 0 #fff}
+.phero .pb{position:absolute;left:20px;right:20px;bottom:42px;display:flex;align-items:flex-end;gap:12px}
+.phero .pb div{flex:1;min-width:0}.phero .pb small{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+.phero .pb b{display:block;font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.phero .pb button{flex-shrink:0;height:42px;padding:0 16px;border:0;border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+#tbody{position:relative;margin:-22px -20px 0;padding:6px 6px 0;background:#fff;border-radius:22px 22px 0 0}
+.pins{columns:2;column-gap:6px}
+.pin{break-inside:avoid;margin-bottom:10px;cursor:pointer;transition:transform .18s}.pin:active{transform:scale(.97)}
+.pbx{border-radius:18px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.pbx .cv{width:64%;animation:none}
+.pin b{display:block;font-size:14px;font-weight:600;margin:8px 8px 0}.pin span{display:block;font-size:13px;color:var(--mut);margin:1px 8px 0}
+.pill,.cta,.phero .pb button,.sty{border-radius:999px}.sty i{border-radius:50%}
 </style>
 </head>
 <body>
@@ -717,10 +734,7 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 
   <!-- ===== ШАБЛОНЫ ===== -->
   <div class="tab scroll" data-t="tpl">
-   <div class="hrow"><div class="logo">pic<span class="it">Pac</span></div><button class="piks" data-pk onclick="tab('me')"><span class="pkn">350</span><span class="coin"><i>P</i></span></button></div>
-   <h1 style="margin-top:22px">Шаблоны <span class="it">альбомов</span></h1>
-   <div class="sub">Посмотрите, как собрали другие, и сделайте так же со своими фото.</div>
-   <div class="fch" id="tseg"><button class="on" data-c="all">Все</button><button data-c="Свадебные">Свадебные</button><button data-c="Школьные">Школьные</button><button data-c="Семейные">Семейные</button><button data-c="Путешествия">Путешествия</button></div>
+   <div class="phero" id="phero"><div class="fch" id="tseg"><button class="on" data-c="all">Все</button><button data-c="Свадебные">Свадебные</button><button data-c="Школьные">Школьные</button><button data-c="Семейные">Семейные</button><button data-c="Путешествия">Путешествия</button></div><div class="pb"><div><small>Шаблоны альбомов</small><b id="pht"></b></div><button onclick="openFlow()">Собрать свой</button></div></div>
    <div id="tbody"></div>
    <div class="pad"></div>
   </div>
@@ -906,10 +920,10 @@ function cv(t,o={}){const s=t.style,u=!!o.title,T=o.title||t.t1,D=o.date||t.date
 let tcat="all";
 $("tseg").onclick=e=>{const b=e.target.closest("button");if(!b)return;tcat=b.dataset.c;[...$("tseg").children].forEach(x=>x.classList.toggle("on",x===b));drawTpl()};
 const tclick=t=>cv(t).replace('<div class="cv ',`<div onclick="openTpl('${t.id}')" class="cv `);
-function drawTpl(){
- $("tbody").innerHTML=tcat==="all"?Object.keys(CATPH).map(c=>{const l=TPL.filter(t=>t.cat===c);return `<div class="sec"><b>${c}</b><span>${l.length}</span></div><div class="shelf"><div class="hs">${l.map(tclick).join("")}</div></div>`}).join("")
- :`<div class="tgrid">${TPL.filter(t=>t.cat===tcat).map(t=>`<div>${tclick(t)}<b>${t.t1.replace(/,$/,"")}</b><span>${STYN[t.style]}</span></div>`).join("")}</div>`}
-function openTpl(id){const t=TPL.find(x=>x.id===id),ph=CATPH[t.cat].map(IMG);const _e=window.event&&window.event.target&&window.event.target.closest?window.event.target.closest(".tile,.tgrid>div,.cv"):null,_src=_e?(_e.matches(".cv")?_e:_e.querySelector(".cv")):null;sheetFade(!!_src);
+function drawTpl(){const A=tcat==="all",l=TPL.filter(t=>A||t.cat===tcat),R=["3/4","1/1","4/5","3/4","5/6","1/1"];
+ $("phero").style.backgroundImage=`url(${IMG(A?"sea":CATPH[tcat][0])})`;$("pht").textContent=A?"Все идеи":tcat;
+ $("tbody").innerHTML=`<div class="pins">${l.map((t,i)=>`<div class="pin" onclick="openTpl('${t.id}')"><div class="pbx" style="aspect-ratio:${R[i%6]}">${cv(t)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${A?t.cat+" · ":""}${STYN[t.style]}</span></div>`).join("")}</div>`}
+function openTpl(id){const t=TPL.find(x=>x.id===id),ph=CATPH[t.cat].map(IMG);const _e=window.event&&window.event.target&&window.event.target.closest?window.event.target.closest(".pin,.tile,.tgrid>div,.cv"):null,_src=_e?(_e.matches(".cv")?_e:_e.querySelector(".cv")):null;sheetFade(!!_src);
  $("dscroll").innerHTML=`<div class="thero">${cv(t)}</div>
  <div class="dtop"><button class="cbtn" onclick="closeSheet('detail')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button class="pill light" style="height:42px;padding:0 16px;font-size:15px" onclick="share()">Поделиться</button></div>
  <h1 style="margin-top:22px">${t.t1.replace(/,$/,"")}</h1><div class="sub" style="margin-top:8px">${t.cat} · обложка «${STYN[t.style]}»</div>
