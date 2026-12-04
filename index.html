@@ -851,6 +851,12 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .mk{font-size:13px;color:var(--mut);margin:8px 4px 0}
 .sum s{color:var(--mut2);margin-right:6px}
 .sum div{gap:12px}.sum div span:last-child{white-space:nowrap;flex-shrink:0}
+.grid:not(.sm) div::before{display:none}
+#cnt{color:var(--ac);font-weight:600;cursor:pointer}
+.sacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.sacts button{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border:0;border-radius:14px;background:var(--soft);font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+.sacts button:disabled{opacity:.35}.sacts button.del{color:#D43A3A;grid-column:1/-1;justify-content:center}.sacts svg{flex-shrink:0}
+.scr[data-s="2"].iscv #tools [data-p="pg"],.scr[data-s="2"].isbk #tools [data-p="pg"]{display:none}
 </style>
 </head>
 <body>
@@ -978,7 +984,7 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
       <small>можно сразу много</small></label>
      <div class="rv" style="text-align:center"><button class="demo" id="demo">Взять 12 фото для примера</button></div>
      <div class="sec" id="count" style="display:none"><b>Ваши фото</b><span id="cnt">0</span></div>
-     <div id="selHint" style="display:none">Нажмите на фото, чтобы выбрать и удалить лишние</div>
+     <div id="selHint" style="display:none">Отметьте фото, которые хотите удалить</div>
      <div class="check" id="check"></div>
      <div class="grid" id="grid"></div>
      <div class="pad"></div>
@@ -998,7 +1004,7 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
       </div>
         <div class="cmp" id="cmp"><div class="a"></div><div class="b"></div><i class="h"></i><span class="l1">До</span><span class="l2">После</span></div></div>
        <div class="pn" data-p="font"><div class="chs" id="pnFont"></div></div><div class="pn" data-p="size"><div class="chs" id="pnSize"></div></div><div class="pn" data-p="color"><div class="sws" id="pnColor"></div></div>
-       <div class="pn" data-p="pg"><div class="sub" id="laySub"></div><div class="eact" id="eact"><button class="pill" id="eDel">Удалить этот разворот</button></div></div>
+       <div class="pn" data-p="pg"><div class="sub" id="laySub"></div><div class="sacts" id="sacts"><button data-a="add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Пустой после</button><button data-a="dup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.500 2.500 0 0 0 13.500 4h-7A2.500 2.500 0 0 0 4 6.500v7A2.500 2.500 0 0 0 6.500 16H8"/></svg>Дублировать</button><button data-a="l"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Раньше</button><button data-a="r"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Позже</button><button data-a="del" class="del" id="eDel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l.8 12.500h9.400L17.500 7"/></svg>Удалить разворот</button></div></div>
       </div>
       <div class="tools" id="otools"></div>
       <div class="tools" id="tools">
@@ -1006,7 +1012,7 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
        <button data-p="ph"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 18l5-5 3.5 3 3-3L21 17"/></svg></i>Фото</button>
        <button data-p="txt"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V5h14v1M12 5v14M9 19h6"/></svg></i>Текст</button>
        <button data-p="fx"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></i>Ретушь</button>
-       <button data-p="pg"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="13" height="15" rx="2.5"/><path d="M4 7v11a3 3 0 0 0 3 3h9"/></svg></i>Страницы</button>
+       <button data-p="pg"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="13" height="15" rx="2.5"/><path d="M4 7v11a3 3 0 0 0 3 3h9"/></svg></i>Разворот</button>
       </div>
      </div>
     </section>
@@ -1182,13 +1188,14 @@ $("file").onchange=e=>{[...e.target.files].forEach(f=>S.photos.push(URL.createOb
 $("demo").onclick=()=>{const first=THEMES[S.theme??0][1];S.photos=[...first,...POOL.filter(p=>!first.includes(p))].map(IMG);drawPhotos()};
 const SEL=new Set();let UNDO=null,LOW=[];
 function drawPhotos(){{const sc=document.querySelector('.scr[data-s="1"]'),h=S.photos.length>0;sc.classList.toggle("has",h);sc.querySelector(".drop .pill").lastChild.textContent=h?"Добавить ещё":"Выбрать из галереи"}
- SEL.clear();$("cnt").textContent=S.photos.length+" фото";$("cnt").classList.remove("act");$("count").style.display=$("selHint").style.display=S.photos.length?"":"none";if(S.photos.length)$("count").style.display="flex";
+ SEL.clear();SM=false;$("grid").classList.remove("sm");$("cnt").textContent="Выбрать";$("count").querySelector("b").textContent=`Ваши фото · ${S.photos.length}`;$("selHint").style.display="none";$("count").style.display=S.photos.length?"":"none";if(S.photos.length)$("count").style.display="flex";
  $("grid").innerHTML=S.photos.slice(0,60).map((p,i)=>`<div data-i="${i}" style="background-image:url(${p});animation-delay:${Math.min(i,20)*30}ms"></div>`).join("");checkPhotos();sync()}
-function selUI(){const n=SEL.size,all=n===Math.min(60,S.photos.length);[...$("grid").children].forEach(d=>d.classList.toggle("pk",SEL.has(+d.dataset.i)));
- $("cnt").textContent=n?(all?"Снять выбор":"Выбрать все"):S.photos.length+" фото";$("cnt").classList.toggle("act",n>0);sync()}
-$("grid").onclick=e=>{const d=e.target.closest("[data-i]");if(!d)return;const i=+d.dataset.i;SEL.has(i)?SEL.delete(i):SEL.add(i);selUI()};
-$("cnt").onclick=()=>{if(!SEL.size)return;const m=Math.min(60,S.photos.length);if(SEL.size===m)SEL.clear();else for(let i=0;i<m;i++)SEL.add(i);selUI()};
-$("selX").onclick=()=>{SEL.clear();selUI()};
+let SM=false;
+function selUI(){$("grid").classList.toggle("sm",SM);$("selHint").style.display=SM?"":"none";const n=SEL.size,all=n===Math.min(60,S.photos.length);[...$("grid").children].forEach(d=>d.classList.toggle("pk",SEL.has(+d.dataset.i)));
+ $("cnt").textContent=!SM?"Выбрать":n?(all?"Снять выбор":"Выбрать все"):"Отмена";sync()}
+$("grid").onclick=e=>{const d=e.target.closest("[data-i]");if(!d)return;const i=+d.dataset.i;SM=true;SEL.has(i)?SEL.delete(i):SEL.add(i);selUI()};
+$("cnt").onclick=()=>{if(!SM){SM=true;selUI();return}if(!SEL.size){SM=false;selUI();return}const m=Math.min(60,S.photos.length);if(SEL.size===m)SEL.clear();else for(let i=0;i<m;i++)SEL.add(i);selUI()};
+$("selX").onclick=()=>{SEL.clear();SM=false;selUI()};
 function delSel(){if(!SEL.size)return;const n=SEL.size,ok=!!S.sp&&S.spSig===sig();UNDO={photos:S.photos.slice(),sp:S.sp?JSON.stringify(S.sp):null,sig:S.spSig,cov:S.cov};
  [...$("grid").children].forEach(d=>SEL.has(+d.dataset.i)&&d.classList.add("out"));
  const gone=new Set([...SEL].map(i=>S.photos[i]));
@@ -1284,14 +1291,14 @@ function drawStrip(){const ps=$("pstrip");ps.innerHTML=`<button class="pt ${BI==
 function drawPanel(){const cov=BI===0,sp=S.sp[BI-1]||S.sp[S.sp.length-1],n=S.sp.length;
  $("panel").classList.toggle("open",!!PAN);document.querySelectorAll("#panel .pn").forEach(p=>p.classList.toggle("on",p.dataset.p===PAN));
  [...$("tools").children].forEach(b=>b.classList.toggle("on",b.dataset.p===PAN));document.querySelector('.scr[data-s="2"]').classList.toggle("up",!!PAN);
- $("pnT").textContent={lay:cov?"Стиль обложки":"Макет разворота",ph:cov?"Фото на обложку":"Фото",txt:OBT==="ftx"?"Текст":"Текст на странице",fx:"Ретушь",pg:"Страницы",font:"Шрифт",size:"Размер текста",color:"Цвет текста"}[PAN]||"";drawObj(cov,sp);$("cvpick").style.display=cov?"":"none";$("elays").style.display=$("layAll").style.display=cov?"none":"";
+ $("pnT").textContent={lay:cov?"Стиль обложки":"Макет разворота",ph:cov?"Фото на обложку":"Фото",txt:OBT==="ftx"?"Текст":"Текст на странице",fx:"Ретушь",pg:"Разворот",font:"Шрифт",size:"Размер текста",color:"Цвет текста"}[PAN]||"";drawObj(cov,sp);$("cvpick").style.display=cov?"":"none";$("elays").style.display=$("layAll").style.display=cov?"none":"";
  if(!cov)$("elays").innerHTML=LAYS.map(([id,nm,svg])=>`<button class="lay ${sp.lay===id?"sel":""}" data-l="${id}"><svg viewBox="0 0 58 38">${svg}</svg>${nm}</button>`).join("");
  const ft=OBT==="ftx"&&curFt(),hasT=ft||(!isBk()&&(cov||sp.lay==="mag"||sp.lay==="solo"));$("ecapIn").parentNode.style.display=hasT?"":"none";$("addTx").style.display=ft?"none":"";
  $("txLbl").style.display=!ft&&hasT?"":"none";$("txLbl").textContent=cov?"Название на обложке":"Подпись в макете";
  $("ecapIn").placeholder=ft?"Ваш текст":cov?"Название на обложке":"Подпись";if(document.activeElement!==$("ecapIn"))$("ecapIn").value=ft?ft.t:cov?S.title:sp.cap;
  $("tray").innerHTML=S.photos.map((p,i)=>`<div data-i="${i}" class="${(isBk()?BK().ph===p:cov?cover()===p:sp.ph.includes(p))?"used":""}" ${bg(p)}></div>`).join("");
  $("ehint").textContent=isBk()?"Нажмите на фото, чтобы поставить его на заднюю обложку":cov?"Нажмите на фото, чтобы поставить его на обложку":EK===null?"Нажмите на место в развороте, потом на фото":"Выберите фото для выделенного места";
- $("eDel").disabled=cov||isBk()||n<2;$("eDel").style.opacity=cov||isBk()||n<2?.35:1;$("laySub").textContent=`В альбоме обложка и ${n} ${n===1?"разворот":n<5?"разворота":"разворотов"} (${n*2} стр.)`;
+ $("eDel").disabled=n<2;{const q=a=>$("sacts").querySelector(`[data-a="${a}"]`);q("l").disabled=BI<=1;q("r").disabled=BI>=n}$("laySub").textContent=cov||isBk()?"":`Разворот ${BI} из ${n} · стр. ${BI*2-1}–${BI*2}`;document.querySelector('.scr[data-s="2"]').classList.toggle("iscv",cov);
  $("tgRt").classList.toggle("on",S.rt);$("tgBw").classList.toggle("on",S.bw);
  const c=$("cmp");c.style.display=S.rt?"":"none";c.querySelector(".a").style.backgroundImage=c.querySelector(".b").style.backgroundImage=`url(${cover()})`;
  c.querySelector(".a").style.filter=S.bw?"grayscale(1)":"";c.querySelector(".b").style.filter=S.bw?"grayscale(1) brightness(1.07) contrast(1.1)":""}
@@ -1356,7 +1363,13 @@ $("layAll").onclick=()=>{S.lay=S.sp[BI-1].lay;genSpreads();BI=Math.min(BI,S.sp.l
 $("addTx").onclick=()=>{const o={id:Date.now(),h:1,x:50,y:isBk()?70:BI===0?84:86,t:"Ваш текст",f:0,s:1,c:""};pgTx().push(o);OBT="ftx";FID=o.id;EK=null;PAN="txt";drawLayout(true);$("ecapIn").focus();$("ecapIn").select()};
 $("ecapIn").oninput=e=>{const v=e.target.value;if(OBT==="ftx"&&curFt()){curFt().t=v;drawLayout(true);return}if(BI===0){$("title").value=v;S.title=v.trim();showBook(true)}else{S.sp[BI-1].cap=v;BSP=S.sp.map(x=>pageHTML(x,true));const b=$("bstage").querySelector("p b");if(b)b.textContent=v}};
 function addSp(){const sp=S.sp[S.sp.length-1];S.sp.push({lay:sp.lay,ph:Array(PER[sp.lay]).fill(null),cap:sp.cap});BI=S.sp.length;EK=0;OBT=null;FID=null;PAN="ph";zReset();drawLayout(true)}
-$("eDel").onclick=()=>{if(BI===0||S.sp.length<2)return;S.sp.splice(BI-1,1);BI=Math.min(BI,S.sp.length);EK=null;drawLayout(true)};
+$("sacts").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled||BI<1||BI>S.sp.length)return;const a=b.dataset.a,i=BI-1,sp=S.sp[i];
+ if(a==="add"){S.sp.splice(BI,0,{lay:sp.lay,ph:Array(PER[sp.lay]).fill(null),cap:sp.cap});BI++}
+ else if(a==="dup"){S.sp.splice(BI,0,JSON.parse(JSON.stringify(sp)));BI++}
+ else if(a==="l"){S.sp.splice(i-1,0,S.sp.splice(i,1)[0]);BI--}
+ else if(a==="r"){S.sp.splice(i+1,0,S.sp.splice(i,1)[0]);BI++}
+ else if(a==="del"){if(S.sp.length<2)return;S.sp.splice(i,1);BI=Math.min(BI,S.sp.length)}
+ EK=null;drawLayout(true)};
 $("ord").onclick=()=>next();
 $("homeB").onclick=()=>{let a=S.draft&&ALBUMS.find(x=>x.id===S.draft);if(!a){a={id:Date.now()};ALBUMS.unshift(a)}
  Object.assign(a,{title:S.title||"Мой альбом",photos:S.photos.slice(),status:"draft",pct:80,cvs:curTpl().style,c:curTpl().c,bw:S.bw,cov:S.cov,date:new Date().toLocaleDateString("ru-RU",{month:"2-digit",year:"numeric"}),book:`${BOOKS.find(b=>b.id===S.book).name} ${S.fmt}`,when:"черновик · сегодня"});
@@ -1409,7 +1422,7 @@ function sync(){S.title=$("title").value.trim();
  {const sl=S.step===1&&SEL.size>0;document.querySelector(".fbar .cap").classList.toggle("sel",sl);if(sl){$("cta").innerHTML=`Удалить ${SEL.size} фото`;$("cta").disabled=false}}
  document.querySelectorAll("#prog i").forEach((p,i)=>p.classList.toggle("on",i<=S.step));
  $("backIc").setAttribute("d",S.step===0?"M18 6L6 18M6 6l12 12":"M15 18l-6-6 6-6")}
-function go(n){SEL.clear();zReset();$("toast").classList.remove("on");const cur=document.querySelector(".scr.on");cur.classList.remove("on");cur.classList.toggle("left",n>S.step);
+function go(n){SEL.clear();SM=false;$("grid").classList.remove("sm");zReset();$("toast").classList.remove("on");const cur=document.querySelector(".scr.on");cur.classList.remove("on");cur.classList.toggle("left",n>S.step);
  S.step=n;const nx=document.querySelector(`.scr[data-s="${n}"]`);nx.classList.remove("left");void nx.offsetWidth;nx.classList.add("on");nx.scrollTop=0;
  [...nx.querySelectorAll(".rv")].forEach((c,i)=>{c.style.animation="none";void c.offsetWidth;c.style.animation="";c.style.animationDelay=i*50+"ms"});
  if(n===1)drawStack();if(n===2)drawLayout();if(n===3)drawBooks();sync()}
