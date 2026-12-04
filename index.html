@@ -788,6 +788,17 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .coin{background:var(--ink);box-shadow:none;transform:none}.coin i{color:#fff;font-weight:400;margin:-1px 0 0 1px}
 .coin.big{width:56px;height:56px}.coin.big i{font-size:32px}
 .hbtn svg{width:26px;height:26px;display:block}
+.pn .lay svg{border:2px solid transparent;box-shadow:none!important;padding:7px 6px;opacity:.6;transition:opacity .2s,border-color .2s,background .2s}
+.pn .lay.sel svg{border-color:var(--ink);background:#fff;opacity:1}
+.pn .lay svg rect.p,.pn .lay.sel svg rect.p{fill:#fff}.pn .lay.sel svg rect.p{fill:var(--soft)}
+.pn .lay svg rect.f:nth-of-type(3),.pn .lay.sel svg rect.f:nth-of-type(3){fill:#F3A7B8}
+.pn .lay svg rect.f:nth-of-type(4),.pn .lay.sel svg rect.f:nth-of-type(4){fill:#8FB8F0}
+.pn .lay svg rect.f:nth-of-type(5),.pn .lay.sel svg rect.f:nth-of-type(5){fill:#F5CF73}
+.pn .lay svg rect.f:nth-of-type(6),.pn .lay.sel svg rect.f:nth-of-type(6){fill:#9AD6AE}
+.pn .lay svg rect.f:nth-of-type(7),.pn .lay.sel svg rect.f:nth-of-type(7){fill:#C4A6EE}
+.pn .lay svg rect.f:nth-of-type(8),.pn .lay.sel svg rect.f:nth-of-type(8){fill:#F2A27E}
+.fnav{display:flex;gap:8px}#homeB{display:none}#flow.ed #homeB{display:grid}
+#ord{background:none;box-shadow:none;color:var(--ink);padding:0 2px 0 8px;font-size:16px;font-weight:600;gap:4px;height:42px}
 </style>
 </head>
 <body>
@@ -888,10 +899,10 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
   </div>
   <div class="sheet" id="flow">
    <div class="ftop">
-    <button class="cbtn" id="back" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="backIc" d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="fnav"><button class="cbtn" id="homeB" aria-label="На главную"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1.500 1.500 0 0 1-1.500 1.500H5.500A1.500 1.500 0 0 1 4 19z"/><path d="M10 20.500v-6h4v6"/></svg></button><button class="cbtn" id="back" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="backIc" d="M18 6L6 18M6 6l12 12"/></svg></button></div>
     <div class="logo">pic<span class="it">Pac</span></div>
     <button class="piks" data-pk><span class="pkn">350</span><span class="coin"><i>P</i></span></button>
-    <button class="pill" id="ord">К заказу</button>
+    <button class="pill" id="ord">К заказу<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
    </div>
    <div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
    <div class="stage">
@@ -1252,6 +1263,9 @@ $("ecapIn").oninput=e=>{const v=e.target.value;if(BI===0){$("title").value=v;S.t
 $("eAdd").onclick=()=>{const sp=S.sp[BI-1]||S.sp[0];S.sp.splice(BI,0,{lay:sp.lay,ph:Array(PER[sp.lay]).fill(null),cap:sp.cap});BI++;EK=0;PAN="ph";drawLayout(true)};
 $("eDel").onclick=()=>{if(BI===0||S.sp.length<2)return;S.sp.splice(BI-1,1);BI=Math.min(BI,S.sp.length);EK=null;drawLayout(true)};
 $("ord").onclick=()=>next();
+$("homeB").onclick=()=>{let a=S.draft&&ALBUMS.find(x=>x.id===S.draft);if(!a){a={id:Date.now()};ALBUMS.unshift(a)}
+ Object.assign(a,{title:S.title||"Мой альбом",photos:S.photos.slice(),status:"draft",pct:80,cvs:curTpl().style,c:curTpl().c,bw:S.bw,cov:S.cov,date:new Date().toLocaleDateString("ru-RU",{month:"2-digit",year:"numeric"}),book:`${BOOKS.find(b=>b.id===S.book).name} ${S.fmt}`,when:"черновик · сегодня"});
+ drawHome();closeSheet("flow");tab("home");toast(`${CHK("#fff")} Сохранили в черновики`)};
 
 /* ---------- итоговый альбом ---------- */
 function fillInfo(B){if(!S.sp||S.spSig!==sig())genSpreads();const have=S.sp.length*2,need=pages(B);return{have,need,empty:Math.max(0,need-have)}}
