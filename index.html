@@ -721,6 +721,9 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .cap{padding:5px;background:rgba(232,234,239,.66);backdrop-filter:blur(26px) saturate(1.9);-webkit-backdrop-filter:blur(26px) saturate(1.9);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 34px rgba(18,21,27,.18)}
 .cta{height:50px}.cta[disabled]{opacity:1;background:rgba(18,21,27,.1);color:var(--mut2)}
 .total{padding-left:16px}
+.scr.has .drop{background:none;padding:0;margin-top:14px;min-height:0;display:block}.scr.has .drop .stack,.scr.has .drop small,.scr.has #demo{display:none}
+.scr.has .drop .pill{width:100%;height:48px;background:var(--soft);color:var(--ink);box-shadow:none;justify-content:center}
+.scr.has #count{margin-top:18px}
 </style>
 </head>
 <body>
@@ -1020,7 +1023,7 @@ function continueDraft(id){const a=ALBUMS.find(x=>x.id===id);closeSheet("detail"
 function drawStack(){const ph=S.photos.length>=3?S.photos:THEMES[S.theme??0][1];$("stack").innerHTML=[ph[1],ph[0],ph[2]].map(p=>`<img src="${IMG(p)}" alt="">`).join("")}
 $("file").onchange=e=>{[...e.target.files].forEach(f=>S.photos.push(URL.createObjectURL(f)));drawPhotos()};
 $("demo").onclick=()=>{const first=THEMES[S.theme??0][1];S.photos=[...first,...POOL.filter(p=>!first.includes(p))].map(IMG);drawPhotos()};
-function drawPhotos(){$("count").style.display=S.photos.length?"flex":"none";$("cnt").textContent=S.photos.length+" фото";
+function drawPhotos(){{const sc=document.querySelector('.scr[data-s="1"]'),h=S.photos.length>0;sc.classList.toggle("has",h);sc.querySelector(".drop .pill").lastChild.textContent=h?"Добавить ещё":"Выбрать из галереи"}$("count").style.display=S.photos.length?"flex":"none";$("cnt").textContent=S.photos.length+" фото";
  $("grid").innerHTML=S.photos.slice(0,60).map((p,i)=>`<div style="background-image:url(${p});animation-delay:${Math.min(i,20)*30}ms"></div>`).join("");checkPhotos();sync()}
 let chkN=0;
 function checkPhotos(){const n=S.photos.length,my=++chkN,box=$("check");if(!n){box.innerHTML="";return}
