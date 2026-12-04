@@ -813,6 +813,10 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .ftop .cbtn,.ihd .cbtn{background:var(--soft);box-shadow:none;width:40px;height:40px}
 .phd button{background:var(--soft)}
 #ord{background:var(--soft);height:40px;padding:0 12px 0 16px;font-size:15px;border-radius:999px;gap:6px}#ord svg{width:18px;height:18px}
+.tar,.rows,.rows.pkrow,.check div,.now,.pkbig,.list{background:#fff;box-shadow:inset 0 0 0 1px var(--soft2)}
+.tar.sel{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tar .tag{background:var(--soft)}
+.pn .rows,.pn .rows.pkrow{background:var(--soft);box-shadow:none}
 </style>
 </head>
 <body>
@@ -1131,7 +1135,7 @@ $("file").onchange=e=>{[...e.target.files].forEach(f=>S.photos.push(URL.createOb
 $("demo").onclick=()=>{const first=THEMES[S.theme??0][1];S.photos=[...first,...POOL.filter(p=>!first.includes(p))].map(IMG);drawPhotos()};
 const SEL=new Set();let UNDO=null,LOW=[];
 function drawPhotos(){{const sc=document.querySelector('.scr[data-s="1"]'),h=S.photos.length>0;sc.classList.toggle("has",h);sc.querySelector(".drop .pill").lastChild.textContent=h?"Добавить ещё":"Выбрать из галереи"}
- SEL.clear();$("count").style.display=$("selHint").style.display=S.photos.length?"":"none";if(S.photos.length)$("count").style.display="flex";
+ SEL.clear();$("cnt").textContent=S.photos.length+" фото";$("cnt").classList.remove("act");$("count").style.display=$("selHint").style.display=S.photos.length?"":"none";if(S.photos.length)$("count").style.display="flex";
  $("grid").innerHTML=S.photos.slice(0,60).map((p,i)=>`<div data-i="${i}" style="background-image:url(${p});animation-delay:${Math.min(i,20)*30}ms"></div>`).join("");checkPhotos();sync()}
 function selUI(){const n=SEL.size,all=n===Math.min(60,S.photos.length);[...$("grid").children].forEach(d=>d.classList.toggle("pk",SEL.has(+d.dataset.i)));
  $("cnt").textContent=n?(all?"Снять выбор":"Выбрать все"):S.photos.length+" фото";$("cnt").classList.toggle("act",n>0);sync()}
