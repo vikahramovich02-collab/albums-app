@@ -857,6 +857,10 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .sacts button{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border:0;border-radius:14px;background:var(--soft);font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
 .sacts button:disabled{opacity:.35}.sacts button.del{color:#D43A3A;grid-column:1/-1;justify-content:center}.sacts svg{flex-shrink:0}
 .scr[data-s="2"].iscv #tools [data-p="pg"],.scr[data-s="2"].isbk #tools [data-p="pg"]{display:none}
+.apg{display:grid;place-items:center;overflow:hidden;padding:0 20px 14px;height:262px;touch-action:pan-y;cursor:grab}
+.apg>*{transition:opacity .22s,transform .22s}.apg.sw>*{opacity:0;transform:scale(.96)}
+.apg .spread{perspective:1400px;overflow:visible}.apg .spread>.pp{overflow:hidden}
+.apg>div{flex:none;padding:0;height:auto;display:block;place-items:initial}.apg>div.spread{display:grid}.apg>div.cv{height:232px}
 </style>
 </head>
 <body>
@@ -1162,8 +1166,15 @@ function openAlbum(id){sheetFade(false);const a=ALBUMS.find(x=>x.id===id),_sp=al
  $("dscroll").innerHTML=`<div class="dhero" style="background-image:url(${IMG(a.photos[0])})"></div>
  <div class="dtop"><button class="cbtn" onclick="closeSheet('detail')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button class="pill light" style="height:42px;padding:0 16px;font-size:15px" onclick="share()">Поделиться</button></div>
  <div class="dtitle"><h1>${a.title.replace(/^(\S+)/,'<span class="it">$1</span>')}</h1><div class="meta">${a.book}${a.no?` · заказ № ${a.no}`:""} · ${a.when}</div></div>
- ${body}<div class="sec"><b>Развороты</b><span>${_sp.length*2} стр. в макете</span></div><div class="apgw ${a.rt!==false?"rt":""} ${a.bw?"bw":""}"><div class="apg" id="apg"><div>${cv({style:a.cvs||"day",c:a.c},{title:a.title,photo:IMG(a.cov||a.photos[0]),date:a.date||""})}</div>${_sp.map(x=>{const h=pageHTML(x);return `<div><div class="spread">${h.L}${h.R}</div></div>`}).join("")}</div><div class="bnav"><button id="aprev" aria-label="Назад">‹</button><span id="acnt">Обложка</span><button id="anext" aria-label="Листать">›</button></div></div>${a.status==="work"&&a.stage<2?`<p class="sub" style="font-size:13px;margin-top:10px">Макет уходит в печать таким. Поменять развороты можно на шаге «Вот ваш альбом» до оплаты.</p>`:""}<div class="sec"><b>Все фото</b><span>${a.photos.length}</span></div><div class="grid">${a.photos.map((p,i)=>`<div style="background-image:url(${IMG(p)});animation-delay:${i*40}ms"></div>`).join("")}</div><div style="height:60px"></div>`;
- {const g=$("apg"),n=_sp.length,upd=()=>{const i=Math.round(g.scrollLeft/g.clientWidth);$("acnt").textContent=i?`Разворот ${i} из ${n}`:"Обложка";$("aprev").disabled=i<=0;$("anext").disabled=i>=n};g.onscroll=upd;upd();$("aprev").onclick=()=>g.scrollBy({left:-g.clientWidth,behavior:"smooth"});$("anext").onclick=()=>g.scrollBy({left:g.clientWidth,behavior:"smooth"})}
+ ${body}<div class="sec"><b>Развороты</b><span>${_sp.length*2} стр. в макете</span></div><div class="apgw ${a.rt!==false?"rt":""} ${a.bw?"bw":""}"><div class="apg" id="apg"></div><div class="bnav"><button id="aprev" aria-label="Назад">‹</button><span id="acnt">Обложка</span><button id="anext" aria-label="Листать">›</button></div></div>${a.status==="work"&&a.stage<2?`<p class="sub" style="font-size:13px;margin-top:10px">Макет уходит в печать таким. Поменять развороты можно на шаге «Вот ваш альбом» до оплаты.</p>`:""}<div class="sec"><b>Все фото</b><span>${a.photos.length}</span></div><div class="grid">${a.photos.map((p,i)=>`<div style="background-image:url(${IMG(p)});animation-delay:${i*40}ms"></div>`).join("")}</div><div style="height:60px"></div>`;
+ {const g=$("apg"),n=_sp.length,CV=cv({style:a.cvs||"day",c:a.c},{title:a.title,photo:IMG(a.cov||a.photos[0]),date:a.date||""}),PG=_sp.map(x=>pageHTML(x));let i=0,busy=false;
+  const show=()=>{g.innerHTML=i?`<div class="spread noan">${PG[i-1].L}${PG[i-1].R}</div>`:CV;$("acnt").textContent=i?`Разворот ${i} из ${n}`:"Обложка";$("aprev").disabled=i<=0;$("anext").disabled=i>=n};
+  const to=k=>{if(busy||k<0||k>n||k===i)return;const old=i,dir=k>i?1:-1;busy=true;
+   if(!old||!k){g.classList.add("sw");setTimeout(()=>{i=k;show();g.classList.remove("sw");busy=false},230);return}
+   const A=PG[old-1],B=PG[k-1];i=k;show();const sp=g.querySelector(".spread"),st=document.createElement("div"),lf=document.createElement("div");
+   st.className="fstat "+(dir>0?"l":"r");st.innerHTML=dir>0?A.L:A.R;lf.className="leaf "+(dir>0?"fw":"bk");lf.innerHTML=`<div>${dir>0?A.R:A.L}</div><div class="bk2">${dir>0?B.L:B.R}</div>`;
+   sp.append(st,lf);const end=()=>{st.remove();lf.remove();busy=false};lf.onanimationend=end;setTimeout(()=>busy&&end(),1000)};
+  show();$("aprev").onclick=()=>to(i-1);$("anext").onclick=()=>to(i+1);let x0=null;g.onpointerdown=e=>{x0=e.clientX};g.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>30)to(i+(dx<0?1:-1));else if(e.clientX>g.getBoundingClientRect().left+g.clientWidth/2)to(i+1);else to(i-1)};g.onpointercancel=()=>x0=null}
  $("dscroll").scrollTop=0;$("detail").classList.add("open")}
 function closeSheet(id){$(id).classList.remove("open")}
 
