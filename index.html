@@ -497,10 +497,10 @@ h1 .it{font-family:inherit;font-style:normal;font-weight:600;color:var(--mut2)}
 .ghost{pointer-events:none;animation:none!important}
 /* книга */
 .bookv{margin-top:18px;border-radius:30px;background:var(--soft);padding:26px 16px 12px;background-image:radial-gradient(rgba(17,17,17,.07) 1px,transparent 1px);background-size:12px 12px}
-.bstage{position:relative;aspect-ratio:2/1.3;display:grid;place-items:center;cursor:pointer;transition:opacity .25s,transform .25s;--g:0;--b:1;--c:1;--s:1;touch-action:pan-y}
+.bstage{position:relative;aspect-ratio:2/1.3;display:grid;place-items:center;cursor:pointer;transition:opacity .25s,transform .25s;--g:0;--b:1;--k:1;--s:1;touch-action:pan-y}
 .bstage.sw{opacity:0;transform:scale(.94)}
-.bstage.rt{--b:1.07;--c:1.1;--s:1.25}.bstage.bw{--g:1}
-.bstage .pp i,.bstage .pp.f,.bstage .cv .ph,.cmp .b{filter:grayscale(var(--g)) brightness(var(--b)) contrast(var(--c)) saturate(var(--s));transition:filter .6s}
+.bstage.rt{--b:1.07;--k:1.1;--s:1.25}.bstage.bw{--g:1}
+.bstage .pp i,.bstage .pp.f,.bstage .cv .ph,.cmp .b{filter:grayscale(var(--g)) brightness(var(--b)) contrast(var(--k)) saturate(var(--s));transition:filter .6s}
 .bstage .spread{width:100%;margin:0;perspective:1300px;animation:bopen .5s cubic-bezier(.2,.9,.3,1) both}
 .bstage .spread.noan{animation:none}
 @keyframes bopen{from{transform:scaleX(.55);opacity:0}to{transform:none;opacity:1}}
@@ -526,7 +526,7 @@ h1 .it{font-family:inherit;font-style:normal;font-weight:600;color:var(--mut2)}
 .row .ic{width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex-shrink:0}
 .cmp{position:relative;margin-top:10px;aspect-ratio:16/10;border-radius:22px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;--x:50%}
 .cmp .a,.cmp .b{position:absolute;inset:0;background:center/cover}
-.cmp .b{clip-path:inset(0 0 0 var(--x));--b:1.07;--c:1.1;--s:1.25}
+.cmp .b{clip-path:inset(0 0 0 var(--x));--b:1.07;--k:1.1;--s:1.25}
 .cmp .h{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;transform:translateX(-1px);box-shadow:0 0 8px rgba(0,0,0,.3)}
 .cmp .h::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;font-weight:600;letter-spacing:1px;color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .cmp span{position:absolute;bottom:10px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.9)}.cmp .l1{left:10px}.cmp .l2{right:10px}
@@ -585,9 +585,9 @@ h1 .it{font-family:inherit;font-style:normal;font-weight:600;color:var(--mut2)}
 .etop{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--st) + 10px) 20px 12px}
 .etop b{font-size:17px;font-weight:600}
 .ebody{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 20px calc(var(--sb) + 28px);scrollbar-width:none}.ebody::-webkit-scrollbar{display:none}
-.estage{border-radius:26px;background:var(--soft);padding:24px 14px;display:grid;place-items:center;background-image:radial-gradient(rgba(17,17,17,.07) 1px,transparent 1px);background-size:12px 12px;--g:0;--b:1;--c:1;--s:1}
-.estage.rt{--b:1.07;--c:1.1;--s:1.25}.estage.bw{--g:1}
-.estage .pp i,.estage .pp.f,.estage .cv .ph{filter:grayscale(var(--g)) brightness(var(--b)) contrast(var(--c)) saturate(var(--s))}
+.estage{border-radius:26px;background:var(--soft);padding:24px 14px;display:grid;place-items:center;background-image:radial-gradient(rgba(17,17,17,.07) 1px,transparent 1px);background-size:12px 12px;--g:0;--b:1;--k:1;--s:1}
+.estage.rt{--b:1.07;--k:1.1;--s:1.25}.estage.bw{--g:1}
+.estage .pp i,.estage .pp.f,.estage .cv .ph{filter:grayscale(var(--g)) brightness(var(--b)) contrast(var(--k)) saturate(var(--s))}
 .estage .spread{width:100%;margin:0}.estage .cv{width:160px}
 .estage [data-k]{cursor:pointer;transition:box-shadow .15s}
 .estage [data-k].sel{box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 5px #fff}
@@ -597,13 +597,27 @@ h1 .it{font-family:inherit;font-style:normal;font-weight:600;color:var(--mut2)}
 .tray{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .tray div{aspect-ratio:1;border-radius:12px;background:center/cover var(--soft);cursor:pointer;position:relative;transition:transform .15s}.tray div:active{transform:scale(.92)}
 .tray div.used::after{content:"";position:absolute;right:5px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:0 0 0 1.5px #fff}
-.apgw{margin:0 -20px;background:var(--soft);padding:22px 0 12px;background-image:radial-gradient(rgba(17,17,17,.07) 1px,transparent 1px);background-size:12px 12px;--g:0;--b:1;--c:1;--s:1}
-.apgw.rt{--b:1.07;--c:1.1;--s:1.25}.apgw.bw{--g:1}
-.apgw .pp i,.apgw .pp.f,.apgw .cv .ph{filter:grayscale(var(--g)) brightness(var(--b)) contrast(var(--c)) saturate(var(--s))}
+.apgw{margin:0 -20px;background:var(--soft);padding:22px 0 12px;background-image:radial-gradient(rgba(17,17,17,.07) 1px,transparent 1px);background-size:12px 12px;--g:0;--b:1;--k:1;--s:1}
+.apgw.rt{--b:1.07;--k:1.1;--s:1.25}.apgw.bw{--g:1}
+.apgw .pp i,.apgw .pp.f,.apgw .cv .ph{filter:grayscale(var(--g)) brightness(var(--b)) contrast(var(--k)) saturate(var(--s))}
 .apg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.apg::-webkit-scrollbar{display:none}
 .apg>div{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:0 20px 14px;height:262px}
 .apg .spread{width:100%;margin:0}.apg .cv{height:232px;width:auto;transform:rotate(-3deg);box-shadow:0 2px 4px rgba(0,0,0,.18),0 22px 40px rgba(0,0,0,.22)}
 .apgw .bnav{margin:0 20px}
+.hero{height:300px;padding-bottom:50px}
+.hero .see{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);height:38px;padding:0 16px;font-size:14px;white-space:nowrap}
+.hero .see:active{transform:translateX(-50%) scale(.95)}
+#fit{margin:12px 0 0}#fit span{flex:1}
+.lnk{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--mut2);text-underline-offset:4px;cursor:pointer}
+.pp.solo{align-items:center;text-align:center}
+.finb{--g:0;--b:1;--k:1;--s:1}.finb.rt{--b:1.07;--k:1.1;--s:1.25}.finb.bw{--g:1}
+.finb .pp i,.finb .pp.f,.finb .cv .ph{filter:grayscale(var(--g)) brightness(var(--b)) contrast(var(--k)) saturate(var(--s))}
+.fcv{display:grid;place-items:center;padding:28px 0 16px;border-radius:26px;background:var(--soft);background-image:radial-gradient(rgba(17,17,17,.07) 1px,transparent 1px);background-size:12px 12px}
+.fcv .cv{width:170px;transform:rotate(-3deg);box-shadow:0 2px 4px rgba(0,0,0,.18),0 24px 42px rgba(0,0,0,.22)}
+.fsp{margin-top:18px;cursor:pointer;animation:rv .5s cubic-bezier(.2,.8,.2,1) both}.fsp .spread{margin:0}
+.fsp small,.fcv small{display:block;text-align:center;font-size:12px;color:var(--mut);margin-top:10px}
+.pp.emp2{background:var(--soft);display:grid;place-items:center;color:var(--mut2);font-size:12px;padding:0}
+.fsum{font-size:14px;color:var(--mut);margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -748,7 +762,8 @@ h1 .it{font-family:inherit;font-style:normal;font-weight:600;color:var(--mut2)}
     <section class="scr" data-s="3">
      <div class="kick rv">Шаг 4 из 5</div>
      <h1 class="rv">Выберите <span class="it">альбом</span></h1>
-     <div class="hero rv"><div id="heroCv"></div><div class="pg" id="pg"></div></div>
+     <div class="hero rv"><div id="heroCv"></div><div class="pg" id="pg"></div><button class="pill light see" id="see">Смотреть альбом целиком</button></div>
+     <div class="check" id="fit"></div>
      <div class="tariffs rv" id="tariffs"></div>
      <div class="sec rv"><b>Формат, см</b></div>
      <div class="chips rv" id="formats"></div>
@@ -769,6 +784,8 @@ h1 .it{font-family:inherit;font-style:normal;font-weight:600;color:var(--mut2)}
      <div id="elaysSec"><div class="sec"><b>Раскладка разворота</b></div><div class="lays" id="elays"></div></div>
      <div id="ecap"><div class="sec"><b id="ecapT">Подпись</b></div><div class="field"><input id="ecapIn" maxlength="40"></div></div>
      <div class="sec"><b>Фото</b></div><div class="sub" id="ehint" style="margin:-6px 0 12px;font-size:13px"></div><div class="tray" id="tray"></div></div></div>
+   <div class="edit" id="fin"><div class="etop"><b>Альбом целиком</b><button class="pill" id="finDone" style="height:40px;padding:0 18px;font-size:15px">Готово</button></div>
+    <div class="ebody finb" id="finb"></div></div>
    <div class="done" id="done"></div>
    <div class="fbar"><div class="cap">
     <div class="total" id="totalBox" style="display:none"><small id="totalLbl">Итого</small><b id="total">0 BYN</b></div>
@@ -889,7 +906,7 @@ $("themes").innerHTML=THEMES.map(([n,ph],i)=>`<button class="theme" data-i="${i}
 function pickTheme(i){S.theme=i;$("title").value=THEMES[i][0];document.querySelectorAll("#themes .theme").forEach(t=>t.classList.toggle("sel",+t.dataset.i===i));sync()}
 $("themes").onclick=e=>{const b=e.target.closest(".theme");if(b)pickTheme(+b.dataset.i)};
 $("title").oninput=sync;$("title").onkeydown=e=>{if(e.key==="Enter"&&canNext())next()};$("go1").onclick=()=>canNext()&&next();
-function resetFlow(){Object.assign(S,{step:0,title:"",theme:null,photos:[],book:"classic",fmt:"20×20",deliv:0,usePk:true,draft:null,tpl:null,style:null,cov:null,sp:null,spSig:"",lay:"air",rt:true,bw:false});$("done").classList.remove("on");$("edit").classList.remove("open");$("title").value="";document.querySelectorAll("#themes .theme").forEach(t=>t.classList.remove("sel"));drawPhotos();document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on","left"));document.querySelector('.scr[data-s="0"]').classList.add("on");sync()}
+function resetFlow(){Object.assign(S,{step:0,title:"",theme:null,photos:[],book:"classic",fmt:"20×20",deliv:0,usePk:true,draft:null,tpl:null,style:null,cov:null,sp:null,spSig:"",lay:"air",rt:true,bw:false});$("done").classList.remove("on");$("edit").classList.remove("open");$("fin").classList.remove("open");$("title").value="";document.querySelectorAll("#themes .theme").forEach(t=>t.classList.remove("sel"));drawPhotos();document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on","left"));document.querySelector('.scr[data-s="0"]').classList.add("on");sync()}
 function openFlow(theme){resetFlow();if(theme!==undefined)pickTheme(theme);$("flow").classList.add("open")}
 function continueDraft(id){const a=ALBUMS.find(x=>x.id===id);closeSheet("detail");resetFlow();S.draft=id;$("title").value=a.title;S.photos=a.photos.map(IMG);drawPhotos();$("flow").classList.add("open");setTimeout(()=>go(2),350)}
 function drawStack(){const ph=S.photos.length>=3?S.photos:THEMES[S.theme??0][1];$("stack").innerHTML=[ph[1],ph[0],ph[2]].map(p=>`<img src="${IMG(p)}" alt="">`).join("")}
@@ -904,7 +921,7 @@ function checkPhotos(){const n=S.photos.length,my=++chkN,box=$("check");if(!n){b
  Promise.all([Promise.all(sizes),new Promise(r=>setTimeout(r,1100))]).then(([low])=>{if(my!==chkN)return;const bad=low.filter(Boolean).length;
   [...$("grid").children].forEach((d,i)=>d.classList.toggle("low",!!low[i]));
   box.innerHTML=`<div><i>✓</i>${n-bad} из ${n} фото подходят для печати</div>`+(bad?`<div class="w" style="animation-delay:.12s"><i>!</i>${bad} фото маловаты для печати. Авторетушь подтянет резкость, но лучше заменить</div>`:"")+(n<20?`<div class="w" style="animation-delay:.2s"><i>!</i>Маловато фото: альбом выйдет на минимум страниц. Добавить можно и позже</div>`:"")})}
-const PER={air:2,mag:3,col:6};
+const PER={air:2,mag:3,col:6,solo:1};
 const sig=()=>S.lay+"|"+S.photos.join();
 function pages(b){let p=(S.sp&&S.spSig===sig()?S.sp.length:Math.ceil(S.photos.length/PER[S.lay]))*2;return Math.min(b.max,Math.max(b.min,p))}
 function bookPrice(b){const p=pages(b);return b.price+Math.max(0,(p-b.base)/2)*b.step}
@@ -912,6 +929,7 @@ function drawBooks(){const B=BOOKS.find(b=>b.id===S.book);
  const T=curTpl(),o={photo:cover(),title:S.title,date:new Date().toLocaleDateString("ru-RU",{month:"2-digit",year:"numeric"})};$("heroCv").innerHTML=cv(T,o);
  $("pg").textContent=`${pages(B)} стр. · ${S.photos.length} фото`;
  $("tariffs").innerHTML=BOOKS.map(b=>`<div class="tar ${S.book===b.id?"sel":""}" data-id="${b.id}"><div class="nm"><b>${b.name}</b>${b.hit?'<em class="tag">чаще берут</em>':""}<span>${b.note}</span></div><div class="pr">${byn(bookPrice(b))}<small>${pages(b)} стр.</small></div></div>`).join("");
+ {const f=fillInfo(B);$("fit").innerHTML=f.empty?`<div class="w"><i>!</i><span>В макете ${f.have} стр., а в ${B.name} минимум ${f.need}. ${f.empty} стр. пока пустые.<br><button class="lnk" data-a="st">Растянуть макет на ${f.need} стр.</button> · <button class="lnk" data-a="add">Добавить фото</button></span></div>`:`<div><i>✓</i><span>Макет заполнен: ${f.need} стр. и обложка</span></div>`}
  if(!B.fmts.includes(S.fmt))S.fmt=B.fmts[0];
  $("formats").innerHTML=B.fmts.map(f=>`<button class="chip ${f===S.fmt?"sel":""}">${f}</button>`).join("")}
 $("tariffs").onclick=e=>{const t=e.target.closest(".tar");if(!t)return;S.book=t.dataset.id;drawBooks();sync()};
@@ -944,6 +962,7 @@ const LAYS=[["air","Просторно",'<rect class="p" x="1" y="1" width="27" 
 const esc=t=>String(t).replace(/</g,"&lt;");
 function genSpreads(){const ph=S.photos.slice(1).concat(S.photos[0]),n=PER[S.lay];S.sp=[];for(let i=0;i<ph.length;i+=n){const c=ph.slice(i,i+n);while(c.length<n)c.push(null);S.sp.push({lay:S.lay,ph:c,cap:S.title||"Тот самый день"})}S.spSig=sig()}
 function pageHTML(sp,ed){const I=k=>sp.ph[k]?`<i data-k="${k}" ${bg(sp.ph[k])}></i>`:(ed?`<i data-k="${k}" class="emp"></i>`:"<i></i>"),F=k=>sp.ph[k]?`<div class="pp f" data-k="${k}" ${bg(sp.ph[k])}></div>`:`<div class="pp f ${ed?"emp":""}" data-k="${k}"></div>`;
+ if(sp.lay==="solo")return{L:`<div class="pp solo"><p><b class="it">${esc(sp.cap)}</b></p></div>`,R:F(0)};
  if(sp.lay==="air")return{L:F(0),R:`<div class="pp one">${I(1)}</div>`};
  if(sp.lay==="mag")return{L:`<div class="pp"><div class="two">${I(1)}${I(2)}</div><p><b class="it">${esc(sp.cap)}</b></p></div>`,R:F(0)};
  return{L:`<div class="pp g4">${I(0)}${I(1)}${I(2)}${I(3)}</div>`,R:`<div class="pp g2">${I(4)}${I(5)}</div>`}}
@@ -983,7 +1002,7 @@ function drawEdit(){const cov=BI===0,sp=S.sp[BI-1],es=$("estage");$("etitle").te
  else{const h=pageHTML(sp,true);es.innerHTML=`<div class="spread">${h.L}${h.R}</div>`;if(EK===null){const k=sp.ph.findIndex(x=>!x);if(k>=0)EK=k}
   es.querySelectorAll("[data-k]").forEach(e=>e.classList.toggle("sel",+e.dataset.k===EK));
   $("elays").innerHTML=LAYS.map(([id,n,svg])=>`<button class="lay ${sp.lay===id?"sel":""}" data-l="${id}"><svg viewBox="0 0 58 38">${svg}</svg>${n}</button>`).join("");
-  $("ecap").style.display=sp.lay==="mag"?"":"none";$("ecapT").textContent="Подпись";if(document.activeElement!==$("ecapIn"))$("ecapIn").value=sp.cap;$("eDel").disabled=S.sp.length<2;$("eDel").style.opacity=S.sp.length<2?.35:1}
+  $("ecap").style.display=sp.lay==="mag"||sp.lay==="solo"?"":"none";$("ecapT").textContent="Подпись";if(document.activeElement!==$("ecapIn"))$("ecapIn").value=sp.cap;$("eDel").disabled=S.sp.length<2;$("eDel").style.opacity=S.sp.length<2?.35:1}
  $("tray").innerHTML=S.photos.map((p,i)=>`<div data-i="${i}" class="${(cov?cover()===p:sp.ph.includes(p))?"used":""}" ${bg(p)}></div>`).join("");
  $("ehint").textContent=cov?"Нажмите на фото, чтобы поставить его на обложку":EK===null?"Нажмите на место в развороте, потом на фото":"Выберите фото для выделенного места"}
 $("bedit").onclick=()=>{EK=null;drawEdit();$("edit").classList.add("open")};
@@ -995,6 +1014,22 @@ $("ecapIn").oninput=e=>{const v=e.target.value;if(BI===0){$("title").value=v;S.t
 $("eAdd").onclick=()=>{const sp=S.sp[BI-1];S.sp.splice(BI,0,{lay:sp.lay,ph:Array(PER[sp.lay]).fill(null),cap:sp.cap});BI++;EK=0;drawEdit()};
 $("eDel").onclick=()=>{if(S.sp.length<2)return;S.sp.splice(BI-1,1);BI=Math.min(BI,S.sp.length);EK=null;drawEdit()};
 $("eDone").onclick=()=>{$("edit").classList.remove("open");if(S.title.length<2){S.title="Мой альбом";$("title").value=S.title}drawLayout(true);sync()};
+
+/* ---------- итоговый альбом ---------- */
+function fillInfo(B){if(!S.sp||S.spSig!==sig())genSpreads();const have=S.sp.length*2,need=pages(B);return{have,need,empty:Math.max(0,need-have)}}
+function stretch(){const B=BOOKS.find(b=>b.id===S.book),t=pages(B)/2,used=S.sp.flatMap(x=>x.ph).filter(Boolean),ph=used.concat(S.photos.filter(p=>!used.includes(p))),n=ph.length,cap=S.title||"Тот самый день";
+ S.sp=[];let k=0;for(let i=0;i<t;i++){let sz=n<=t?(i<n?1:0):Math.min(6,Math.floor(n/t)+(i<n%t?1:0));const c=ph.slice(k,k+sz);k+=sz;
+  const lay=sz<=1?"solo":sz===2?"air":sz===3?"mag":"col";while(c.length<PER[lay])c.push(null);S.sp.push({lay,ph:c,cap})}
+ drawBooks();sync();toast(`${CHK("#fff")} Макет растянут на ${t*2} стр.`)}
+$("fit").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;b.dataset.a==="st"?stretch():go(1)};
+function openFin(){const B=BOOKS.find(b=>b.id===S.book),f=fillInfo(B),[w,h]=S.fmt.split("×").map(Number),fb=$("finb");fb.classList.toggle("rt",S.rt);fb.classList.toggle("bw",S.bw);
+ let h2=`<p class="fsum">${B.name} · ${S.fmt} см · ${f.need} стр.${f.empty?` · ${f.empty} пока пустые`:""}. Нажмите на разворот, чтобы изменить.</p><div class="fcv" data-i="0">${cv({...curTpl(),bw:false},cvOpts())}<small>Обложка · ${B.note.split(",")[0]}</small></div>`;
+ for(let i=0;i<f.need/2;i++){const sp=S.sp[i],pg=sp?pageHTML(sp):{L:'<div class="pp emp2">пусто</div>',R:'<div class="pp emp2">пусто</div>'};
+  h2+=`<div class="fsp" data-i="${sp?i+1:-1}" style="animation-delay:${Math.min(i,8)*50}ms"><div class="spread" style="aspect-ratio:${2*w}/${h}">${pg.L}${pg.R}</div><small>стр. ${i*2+1}–${i*2+2}</small></div>`}
+ fb.innerHTML=h2;fb.scrollTop=0;$("fin").classList.add("open")}
+$("see").onclick=openFin;$("finDone").onclick=()=>$("fin").classList.remove("open");
+$("finb").onclick=e=>{const t=e.target.closest("[data-i]");if(!t)return;const i=+t.dataset.i;$("fin").classList.remove("open");
+ if(i<0){go(1);return}go(2);BI=i;showBook();setTimeout(()=>$("bedit").click(),450)};
 
 /* ---------- переходы ---------- */
 new MutationObserver(()=>$("phone").classList.toggle("deep",!!document.querySelector(".sheet.open"))).observe($("phone"),{subtree:true,attributes:true,attributeFilter:["class"]});
