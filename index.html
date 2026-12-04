@@ -672,6 +672,10 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 #myAlbums .badge{left:auto;right:14px;top:64px;background:rgba(18,21,27,.62);color:#fff;font-weight:500}
 #myAlbums .ft button{background:var(--soft)}
 #agrid *{background-image:none}
+.st-row{gap:8px;padding:6px 20px 4px;margin-top:8px}
+.sty{flex-direction:row;width:auto;gap:10px;padding:6px 16px 6px 6px;background:var(--soft);border-radius:16px;font-size:15px;font-weight:600;white-space:nowrap}
+.sty i{width:44px;height:44px;border-radius:11px;box-shadow:none;margin:0}
+.sty.add{background:var(--ink);color:#fff}.sty.add i{background:rgba(255,255,255,.14);color:#fff}
 </style>
 </head>
 <body>
@@ -927,7 +931,7 @@ function drawHome(){
  const cur=ALBUMS.find(a=>a.status==="work");
  $("nowBox").innerHTML=cur?`<div class="now" onclick="openAlbum(${cur.id})"><img src="${IMG(cur.photos[0])}" alt=""><div class="t"><b>${cur.title} · ${STAGES[cur.stage].toLowerCase()}</b><span>${cur.when}</span><div class="bar3"><i style="width:${(cur.stage+1)/STAGES.length*100}%"></i></div></div><span style="color:var(--mut2)">›</span></div>`:"";
  $("acount").textContent=ALBUMS.length;
- $("stories").innerHTML=`<button class="sty add" onclick="openFlow()"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span>Новый</span></button>`+THEMES.map(([n,ph],i)=>`<button class="sty" onclick="openFlow(${i})"><i style="background-image:url(${IMG(ph[0])})"></i><span>${n}</span></button>`).join("");
+ $("stories").innerHTML=`<button class="sty add" onclick="openFlow()"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span>Новый альбом</span></button>`+THEMES.map(([n,ph],i)=>`<button class="sty" onclick="openFlow(${i})"><i style="background-image:url(${IMG(ph[0])})"></i><span>${n}</span></button>`).join("");
  $("myAlbums").innerHTML=ALBUMS.map(a=>{const ph=a.photos.map(IMG),sp=[];for(let i=1;i<ph.length;i+=2)sp.push(`<div class="pg1" onclick="openAlbum(${a.id})"><div class="spread"><div class="pp f" style="background-image:url(${ph[i]})"></div><div class="pp one">${ph[i+1]?`<i style="background-image:url(${ph[i+1]})"></i>`:""}</div></div></div>`);
   return `<div class="acard" data-n="${sp.length+1}"><span class="badge">${statusText(a)}</span><div class="pgs"><div class="pg1" onclick="openAlbum(${a.id})">${cv({style:a.cvs||"day",bw:a.bw,c:a.c},{title:a.title,photo:ph[0],date:a.date||""})}</div>${sp.join("")}</div><div class="ft"><div class="tx" onclick="openAlbum(${a.id})"><b>${a.title}</b><span class="pn">Обложка · ${a.photos.length} фото</span></div><button data-d="-1" disabled aria-label="Назад">‹</button><button data-d="1" aria-label="Листать">›</button></div></div>`}).join("");
  document.querySelectorAll("#myAlbums .acard").forEach(c=>{const g=c.querySelector(".pgs"),n=+c.dataset.n,[p,x]=c.querySelectorAll("button"),lab=c.querySelector(".pn"),base=lab.textContent;
