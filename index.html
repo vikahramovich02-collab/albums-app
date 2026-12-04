@@ -751,7 +751,7 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 #layAll{display:flex;width:100%;height:44px;margin-top:14px;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
 .pn .cvpick .cv.on{outline:2px solid var(--ink);outline-offset:3px}
 /* уведомления и поддержка */
-.hbtn.r{justify-self:end;margin:0 -8px 0 0;position:relative}.hbtn.r u{position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:#E5332A;box-shadow:0 0 0 2px #fff}
+.hbtn.r{justify-self:end;margin:0 -8px 0 0;position:relative}.hbtn.r u{position:absolute;right:6px;top:5px;width:9px;height:9px;border-radius:50%;background:#E5332A;box-shadow:0 0 0 2px #fff}
 .hbtn.r.seen u{display:none}
 #inbox .ihd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(var(--st) + 10px) 20px 8px}#inbox .ihd b{font-size:17px;font-weight:700}
 .itabs{display:flex;border-bottom:1px solid var(--line);padding:0 20px}
@@ -770,6 +770,24 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .qk{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 20px}.qk button{flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px var(--soft2);background:none;font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
 .send{display:flex;gap:8px;padding:8px 16px calc(var(--sb) + 14px)}.send input{flex:1;min-width:0;height:46px;border-radius:999px;border:0;background:var(--soft);padding:0 18px;font:inherit;font-size:15px;outline:0;color:var(--ink)}
 .send button{width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+/* выделение объектов */
+.bstage [data-k].sel{box-shadow:none}
+.selbox{position:absolute;border:2px solid var(--ac);border-radius:3px;pointer-events:none;z-index:5;animation:selin .18s ease-out}
+@keyframes selin{from{opacity:0;transform:scale(1.06)}}
+.selbox i{position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;border:1.5px solid var(--ac);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.selbox i:nth-child(1){left:-7px;top:-7px}.selbox i:nth-child(2){right:-7px;top:-7px}.selbox i:nth-child(3){left:-7px;bottom:-7px}.selbox i:nth-child(4){right:-7px;bottom:-7px}
+#otools{display:none}
+.tools .okb{width:46px;align-self:center}.tools .okb i{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff}
+.tools button:disabled{opacity:.3}
+.chs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px 4px}
+.chs button{flex-shrink:0;height:46px;padding:0 18px;border-radius:14px;border:0;background:var(--soft);font:inherit;font-size:16px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.chs button.on{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.sws{display:flex;gap:12px;padding:4px 2px}.sws button{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(18,21,27,.15);position:relative}
+.sws button.on{outline:2px solid var(--ink);outline-offset:3px}
+.sws button.no{background:#fff}.sws button.no::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:1.5px;background:#E5332A;transform:rotate(-45deg)}
+.coin{background:var(--ink);box-shadow:none;transform:none}.coin i{color:#fff;font-weight:400;margin:-1px 0 0 1px}
+.coin.big{width:56px;height:56px}.coin.big i{font-size:32px}
+.hbtn svg{width:26px;height:26px;display:block}
 </style>
 </head>
 <body>
@@ -787,7 +805,7 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 
   <!-- ===== ГЛАВНАЯ ===== -->
   <div class="tab scroll on" data-t="home">
-   <div class="hrow h3"><button class="hbtn" onclick="tab('me')" aria-label="Настройки"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><div class="logo">pic<span class="it">Pac</span></div><button class="hbtn r" id="bell" onclick="openInbox()" aria-label="Уведомления"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><u></u></button></div>
+   <div class="hrow h3"><button class="hbtn" onclick="tab('me')" aria-label="Настройки"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 7.5h8.600M17.400 7.500h3.100M3.500 16.500h3.100M11.900 16.500h8.600"/><circle cx="14.750" cy="7.500" r="2.650"/><circle cx="9.250" cy="16.500" r="2.650"/></svg></button><div class="logo">pic<span class="it">Pac</span></div><button class="hbtn r" id="bell" onclick="openInbox()" aria-label="Уведомления"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 16.200V10.500a6.500 6.500 0 0 1 13 0v5.700l1.800 2.300H3.700z"/><path d="M9.800 21a2.400 2.400 0 0 0 4.400 0"/></svg><u></u></button></div>
    <div class="st-row" id="stories"></div>
    <div id="nowBox"></div>
    <div class="sec"><b>Мои альбомы</b><span onclick="tab('albums')"><span id="acount"></span> ›</span></div>
@@ -915,8 +933,10 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
       <div class="row" id="useBw"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></span><div class="t"><b>Чёрно-белый</b><span>Весь альбом в одном тоне</span></div><span class="tg" id="tgBw"></span></div>
       </div>
         <div class="cmp" id="cmp"><div class="a"></div><div class="b"></div><i class="h"></i><span class="l1">До</span><span class="l2">После</span></div></div>
+       <div class="pn" data-p="font"><div class="chs" id="pnFont"></div></div><div class="pn" data-p="size"><div class="chs" id="pnSize"></div></div><div class="pn" data-p="color"><div class="sws" id="pnColor"></div></div>
        <div class="pn" data-p="pg"><div class="sub" id="laySub"></div><div class="eact" id="eact"><button class="pill" id="eAdd">+ Разворот</button><button class="pill" id="eDel">Удалить разворот</button></div></div>
       </div>
+      <div class="tools" id="otools"></div>
       <div class="tools" id="tools">
        <button data-p="lay"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M12 4v16M12 12h9"/></svg></i>Макет</button>
        <button data-p="ph"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 18l5-5 3.5 3 3-3L21 17"/></svg></i>Фото</button>
@@ -1001,13 +1021,13 @@ const TPL=[
  {id:"t1",cat:"Путешествия",style:"full",t1:"Море",date:"лето 2026",photo:"sea"},
  {id:"t2",cat:"Путешествия",style:"classic",t1:"Горы",t2:"наш поход",date:"09.2026",photo:"mountains"}];
 function cv(t,o={}){const s=t.style,u=!!o.title,T=o.title||t.t1,D=o.date||t.date||"",t2=u?"":(t.t2||""),b=u?(o.date||""):(t.b||"");
- const P=`<div class="ph ${t.bw?"bw":""}" style="background-image:url(${o.photo||IMG(t.photo)})"></div>`;let h="";
- if(s==="classic")h=`<div class="t">${T}</div>${t2?`<div class="mono">${t2}</div>`:""}${P}<div class="mono">${D}</div>`;
- if(s==="day")h=`<div class="t">${T}</div>${P}<div class="d">${D}</div>`;
- if(s==="full")h=`<div class="d">${D}</div><div class="hand">${T}</div>`;
- if(s==="linen")h=`<div class="hand">${T}</div>${P}<div class="b">${b||D}</div>`;
- if(s==="bold")h=`<div class="t">${T}</div>${P}<div class="b">${b||D}</div>`;
- if(s==="school")h=`<div class="k">${u?"":(t.k||"")}</div><div class="hand h1">${T}</div>${P}<div class="hand h2">${t2||D}</div><div class="b">${u?"":(t.b||"")}</div>`;
+ const ts=` data-o="t"${o.tx?txStyle(o.tx):""}`;const P=`<div class="ph ${t.bw?"bw":""}" style="background-image:url(${o.photo||IMG(t.photo)})${pfs(o.photo||"")}"></div>`;let h="";
+ if(s==="classic")h=`<div class="t"${ts}>${T}</div>${t2?`<div class="mono">${t2}</div>`:""}${P}<div class="mono">${D}</div>`;
+ if(s==="day")h=`<div class="t"${ts}>${T}</div>${P}<div class="d">${D}</div>`;
+ if(s==="full")h=`<div class="d">${D}</div><div class="hand"${ts}>${T}</div>`;
+ if(s==="linen")h=`<div class="hand"${ts}>${T}</div>${P}<div class="b">${b||D}</div>`;
+ if(s==="bold")h=`<div class="t"${ts}>${T}</div>${P}<div class="b">${b||D}</div>`;
+ if(s==="school")h=`<div class="k">${u?"":(t.k||"")}</div><div class="hand h1"${ts}>${T}</div>${P}<div class="hand h2">${t2||D}</div><div class="b">${u?"":(t.b||"")}</div>`;
  return `<div class="cv cv-${s}" ${t.c?`style="--c:${t.c}"`:""}>${s==="full"?P:""}<div class="in">${h}</div></div>`}
 let tcat="all";
 $("tseg").onclick=e=>{const b=e.target.closest("button");if(!b)return;tcat=b.dataset.c;[...$("tseg").children].forEach(x=>x.classList.toggle("on",x===b));drawTpl()};
@@ -1072,7 +1092,7 @@ $("themes").innerHTML=THEMES.map(([n,ph],i)=>`<button class="theme" data-i="${i}
 function pickTheme(i){S.theme=i;$("title").value=THEMES[i][0];document.querySelectorAll("#themes .theme").forEach(t=>t.classList.toggle("sel",+t.dataset.i===i));sync()}
 $("themes").onclick=e=>{const b=e.target.closest(".theme");if(b)pickTheme(+b.dataset.i)};
 $("title").oninput=sync;$("title").onkeydown=e=>{if(e.key==="Enter"&&canNext())next()};$("go1").onclick=()=>canNext()&&next();
-function resetFlow(){Object.assign(S,{step:0,title:"",theme:null,photos:[],book:"classic",fmt:"20×20",deliv:0,usePk:true,draft:null,tpl:null,style:null,cov:null,sp:null,spSig:"",lay:"air",rt:true,bw:false});$("done").classList.remove("on");PAN=null;EK=null;$("fin").classList.remove("open");$("title").value="";document.querySelectorAll("#themes .theme").forEach(t=>t.classList.remove("sel"));drawPhotos();document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on","left"));document.querySelector('.scr[data-s="0"]').classList.add("on");sync()}
+function resetFlow(){Object.assign(S,{step:0,title:"",theme:null,photos:[],book:"classic",fmt:"20×20",deliv:0,usePk:true,draft:null,tpl:null,style:null,cov:null,sp:null,spSig:"",lay:"air",rt:true,bw:false});$("done").classList.remove("on");PAN=null;EK=null;OBT=null;S.tx=null;for(const k in PF)delete PF[k];$("fin").classList.remove("open");$("title").value="";document.querySelectorAll("#themes .theme").forEach(t=>t.classList.remove("sel"));drawPhotos();document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on","left"));document.querySelector('.scr[data-s="0"]').classList.add("on");sync()}
 let fcat="all";
 function drawFtpl(){[...$("fcat").children].forEach(b=>b.classList.toggle("on",b.dataset.c===fcat));const R=["3/4","1/1","4/5","3/4","5/6","1/1"];
  $("ftpl").innerHTML=TPL.filter(t=>fcat==="all"||t.cat===fcat).map((t,i)=>`<div class="pin ${S.tpl===t.id?"sel":""}" data-id="${t.id}"><div class="pbx" style="aspect-ratio:${R[i%6]}">${cv(t)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${STYN[t.style]}</span></div>`).join("")}
@@ -1113,7 +1133,7 @@ const sig=()=>S.lay+"|"+S.photos.join();
 function pages(b){let p=(S.sp&&S.spSig===sig()?S.sp.length:Math.ceil(S.photos.length/PER[S.lay]))*2;return Math.min(b.max,Math.max(b.min,p))}
 function bookPrice(b){const p=pages(b);return b.price+Math.max(0,(p-b.base)/2)*b.step}
 function drawBooks(){const B=BOOKS.find(b=>b.id===S.book);
- const T=curTpl(),o={photo:cover(),title:S.title,date:new Date().toLocaleDateString("ru-RU",{month:"2-digit",year:"numeric"})};$("heroCv").innerHTML=cv(T,o);
+ const T=curTpl(),o=cvOpts();$("heroCv").innerHTML=cv(T,o);
  $("pg").textContent=`${pages(B)} стр. · ${S.photos.length} фото`;
  $("tariffs").innerHTML=BOOKS.map(b=>`<div class="tar ${S.book===b.id?"sel":""}" data-id="${b.id}"><div class="nm"><b>${b.name}</b>${b.hit?'<em class="tag">чаще берут</em>':""}<span>${b.note}</span></div><div class="pr">${byn(bookPrice(b))}<small>${pages(b)} стр.</small></div></div>`).join("");
  {const f=fillInfo(B);$("fit").innerHTML=f.empty?`<div class="w"><i>!</i><span>В макете ${f.have} стр., а в ${B.name} минимум ${f.need}. ${f.empty} стр. пока пустые.<br><button class="lnk" data-a="st">Растянуть макет на ${f.need} стр.</button> · <button class="lnk" data-a="add">Добавить фото</button></span></div>`:`<div><i>✓</i><span>Макет заполнен: ${f.need} стр. и обложка</span></div>`}
@@ -1142,7 +1162,10 @@ function pay(){const c=calc();const d=new Date();d.setDate(d.getDate()+3+(S.deli
 
 /* ---------- превью альбома ---------- */
 let BI=0,BSP=[],flipping=false;
-const bg=p=>`style="background-image:url(${p})"`;
+const PF={},FONTS=[["Как в шаблоне",""],["Гротеск","'Onest',sans-serif;font-style:normal;text-transform:none"],["Антиква","'Cormorant Garamond',serif;font-style:normal"],["Курсив","'Playfair Display',serif;font-style:italic;text-transform:none"],["Рукописный","'Great Vibes',cursive;font-style:normal;text-transform:none"]];
+function pfs(p){const f=PF[p];return f?(f.fl?";transform:scaleX(-1)":"")+(f.bw?";filter:grayscale(1) brightness(var(--b,1)) contrast(var(--k,1))":""):""}
+function txStyle(tx){let st="";if(tx.f>0)st+="font-family:"+FONTS[tx.f][1]+";";if(tx.s&&tx.s!==1)st+="zoom:"+tx.s+";";if(tx.c)st+="color:"+tx.c+";text-shadow:none;";return st?` style="${st}"`:""}
+const bg=p=>`style="background-image:url(${p})${pfs(p)}"`;
 const LAYS=[["air","Просторно",'<rect class="p" x="1" y="1" width="27" height="36" rx="2"/><rect class="p" x="30" y="1" width="27" height="36" rx="2"/><rect class="f" x="1" y="1" width="27" height="36" rx="2"/><rect class="f" x="38" y="10" width="11" height="15"/>'],
  ["mag","Журнал",'<rect class="p" x="1" y="1" width="27" height="36" rx="2"/><rect class="p" x="30" y="1" width="27" height="36" rx="2"/><rect class="f" x="30" y="1" width="27" height="36" rx="2"/><rect class="f" x="5" y="8" width="9" height="12"/><rect class="f" x="16" y="8" width="9" height="12"/><rect class="f" x="5" y="24" width="14" height="2"/>'],
  ["col","Коллаж",'<rect class="p" x="1" y="1" width="27" height="36" rx="2"/><rect class="p" x="30" y="1" width="27" height="36" rx="2"/><rect class="f" x="4" y="4" width="10" height="14"/><rect class="f" x="15" y="4" width="10" height="14"/><rect class="f" x="4" y="20" width="10" height="14"/><rect class="f" x="15" y="20" width="10" height="14"/><rect class="f" x="33" y="4" width="21" height="14"/><rect class="f" x="33" y="20" width="21" height="14"/>'],
@@ -1150,18 +1173,21 @@ const LAYS=[["air","Просторно",'<rect class="p" x="1" y="1" width="27" 
 const esc=t=>String(t).replace(/</g,"&lt;");
 function genSpreads(){const ph=S.photos.slice(1).concat(S.photos[0]),n=PER[S.lay];S.sp=[];for(let i=0;i<ph.length;i+=n){const c=ph.slice(i,i+n);while(c.length<n)c.push(null);S.sp.push({lay:S.lay,ph:c,cap:S.title||"Тот самый день"})}S.spSig=sig()}
 function pageHTML(sp,ed){const I=k=>sp.ph[k]?`<i data-k="${k}" ${bg(sp.ph[k])}></i>`:(ed?`<i data-k="${k}" class="emp"></i>`:"<i></i>"),F=k=>sp.ph[k]?`<div class="pp f" data-k="${k}" ${bg(sp.ph[k])}></div>`:`<div class="pp f ${ed?"emp":""}" data-k="${k}"></div>`;
- if(sp.lay==="solo")return{L:`<div class="pp solo"><p><b class="it">${esc(sp.cap)}</b></p></div>`,R:F(0)};
+ if(sp.lay==="solo")return{L:`<div class="pp solo"><p><b class="it"${txStyle(sp.tx||{})}>${esc(sp.cap)}</b></p></div>`,R:F(0)};
  if(sp.lay==="air")return{L:F(0),R:`<div class="pp one">${I(1)}</div>`};
- if(sp.lay==="mag")return{L:`<div class="pp"><div class="two">${I(1)}${I(2)}</div><p><b class="it">${esc(sp.cap)}</b></p></div>`,R:F(0)};
+ if(sp.lay==="mag")return{L:`<div class="pp"><div class="two">${I(1)}${I(2)}</div><p><b class="it"${txStyle(sp.tx||{})}>${esc(sp.cap)}</b></p></div>`,R:F(0)};
  return{L:`<div class="pp g4">${I(0)}${I(1)}${I(2)}${I(3)}</div>`,R:`<div class="pp g2">${I(4)}${I(5)}</div>`}}
-const cvOpts=()=>({photo:cover(),title:S.title,date:new Date().toLocaleDateString("ru-RU",{month:"2-digit",year:"numeric"})});
-let EK=null,PAN=null;
+const cvOpts=()=>({tx:S.tx,photo:cover(),title:S.title,date:new Date().toLocaleDateString("ru-RU",{month:"2-digit",year:"numeric"})});
+let EK=null,PAN=null,OBT=null;
+const curTx=()=>BI===0?(S.tx||(S.tx={})):(S.sp[BI-1].tx||(S.sp[BI-1].tx={}));const selPh=()=>BI===0?cover():(S.sp[BI-1]&&S.sp[BI-1].ph[EK]);
 function showBook(noan){const st=$("bstage");st.classList.toggle("rt",S.rt);st.classList.toggle("bw",S.bw);
  st.innerHTML=BI===0?cv({...curTpl(),bw:false},cvOpts()):`<div class="spread ${noan?"noan":""}">${BSP[BI-1].L}${BSP[BI-1].R}</div>`;
  if(noan&&BI===0)st.querySelector(".cv").style.animation="none";
  if(BI>0)st.querySelectorAll("[data-k]").forEach(e=>e.classList.toggle("sel",+e.dataset.k===EK));
- $("bcount").textContent=BI===0?"Обложка":`Разворот ${BI} из ${BSP.length}`;$("bprev").disabled=BI===0;$("bnext").disabled=BI>=BSP.length;drawStrip();drawPanel()}
-function flipTo(n){if(flipping||n<0||n>BSP.length||n===BI)return;const st=$("bstage"),dir=n>BI?1:-1,old=BI;EK=null;
+ $("bcount").textContent=BI===0?"Обложка":`Разворот ${BI} из ${BSP.length}`;$("bprev").disabled=BI===0;$("bnext").disabled=BI>=BSP.length;drawStrip();drawPanel();drawSel()}
+function drawSel(){const st=$("bstage");let el=null;if(OBT==="txt")el=st.querySelector(BI===0?'[data-o="t"]':"p b");else if(OBT==="ph")el=BI===0?st.querySelector(".cv .ph"):st.querySelector(`[data-k="${EK}"]`);
+ if(!el)return;const r=el.getBoundingClientRect(),R=st.getBoundingClientRect(),d=document.createElement("div");d.className="selbox";d.style.cssText=`left:${r.left-R.left-4}px;top:${r.top-R.top-4}px;width:${r.width+8}px;height:${r.height+8}px`;d.innerHTML="<i></i><i></i><i></i><i></i>";st.appendChild(d)}
+function flipTo(n){if(flipping||n<0||n>BSP.length||n===BI)return;const st=$("bstage"),dir=n>BI?1:-1,old=BI;EK=null;OBT=null;
  if(old===0||n===0){flipping=true;st.classList.add("sw");setTimeout(()=>{BI=n;showBook();st.classList.remove("sw");flipping=false},240);return}
  flipping=true;const A=BSP[old-1],B=BSP[n-1];BI=n;showBook(true);const sp=st.querySelector(".spread");
  const stat=document.createElement("div");stat.className="fstat "+(dir>0?"l":"r");stat.innerHTML=dir>0?A.L:A.R;
@@ -1174,7 +1200,7 @@ function drawStrip(){const ps=$("pstrip");ps.innerHTML=`<button class="pt ${BI==
 function drawPanel(){const cov=BI===0,sp=S.sp[BI-1],n=S.sp.length;
  $("panel").classList.toggle("open",!!PAN);document.querySelectorAll("#panel .pn").forEach(p=>p.classList.toggle("on",p.dataset.p===PAN));
  [...$("tools").children].forEach(b=>b.classList.toggle("on",b.dataset.p===PAN));document.querySelector('.scr[data-s="2"]').classList.toggle("up",!!PAN);
- $("pnT").textContent={lay:cov?"Стиль обложки":"Макет разворота",ph:cov?"Фото на обложку":"Фото",txt:cov?"Название":"Подпись",fx:"Ретушь",pg:"Страницы"}[PAN]||"";$("cvpick").style.display=cov?"":"none";$("elays").style.display=$("layAll").style.display=cov?"none":"";
+ $("pnT").textContent={lay:cov?"Стиль обложки":"Макет разворота",ph:cov?"Фото на обложку":"Фото",txt:cov?"Название":"Подпись",fx:"Ретушь",pg:"Страницы",font:"Шрифт",size:"Размер текста",color:"Цвет текста"}[PAN]||"";drawObj(cov,sp);$("cvpick").style.display=cov?"":"none";$("elays").style.display=$("layAll").style.display=cov?"none":"";
  if(!cov)$("elays").innerHTML=LAYS.map(([id,nm,svg])=>`<button class="lay ${sp.lay===id?"sel":""}" data-l="${id}"><svg viewBox="0 0 58 38">${svg}</svg>${nm}</button>`).join("");
  const hasT=cov||sp.lay==="mag"||sp.lay==="solo";$("ecapIn").parentNode.style.display=hasT?"":"none";$("txtNo").style.display=hasT?"none":"";
  $("ecapIn").placeholder=cov?"Название на обложке":"Подпись";if(document.activeElement!==$("ecapIn"))$("ecapIn").value=cov?S.title:sp.cap;
@@ -1184,22 +1210,42 @@ function drawPanel(){const cov=BI===0,sp=S.sp[BI-1],n=S.sp.length;
  $("tgRt").classList.toggle("on",S.rt);$("tgBw").classList.toggle("on",S.bw);
  const c=$("cmp");c.style.display=S.rt?"":"none";c.querySelector(".a").style.backgroundImage=c.querySelector(".b").style.backgroundImage=`url(${cover()})`;
  c.querySelector(".a").style.filter=S.bw?"grayscale(1)":"";c.querySelector(".b").style.filter=S.bw?"grayscale(1) brightness(1.07) contrast(1.1)":""}
-function drawLayout(keep){if(!S.sp||S.spSig!==sig())genSpreads();BSP=S.sp.map(x=>pageHTML(x,true));if(!keep){BI=0;EK=null;PAN=null}BI=Math.min(BI,BSP.length);drawCovers();showBook(keep)}
+const OIC={"rep": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2\"/><path d=\"M20 4v4h-4M4 20v-4h4\"/></svg>", "bw": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18z\" fill=\"currentColor\"/></svg>", "fl": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v18M8 7l-5 5 5 5zM16 7l5 5-5 5z\"/></svg>", "del": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/></svg>", "edit": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2.5\"/><path d=\"M7 10h.01M11 10h.01M15 10h.01M8 14h8\"/></svg>", "font": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19L10 5l6 14M6.5 14h7M17 12c3-2 4 0 4 2v5M21 16c-4-.5-4 3-2 3s2-1 2-2\"/></svg>", "size": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 18l4-10 4 10M4.5 15h5M13 18l4.5-12L22 18M14.7 14h5.6\"/></svg>", "color": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3c4 4.5 6 7.5 6 10.5a6 6 0 0 1-12 0C6 10.5 8 7.500 12 3z\"/></svg>", "ok": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>"};
+function drawObj(cov,sp){const ot=$("otools");$("tools").style.display=OBT?"none":"";ot.style.display=OBT?"flex":"none";if(!OBT)return;
+ const ph=OBT==="ph",f=ph&&PF[selPh()]||{},L=ph?[["rep","Заменить",PAN==="ph"],["bw","Ч/б",f.bw,!selPh()],["fl","Отразить",f.fl,!selPh()],["del","Убрать",0,cov||!selPh()]]:[["edit","Править",PAN==="txt"],["font","Шрифт",PAN==="font"],["size","Размер",PAN==="size"],["color","Цвет",PAN==="color"]];
+ ot.innerHTML=L.map(([a,n,on,dis])=>`<button data-a="${a}" class="${on?"on":""}" ${dis?"disabled":""}><i>${OIC[a]}</i>${n}</button>`).join("")+`<button data-a="ok" class="okb" aria-label="Готово"><i>${OIC.ok}</i></button>`;
+ if(ph)return;const tx=curTx(),fi=tx.f||0,si=tx.s||1,ci=tx.c||"";
+ $("pnFont").innerHTML=FONTS.map(([n,ff],i)=>`<button data-p="f" data-v="${i}" class="${fi===i?"on":""}" style="font-family:${ff||"inherit"}">${n}</button>`).join("");
+ $("pnSize").innerHTML=[[.8,"Мельче"],[1,"Как в шаблоне"],[1.25,"Крупнее"],[1.5,"Крупно"]].map(([v,n])=>`<button data-p="s" data-v="${v}" class="${si===v?"on":""}">${n}</button>`).join("");
+ $("pnColor").innerHTML=["","#12151B","#FFFFFF","#6B7280","#B03A78","#3B55E6","#C8A24A"].map(c=>`<button data-p="c" data-v="${c}" class="${ci===c?"on":""} ${c?"":"no"}" style="${c?"background:"+c:""}" aria-label="${c||"как в шаблоне"}"></button>`).join("")}
+$("otools").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const a=b.dataset.a,sp=S.sp[BI-1];
+ if(a==="ok"){OBT=null;EK=null;PAN=null}
+ else if(a==="edit")PAN=PAN==="txt"?null:"txt";
+ else if(a==="font"||a==="size"||a==="color")PAN=PAN===a?null:a;
+ else if(a==="rep")PAN=PAN==="ph"?null:"ph";
+ else if(a==="bw"||a==="fl"){const u=selPh();if(u){PF[u]=PF[u]||{};PF[u][a]=!PF[u][a]}}
+ else if(a==="del"){sp.ph[EK]=null;PAN="ph"}
+ drawLayout(true);if(a==="edit"&&PAN==="txt")$("ecapIn").focus()};
+$("panel").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;const tx=curTx(),k=b.dataset.p;tx[k]=k==="c"?b.dataset.v:+b.dataset.v;drawLayout(true)});
+function drawLayout(keep){if(!S.sp||S.spSig!==sig())genSpreads();BSP=S.sp.map(x=>pageHTML(x,true));if(!keep){BI=0;EK=null;PAN=null;OBT=null}BI=Math.min(BI,BSP.length);drawCovers();showBook(keep)}
 $("tools").onclick=e=>{const b=e.target.closest("button");if(!b)return;PAN=PAN===b.dataset.p?null:b.dataset.p;if(!PAN)EK=null;showBook(true)};
-$("pnX").onclick=()=>{PAN=null;EK=null;showBook(true)};
+$("pnX").onclick=()=>{PAN=null;if(!OBT)EK=null;showBook(true)};
+
 $("pstrip").onclick=e=>{const b=e.target.closest(".pt");if(b)flipTo(+b.dataset.i)};
 $("useRt").onclick=()=>{S.rt=!S.rt;drawLayout(true)};$("useBw").onclick=()=>{S.bw=!S.bw;drawLayout(true)};
 $("bprev").onclick=()=>flipTo(BI-1);$("bnext").onclick=()=>flipTo(BI+1);
 {const st=$("bstage");let x0=null;
  st.addEventListener("pointerdown",e=>{x0=e.clientX});
  st.addEventListener("pointerup",e=>{if(x0===null||flipping)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>30){flipTo(BI+(dx<0?1:-1));return}
-  if(BI===0){if(!e.target.closest(".cv"))return;PAN=e.target.closest(".ph")?"ph":"txt"}
-  else{const k=e.target.closest("[data-k]");if(k){EK=+k.dataset.k;PAN="ph"}else if(e.target.closest("p"))PAN="txt";else return}
+  const was=OBT;PAN=null;EK=null;OBT=null;
+  if(BI===0){if(e.target.closest('[data-o="t"]'))OBT="txt";else if(e.target.closest(".cv"))OBT="ph"}
+  else{const k=e.target.closest("[data-k]");if(k){EK=+k.dataset.k;OBT="ph";if(!S.sp[BI-1].ph[EK])PAN="ph"}else if(e.target.closest("p"))OBT="txt"}
+  if(!OBT&&!was)return;
   showBook(true)});
  const c=$("cmp"),mv=e=>{const r=c.getBoundingClientRect();c.style.setProperty("--x",Math.max(4,Math.min(96,(e.clientX-r.left)/r.width*100))+"%")};
  c.addEventListener("pointerdown",e=>{c.setPointerCapture(e.pointerId);mv(e);c.onpointermove=mv});c.addEventListener("pointerup",()=>c.onpointermove=null);c.addEventListener("pointercancel",()=>c.onpointermove=null)}
 $("tray").onclick=e=>{const t=e.target.closest("[data-i]");if(!t)return;const p=S.photos[+t.dataset.i];
- if(BI===0)S.cov=p;else{const sp=S.sp[BI-1];let k=EK;if(k===null){k=sp.ph.findIndex(x=>!x);if(k<0)k=0}const was=sp.ph.indexOf(p);if(was>=0&&was!==k)sp.ph[was]=sp.ph[k];sp.ph[k]=p;EK=null}drawLayout(true)};
+ if(BI===0)S.cov=p;else{const sp=S.sp[BI-1];let k=EK;if(k===null){k=sp.ph.findIndex(x=>!x);if(k<0)k=0}const was=sp.ph.indexOf(p);if(was>=0&&was!==k)sp.ph[was]=sp.ph[k];sp.ph[k]=p;EK=null}if(OBT){OBT=null;EK=null;PAN=null}drawLayout(true)};
 $("elays").onclick=e=>{const b=e.target.closest(".lay");if(!b)return;const sp=S.sp[BI-1];sp.lay=b.dataset.l;sp.ph=sp.ph.slice(0,PER[sp.lay]);while(sp.ph.length<PER[sp.lay])sp.ph.push(null);EK=null;drawLayout(true)};
 $("layAll").onclick=()=>{S.lay=S.sp[BI-1].lay;genSpreads();BI=Math.min(BI,S.sp.length);EK=null;drawLayout(true);toast(`${CHK("#fff")} Макет применён ко всем разворотам`)};
 $("ecapIn").oninput=e=>{const v=e.target.value;if(BI===0){$("title").value=v;S.title=v.trim();showBook(true)}else{S.sp[BI-1].cap=v;BSP=S.sp.map(x=>pageHTML(x,true));const b=$("bstage").querySelector("p b");if(b)b.textContent=v}};
