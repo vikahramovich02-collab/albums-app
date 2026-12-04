@@ -635,6 +635,43 @@ h1 .it{font-family:inherit;font-style:normal;font-weight:600;color:var(--mut2)}
 .ob.in .oC .af{animation:wipe 3.2s .4s cubic-bezier(.6,0,.3,1) infinite alternate}.ob.in .oC b{animation:wipeL 3.2s .4s cubic-bezier(.6,0,.3,1) infinite alternate}
 @keyframes wipe{0%,12%{clip-path:inset(0 0 0 100%)}88%,100%{clip-path:inset(0 0 0 0)}}@keyframes wipeL{0%,12%{left:100%}88%,100%{left:0}}
 .oC span{position:absolute;bottom:12px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.9)}.oC .l1{left:12px}.oC .l2{right:12px}
+
+/* ===== v5: стилистика как в инсте (плоско, серо-голубые плашки, сетки без зазоров, стекло) ===== */
+:root{--soft:#EFF1F4;--soft2:#DFE2E8;--ink:#12151B;--mut:#6B7280;--mut2:#A3A9B5;--line:rgba(18,21,27,.08);--sh:0 0 0 1px rgba(18,21,27,.05),0 6px 18px rgba(18,21,27,.07);--ac:#3B55E6}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Onest,system-ui,sans-serif}
+h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.14}h1 .it{color:inherit;font-weight:700}.ob h1{font-size:27px}
+.sec b{font-size:18px;font-weight:700}.sec span[onclick]{color:var(--ac);font-weight:600;font-size:15px;cursor:pointer}
+.hero,.bookv,.estage,.fcv,.apgw,.obv,.thero,.drop,.theme,.acard .pgs,.pkbig{background-image:none}
+.pill,.cta{border-radius:14px;font-weight:600}.pill.light{background:var(--soft);box-shadow:none}.hero .see,.dtop .pill.light{background:#fff;box-shadow:var(--sh)}
+.rows,.tar,.now,.drop,.pkbig,.list{box-shadow:none;background:var(--soft);border-radius:18px}
+.field{background:#fff;box-shadow:0 0 0 1.5px var(--soft2);border-radius:16px}.field:focus-within{box-shadow:0 0 0 2px var(--ink)}
+.tar.sel{background:#fff;box-shadow:0 0 0 2px var(--ink)}.tar .nm b{font-family:inherit;font-size:19px;font-weight:700}
+.pkbig .n b{font-family:inherit;font-weight:700;font-size:44px}
+.theme{border-radius:20px}.theme span{font-family:inherit;font-style:normal;font-weight:600;font-size:16px}
+.theme.sel{background:#fff;box-shadow:0 0 0 2px var(--ink);transform:none}
+.grid{gap:2px;margin:0 -20px}.grid div{border-radius:0;box-shadow:none;aspect-ratio:1}
+.fch button,.seg button{background:none;box-shadow:inset 0 0 0 1.5px var(--soft2);font-weight:600;color:var(--ink)}
+.fch button.on,.seg button.on{background:var(--soft);color:var(--ink);box-shadow:none}.seg{background:none;padding:0;gap:6px}
+.tile .bx,.hero,.bookv,.estage,.fcv,.lay{border-radius:18px}.check div{border-radius:14px}
+.lay.sel{box-shadow:0 0 0 2px var(--ink)}
+.hrow.h3{display:grid;grid-template-columns:1fr auto 1fr}.hrow.h3 .piks{justify-self:end}
+.hbtn{justify-self:start;width:40px;height:40px;margin-left:-8px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.st-row{display:flex;gap:10px;overflow-x:auto;margin:10px -20px 0;padding:4px 16px 8px;scrollbar-width:none}.st-row::-webkit-scrollbar{display:none}
+.sty{border:0;background:none;font:inherit;font-size:12px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;flex-shrink:0;width:82px;transition:transform .18s}.sty:active{transform:scale(.94)}
+.sty i{width:70px;height:70px;border-radius:50%;background:center/cover var(--soft);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--soft2);margin:5px 0 0;display:grid;place-items:center}
+.sty.add i{background:#fff}
+.dock{background:none}
+.dock nav{gap:2px;padding:5px;background:rgba(232,234,239,.66);backdrop-filter:blur(26px) saturate(1.9);-webkit-backdrop-filter:blur(26px) saturate(1.9);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 34px rgba(18,21,27,.18)}
+.dock nav button{width:60px;height:48px;color:var(--ink)}.dock nav button.on{background:rgba(18,21,27,.1)}
+.dock nav .plus{width:60px;height:48px;background:none;color:var(--ink);box-shadow:none;border-radius:999px;pointer-events:auto}
+#myAlbums{display:block;overflow:visible;margin:0 -20px;padding:0}
+#myAlbums .acard{width:auto;border-radius:0;background:none;display:flex;flex-direction:column;margin-bottom:10px;overflow:visible}
+#myAlbums .ft{order:-1;margin:0;padding:6px 14px 10px 20px;background:none;border-radius:0}
+#myAlbums .ft b{font-weight:600}
+#myAlbums .pgs{height:340px;background:var(--soft)}#myAlbums .pg1{padding-top:0}#myAlbums .pg1 .cv{width:180px}#myAlbums .pg1 .spread{width:calc(100% - 40px)}
+#myAlbums .badge{left:auto;right:14px;top:64px;background:rgba(18,21,27,.62);color:#fff;font-weight:500}
+#myAlbums .ft button{background:var(--soft)}
+#agrid *{background-image:none}
 </style>
 </head>
 <body>
@@ -652,9 +689,8 @@ h1 .it{font-family:inherit;font-style:normal;font-weight:600;color:var(--mut2)}
 
   <!-- ===== ГЛАВНАЯ ===== -->
   <div class="tab scroll on" data-t="home">
-   <div class="hrow"><div class="logo">pic<span class="it">Pac</span></div><button class="piks" data-pk onclick="tab('me')"><span class="pkn">350</span><span class="coin"><i>P</i></span></button></div>
-   <h1 style="margin-top:22px">Ваши <span class="it">истории</span></h1>
-   <div class="ask" onclick="openFlow()"><span>Какой альбом соберём?</span><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></div>
+   <div class="hrow h3"><button class="hbtn" onclick="openFlow()" aria-label="Новый альбом"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button><div class="logo">pic<span class="it">Pac</span></div><button class="piks" data-pk onclick="tab('me')"><span class="pkn">350</span><span class="coin"><i>P</i></span></button></div>
+   <div class="st-row" id="stories"></div>
    <div id="nowBox"></div>
    <div class="sec"><b>Мои альбомы</b><span onclick="tab('albums')"><span id="acount"></span> ›</span></div>
    <div class="hs" id="myAlbums"></div>
@@ -885,11 +921,13 @@ $("cvpick").onclick=e=>{const c=e.target.closest(".cv");if(!c)return;S.style=c.d
 
 /* ---------- вкладки ---------- */
 function tab(t){const _o=["home","albums","tpl","me"],_c=document.querySelector(".tab.on"),_d=_c?Math.sign(_o.indexOf(t)-_o.indexOf(_c.dataset.t)):0;if(_d){const _n=document.querySelector(`.tab[data-t="${t}"]`);_n.animate([{transform:`translateX(${_d*22}px)`},{transform:"none"}],{duration:460,easing:"cubic-bezier(.2,.8,.2,1)"})}document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.t===t));document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));const s=document.querySelector(`.tab[data-t="${t}"]`);s.scrollTop=0;[...s.children].forEach((c,i)=>{c.classList.remove("rv");void c.offsetWidth;c.classList.add("rv");c.style.animationDelay=Math.min(i,8)*40+"ms"})}
-$("nav").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.t)};
+$("nav").insertBefore(document.querySelector(".dock .plus"),$("nav").children[2]);
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b&&b.dataset.t)tab(b.dataset.t)};
 function drawHome(){
  const cur=ALBUMS.find(a=>a.status==="work");
  $("nowBox").innerHTML=cur?`<div class="now" onclick="openAlbum(${cur.id})"><img src="${IMG(cur.photos[0])}" alt=""><div class="t"><b>${cur.title} · ${STAGES[cur.stage].toLowerCase()}</b><span>${cur.when}</span><div class="bar3"><i style="width:${(cur.stage+1)/STAGES.length*100}%"></i></div></div><span style="color:var(--mut2)">›</span></div>`:"";
  $("acount").textContent=ALBUMS.length;
+ $("stories").innerHTML=`<button class="sty add" onclick="openFlow()"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span>Новый</span></button>`+THEMES.map(([n,ph],i)=>`<button class="sty" onclick="openFlow(${i})"><i style="background-image:url(${IMG(ph[0])})"></i><span>${n}</span></button>`).join("");
  $("myAlbums").innerHTML=ALBUMS.map(a=>{const ph=a.photos.map(IMG),sp=[];for(let i=1;i<ph.length;i+=2)sp.push(`<div class="pg1" onclick="openAlbum(${a.id})"><div class="spread"><div class="pp f" style="background-image:url(${ph[i]})"></div><div class="pp one">${ph[i+1]?`<i style="background-image:url(${ph[i+1]})"></i>`:""}</div></div></div>`);
   return `<div class="acard" data-n="${sp.length+1}"><span class="badge">${statusText(a)}</span><div class="pgs"><div class="pg1" onclick="openAlbum(${a.id})">${cv({style:a.cvs||"day",bw:a.bw,c:a.c},{title:a.title,photo:ph[0],date:a.date||""})}</div>${sp.join("")}</div><div class="ft"><div class="tx" onclick="openAlbum(${a.id})"><b>${a.title}</b><span class="pn">Обложка · ${a.photos.length} фото</span></div><button data-d="-1" disabled aria-label="Назад">‹</button><button data-d="1" aria-label="Листать">›</button></div></div>`}).join("");
  document.querySelectorAll("#myAlbums .acard").forEach(c=>{const g=c.querySelector(".pgs"),n=+c.dataset.n,[p,x]=c.querySelectorAll("button"),lab=c.querySelector(".pn"),base=lab.textContent;
