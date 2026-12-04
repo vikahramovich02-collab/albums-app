@@ -842,6 +842,15 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .pn .lay.sel svg{border-color:#C9CED8}
 .scr[data-s="2"].isbk #tools [data-p="lay"]{display:none}
 .bkph{position:absolute;left:27%;top:24%;width:46%;aspect-ratio:4/5;background:center/cover;z-index:2;cursor:pointer}
+.tar .pr s{display:block;font-size:13px;font-weight:500;color:var(--mut2);text-decoration:line-through}
+.tar .tag.sale,.sum .sale span:last-child{color:#D43A3A}.tar .tag.sale{background:#FDECEC}
+.qty{display:inline-flex;align-items:center;gap:4px;height:48px;padding:0 6px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--soft2)}
+.qty button{width:36px;height:36px;border:0;border-radius:50%;background:var(--soft);font:inherit;font-size:20px;color:var(--ink);cursor:pointer}.qty button:disabled{opacity:.35}
+.qty b{min-width:34px;text-align:center;font-size:17px;font-weight:600}
+.qrow{display:flex;align-items:center;justify-content:space-between;margin-top:22px}.qrow>b{font-size:17px;font-weight:700}
+.mk{font-size:13px;color:var(--mut);margin:8px 4px 0}
+.sum s{color:var(--mut2);margin-right:6px}
+.sum div{gap:12px}.sum div span:last-child{white-space:nowrap;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -1009,8 +1018,10 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
      <div class="tariffs rv" id="tariffs"></div>
      <div class="sec rv"><b>Формат, см</b></div>
      <div class="chips rv" id="formats"></div>
+     <div id="lamBox"><div class="sec rv"><b>Ламинация страниц</b></div><div class="chips rv" id="lams"></div></div>
+     <div class="qrow rv"><b>Количество</b><div class="qty" id="qty"><button data-d="-1" aria-label="Меньше">−</button><b id="qtyN">1</b><button data-d="1" aria-label="Больше">+</button></div></div>
      <div class="sec rv"><b>Как получить</b></div>
-     <div class="rows rv" id="deliv"></div>
+     <div class="rows rv" id="deliv"></div><p class="mk rv">Изготовим до 3 дней, дальше срок доставки.</p>
      <div class="rows pkrow rv"><div class="row" id="usePk"><span class="coin" style="width:32px;height:32px"><i style="font-size:23px">P</i></span><div class="t"><b>Списать пики</b><span id="pkNote"></span></div><span class="tg on" id="tg"></span></div></div>
      <div class="sum rv" id="sum"></div>
      <div class="pad"></div>
@@ -1036,7 +1047,8 @@ const BOOKS=[ // цены — каталог из решения 04
  {id:"lite",name:"Lite",note:"мягкая обложка, от 24 до 160 стр.",min:24,base:24,max:160,price:70,step:.90,fmts:["20×20","26×26","21×30"]},
  {id:"classic",name:"Classic",note:"твёрдая обложка, от 20 до 60 стр.",min:20,base:20,max:60,price:81,step:1.50,fmts:["20×20","21×30"],hit:true},
  {id:"premium",name:"Premium",note:"плотные листы, от 10 до 60 стр.",min:10,base:10,max:60,price:100.50,step:3.50,fmts:["20×20","30×20","25×25","30×30","21×30"]}];
-const DELIV=[["Европочта, пункт выдачи","2 дня в пути",5.90],["Курьер по Минску","1 день",14.90],["Белпочта","5 дней, бесплатно от 150 BYN",6.90,150]];
+const DELIV=[["Европочта, пункт выдачи","от 2 дней",5.90],["EMS","1–2 дня, бесплатно от 300 BYN",20.90,300],["Белпочта","от 2 дней, бесплатно от 150 BYN",6.90,150],["Курьер по Минску","на выбранную дату",14.90],["Курьер по Беларуси","на выбранную дату",19.90]];
+const SALE={pct:20,till:"31.12",ids:["classic"]},LAMS=["Глянцевая","Зернистая"],sale=b=>SALE.ids.includes(b.id)?SALE.pct/100:0;
 const STAGES=["Принят","Макет проверен","Печать","Переплёт","В пути","Можно забирать"];
 const ALBUMS=[ // демо-данные
  {id:1,title:"Выпускной 11 «Б»",photos:["grad-class","grad-prom","grad-girl","couple","peonies"],status:"draft",pct:62,cvs:"day",bw:1,date:"июнь 2026",book:"Classic 20×20",when:"черновик · сегодня"},
@@ -1150,13 +1162,13 @@ function openAlbum(id){sheetFade(false);const a=ALBUMS.find(x=>x.id===id),_sp=al
 function closeSheet(id){$(id).classList.remove("open")}
 
 /* ---------- заказ альбома ---------- */
-const S={step:0,title:"",theme:null,photos:[],book:"classic",fmt:"20×20",deliv:0,usePk:true,draft:null,tpl:null,style:null,cov:null,sp:null,spSig:"",lay:"air",rt:true,bw:false};
+const S={step:0,title:"",theme:null,photos:[],book:"classic",fmt:"20×20",deliv:0,usePk:true,draft:null,tpl:null,style:null,cov:null,sp:null,spSig:"",lay:"air",rt:true,bw:false,lam:0,qty:1};
 const cover=()=>IMG((S.photos.includes(S.cov)&&S.cov)||S.photos[0]||THEMES[S.theme??0][1][0]);
 $("themes").innerHTML=THEMES.map(([n,ph],i)=>`<button class="theme" data-i="${i}"><div class="fan">${ph.map(p=>`<img src="${IMG(p)}" alt="">`).join("")}</div><span>${n}</span></button>`).join("");
 function pickTheme(i){S.theme=i;$("title").value=THEMES[i][0];document.querySelectorAll("#themes .theme").forEach(t=>t.classList.toggle("sel",+t.dataset.i===i));sync()}
 $("themes").onclick=e=>{const b=e.target.closest(".theme");if(b)pickTheme(+b.dataset.i)};
 $("title").oninput=sync;$("title").onkeydown=e=>{if(e.key==="Enter"&&canNext())next()};$("go1").onclick=()=>canNext()&&next();
-function resetFlow(){Object.assign(S,{step:0,title:"",theme:null,photos:[],book:"classic",fmt:"20×20",deliv:0,usePk:true,draft:null,tpl:null,style:null,cov:null,sp:null,spSig:"",lay:"air",rt:true,bw:false});$("done").classList.remove("on");PAN=null;EK=null;OBT=null;FID=null;S.tx=null;S.ct=null;S.bk=null;for(const k in PF)delete PF[k];$("fin").classList.remove("open");$("title").value="";document.querySelectorAll("#themes .theme").forEach(t=>t.classList.remove("sel"));drawPhotos();document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on","left"));document.querySelector('.scr[data-s="0"]').classList.add("on");sync()}
+function resetFlow(){Object.assign(S,{step:0,title:"",theme:null,photos:[],book:"classic",fmt:"20×20",deliv:0,usePk:true,draft:null,tpl:null,style:null,cov:null,sp:null,spSig:"",lay:"air",rt:true,bw:false});$("done").classList.remove("on");PAN=null;EK=null;OBT=null;FID=null;S.tx=null;S.ct=null;S.bk=null;S.qty=1;S.lam=0;for(const k in PF)delete PF[k];$("fin").classList.remove("open");$("title").value="";document.querySelectorAll("#themes .theme").forEach(t=>t.classList.remove("sel"));drawPhotos();document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on","left"));document.querySelector('.scr[data-s="0"]').classList.add("on");sync()}
 let fcat="all";
 function drawFtpl(){[...$("fcat").children].forEach(b=>b.classList.toggle("on",b.dataset.c===fcat));const R=["3/4","1/1","4/5","3/4","5/6","1/1"];
  $("ftpl").innerHTML=TPL.filter(t=>fcat==="all"||t.cat===fcat).map((t,i)=>`<div class="pin ${S.tpl===t.id?"sel":""}" data-id="${t.id}"><div class="pbx" style="aspect-ratio:${R[i%6]}">${cv(t)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${STYN[t.style]}</span></div>`).join("")}
@@ -1199,22 +1211,26 @@ function bookPrice(b){const p=pages(b);return b.price+Math.max(0,(p-b.base)/2)*b
 function drawBooks(){const B=BOOKS.find(b=>b.id===S.book);
  const T=curTpl(),o=cvOpts();$("heroCv").innerHTML=cv(T,o);
  $("pg").textContent=`${pages(B)} стр. · ${S.photos.length} фото`;
- $("tariffs").innerHTML=BOOKS.map(b=>`<div class="tar ${S.book===b.id?"sel":""}" data-id="${b.id}"><div class="nm"><b>${b.name}</b>${b.hit?'<em class="tag">чаще берут</em>':""}<span>${b.note}</span></div><div class="pr">${byn(bookPrice(b))}<small>${pages(b)} стр.</small></div></div>`).join("");
+ $("tariffs").innerHTML=BOOKS.map(b=>`<div class="tar ${S.book===b.id?"sel":""}" data-id="${b.id}"><div class="nm"><b>${b.name}</b>${sale(b)?`<em class="tag sale">−${SALE.pct}% по ${SALE.till}</em>`:b.hit?'<em class="tag">чаще берут</em>':""}<span>${b.note}</span></div><div class="pr">${sale(b)?`<s>${byn(bookPrice(b))}</s>`:""}${byn(bookPrice(b)*(1-sale(b)))}<small>${pages(b)} стр.</small></div></div>`).join("");
  {const f=fillInfo(B);$("fit").innerHTML=f.empty?`<div class="w"><i>!</i><span>В макете ${f.have} стр., а в ${B.name} минимум ${f.need}. ${f.empty} стр. пока пустые.<br><button class="lnk" data-a="st">Растянуть макет на ${f.need} стр.</button> · <button class="lnk" data-a="add">Добавить фото</button></span></div>`:`<div><i>✓</i><span>Макет заполнен: ${f.need} стр. и обложка</span></div>`}
  if(!B.fmts.includes(S.fmt))S.fmt=B.fmts[0];
- $("formats").innerHTML=B.fmts.map(f=>`<button class="chip ${f===S.fmt?"sel":""}">${f}</button>`).join("");drawDeliv()}
+ $("formats").innerHTML=B.fmts.map(f=>`<button class="chip ${f===S.fmt?"sel":""}">${f}</button>`).join("");
+ $("lamBox").style.display=B.id==="classic"?"":"none";$("lams").innerHTML=LAMS.map((n,i)=>`<button class="chip ${i===S.lam?"sel":""}" data-i="${i}">${n}</button>`).join("");
+ $("qtyN").textContent=S.qty;$("qty").querySelector('[data-d="-1"]').disabled=S.qty<2;drawDeliv()}
+$("lams").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;S.lam=+c.dataset.i;drawBooks()};
+$("qty").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;S.qty=Math.max(1,Math.min(20,S.qty+ +b.dataset.d));drawBooks();sync()};
 $("tariffs").onclick=e=>{const t=e.target.closest(".tar");if(!t)return;S.book=t.dataset.id;drawBooks();sync()};
 $("formats").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;S.fmt=c.textContent;drawBooks();sync()};
-function calc(){const B=BOOKS.find(b=>b.id===S.book),goods=bookPrice(B),d=DELIV[S.deliv];const ship=d[3]&&goods>=d[3]?0:d[2];
- const pkMoney=S.usePk?Math.min(PIK*PIK_VALUE,goods*PIK_SHARE):0;const pkUsed=Math.round(pkMoney/PIK_VALUE);return{B,goods,ship,pkMoney,pkUsed,total:goods+ship-pkMoney}}
+function calc(){const B=BOOKS.find(b=>b.id===S.book),full=bookPrice(B)*S.qty,goods=full*(1-sale(B)),d=DELIV[S.deliv];const ship=d[3]&&goods>=d[3]?0:d[2];
+ const pkMoney=S.usePk?Math.min(PIK*PIK_VALUE,goods*PIK_SHARE):0;const pkUsed=Math.round(pkMoney/PIK_VALUE);return{B,full,goods,ship,pkMoney,pkUsed,total:goods+ship-pkMoney}}
 function drawDeliv(){const c=calc();
  $("deliv").innerHTML=DELIV.map((d,i)=>`<div class="row ${i===S.deliv?"sel":""}" data-i="${i}"><span class="radio"></span><div class="t"><b>${d[0]}</b><span>${d[1]}</span></div><span class="p">${d[3]&&c.goods>=d[3]?"0,00":d[2].toFixed(2).replace(".",",")}</span></div>`).join("");
  $("tg").classList.toggle("on",S.usePk);
  $("pkNote").textContent=S.usePk?`−${byn(c.pkMoney)} · спишем ${c.pkUsed} из ${PIK}`:`${PIK} пиков = до ${byn(Math.min(PIK*PIK_VALUE,c.goods*PIK_SHARE))}`;
- $("sum").innerHTML=`<div><span>${c.B.name}, ${S.fmt}, ${pages(c.B)} стр.</span><span>${byn(c.goods)}</span></div><div><span>Доставка</span><span>${byn(c.ship)}</span></div>${S.usePk?`<div class="pk"><span>Пики</span><span>−${byn(c.pkMoney)}</span></div>`:""}`}
+ $("sum").innerHTML=`<div><span>${c.B.name}, ${S.fmt}, ${pages(c.B)} стр.${c.B.id==="classic"?", "+LAMS[S.lam].toLowerCase():""}${S.qty>1?" × "+S.qty:""}</span><span>${byn(c.full)}</span></div>${c.full>c.goods?`<div class="sale"><span>Скидка ${SALE.pct}% по ${SALE.till}</span><span>−${byn(c.full-c.goods)}</span></div>`:""}<div><span>Доставка</span><span>${byn(c.ship)}</span></div>${S.usePk?`<div class="pk"><span>Пики</span><span>−${byn(c.pkMoney)}</span></div>`:""}`}
 $("deliv").onclick=e=>{const r=e.target.closest(".row");if(!r)return;S.deliv=+r.dataset.i;drawDeliv();sync()};
 $("usePk").onclick=()=>{S.usePk=!S.usePk;drawDeliv();sync()};
-function pay(){const c=calc();const d=new Date();d.setDate(d.getDate()+3+(S.deliv===0?2:S.deliv===1?1:5));
+function pay(){const c=calc();const d=new Date();d.setDate(d.getDate()+3+[2,2,2,1,1][S.deliv]);
  const when="будет "+d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"});const no=String(48300+Math.floor(Math.random()*600)).replace(/(\d\d)(\d{3})/,"$1 $2");
  let a=S.draft&&ALBUMS.find(x=>x.id===S.draft);
  if(!a){a={id:Date.now(),title:S.title};ALBUMS.unshift(a)}
