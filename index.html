@@ -1009,6 +1009,13 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .evc i{display:block;aspect-ratio:1;border-radius:18px;background-color:var(--soft);background-size:cover;background-position:center}
 .evc b{display:block;font-size:15px;font-weight:500;margin-top:9px}.evc:active i{transform:scale(.97)}
 .bns{margin-top:22px}
+#addsh .bx{max-height:64%}
+#addsh .hr2{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}#addsh .hr2::-webkit-scrollbar{display:none}
+#addsh .hr2 .op{flex:none;width:124px}#addsh .hr2 .op .spread{border-radius:6px}
+#addsh .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;padding-bottom:6px}
+#addsh .op.ic{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px}
+#addsh .op.ic svg{width:100%;height:auto;aspect-ratio:58/38;padding:9px 8px;box-sizing:border-box;background:var(--soft);border-radius:14px}
+#addsh .op.ic svg rect.p{fill:#fff}#addsh .op.ic svg rect.f{fill:var(--mut2)}
 </style>
 </head>
 <body>
@@ -1278,7 +1285,7 @@ const TPL=[
  {id:"t1",cat:"Путешествия",style:"full",t1:"Море",date:"лето 2026",photo:"sea"},
  {id:"t2",cat:"Путешествия",style:"classic",t1:"Горы",t2:"наш поход",date:"09.2026",photo:"mountains"}];
 function cv(t,o={}){const s=t.style,u=!!o.title,T=o.title||t.t1,D=o.date||t.date||"",t2=u?"":(t.t2||""),b=u?(o.date||""):(t.b||"");
- const ts=` data-o="t"${o.tx?txStyle(o.tx):""}`;const P=`<div class="ph ${t.bw?"bw":""}" style="background-image:url(${o.photo||IMG(t.photo)})${pfs(o.photo||"")}"></div>`;let h="";
+ const ts=` data-o="t"${o.tx?txStyle(o.tx):""}`;const P=`<div class="ph ${t.bw?"bw":""}" style="background-image:url(${o.photo||IMG(t.photo)})${pfs(o.photo||"")}${o.cp?`;translate:${o.cp.dx}cqw ${o.cp.dy}cqw`:""}"></div>`;let h="";
  if(s==="classic")h=`<div class="t"${ts}>${T}</div>${t2?`<div class="mono">${t2}</div>`:""}${P}<div class="mono">${D}</div>`;
  if(s==="day")h=`<div class="t"${ts}>${T}</div>${P}<div class="d">${D}</div>`;
  if(s==="full")h=`<div class="d">${D}</div><div class="hand"${ts}>${T}</div>`;
@@ -1356,7 +1363,7 @@ $("themes").innerHTML=THEMES.map(([n,ph],i)=>`<button class="theme" data-i="${i}
 function pickTheme(i){S.theme=i;$("title").value=THEMES[i][0];document.querySelectorAll("#themes .theme").forEach(t=>t.classList.toggle("sel",+t.dataset.i===i));sync()}
 $("themes").onclick=e=>{const b=e.target.closest(".theme");if(b)pickTheme(+b.dataset.i)};
 $("title").oninput=sync;$("title").onkeydown=e=>{if(e.key==="Enter"&&canNext())next()};$("go1").onclick=()=>canNext()&&next();
-function resetFlow(){S.ai=false;Object.assign(S,{step:0,title:"",theme:null,photos:[],book:"classic",fmt:"20×20",deliv:0,usePk:true,draft:null,tpl:null,style:null,cov:null,sp:null,spSig:"",lay:"air",rt:true,bw:false});$("done").classList.remove("on");PAN=null;EK=null;OBT=null;FID=null;S.tx=null;S.ct=null;S.bk=null;S.qty=1;S.lam=0;S.appr=false;$("appr").classList.remove("on");for(const k in PF)delete PF[k];$("fin").classList.remove("open");$("title").value="";document.querySelectorAll("#themes .theme").forEach(t=>t.classList.remove("sel"));drawPhotos();document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on","left"));document.querySelector('.scr[data-s="0"]').classList.add("on");sync()}
+function resetFlow(){S.ai=false;S.cp=null;Object.assign(S,{step:0,title:"",theme:null,photos:[],book:"classic",fmt:"20×20",deliv:0,usePk:true,draft:null,tpl:null,style:null,cov:null,sp:null,spSig:"",lay:"air",rt:true,bw:false});$("done").classList.remove("on");PAN=null;EK=null;OBT=null;FID=null;S.tx=null;S.ct=null;S.bk=null;S.qty=1;S.lam=0;S.appr=false;$("appr").classList.remove("on");for(const k in PF)delete PF[k];$("fin").classList.remove("open");$("title").value="";document.querySelectorAll("#themes .theme").forEach(t=>t.classList.remove("sel"));drawPhotos();document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on","left"));document.querySelector('.scr[data-s="0"]').classList.add("on");sync()}
 let fcat="all";
 function drawFtpl(){[...$("fcat").children].forEach(b=>b.classList.toggle("on",b.dataset.c===fcat));const R=["3/4","1/1","4/5","3/4","5/6","1/1"];
  $("ftpl").innerHTML=TPL.filter(t=>fcat==="all"||t.cat===fcat).map((t,i)=>`<div class="pin ${S.tpl===t.id?"sel":""}" data-id="${t.id}"><div class="pbx" style="aspect-ratio:${R[i%6]}">${cv(t)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${STYN[t.style]}</span>${t.dz?'<em class="dzb" style="font-style:normal">оформлены развороты</em>':""}</div>`).join("")}
@@ -1447,7 +1454,7 @@ const EFX=[["Без эффекта",""],["Тень","text-shadow:.06em .06em 0 r
 const PALS=["#12151B","#FFFFFF","#6B7280","#977D5A","#C8A24A","#7A1F2B","#B03A78","#F09C8F","#F6DCC8","#24402F","#3B55E6","#8FB9F5","#2A1B4A","#8676A3"];
 function pfs(p){const f=PF[p];return f?(f.fl?";transform:scaleX(-1)":"")+(f.bw?";filter:grayscale(1) brightness(var(--b,1)) contrast(var(--k,1))":""):""}
 const ftxH=(l,h)=>(l||[]).filter(o=>h===undefined||o.h===h).map(o=>{const st=txStyle(o).replace(/^ style="|"$/g,"");return `<div class="ftx" data-ft="${o.id}" style="left:${o.x}%;top:${o.y}%;${st}">${String(o.t||"Текст").replace(/</g,"&lt;")}</div>`}).join("");
-function txStyle(tx){let st="";if(tx.f>0)st+="font-family:"+FONTS[tx.f][1]+";";if(tx.s&&tx.s!==1)st+="zoom:"+tx.s+";";if(tx.c)st+="color:"+tx.c+";text-shadow:none;";if(tx.e>0)st+=EFX[tx.e][1]+";";return st?` style="${st}"`:""}
+function txStyle(tx){let st="";if(tx.f>0)st+="font-family:"+FONTS[tx.f][1]+";";if(tx.s&&tx.s!==1)st+="zoom:"+tx.s+";";if(tx.c)st+="color:"+tx.c+";text-shadow:none;";if(tx.e>0)st+=EFX[tx.e][1]+";";if(tx.dx||tx.dy)st+="translate:"+(tx.dx||0)+"cqw "+(tx.dy||0)+"cqw;";return st?` style="${st}"`:""}
 const bg=p=>`style="background-image:url(${p})${pfs(p)}"`;
 const LAYX={c1a:[[0,12,12,76,76]],c2a:[[0,0,0,100,100],[1,0,0,100,100]],c2b:[[0,10,10,80,80],[1,10,10,80,80]],c3a:[[0,0,0,100,100],[1,22,9,56,39],[1,22,52,56,39]],c3b:[[0,22,9,56,39],[0,22,52,56,39],[1,0,0,100,100]],c3c:[[0,8,28,40,44],[0,52,28,40,44],[1,10,10,80,80]],c3d:[[0,10,15,80,70],[1,8,15,40,70],[1,52,15,40,70]],c4a:[[0,0,0,100,100],[1,10,8,80,40],[1,10,52,38,40],[1,52,52,38,40]],c4b:[[0,8,15,40,70],[0,52,15,40,70],[1,8,15,40,70],[1,52,15,40,70]],c5a:[[0,10,8,80,40],[0,10,52,38,40],[0,52,52,38,40],[1,10,8,80,40],[1,10,52,80,40]],c6a:[[0,12,6,76,27],[0,12,36.500,76,27],[0,12,67,76,27],[1,12,6,76,27],[1,12,36.500,76,27],[1,12,67,76,27]],c7a:[[0,8,8,84,50],[0,8,62,40,30],[0,52,62,40,30],[1,8,8,40,40],[1,52,8,40,40],[1,8,52,40,40],[1,52,52,40,40]]},
  LAYXN={c1a:"В рамке",c2a:"Два листа",c2b:"Две рамки",c3a:"Лист и два",c3b:"Два и лист",c3c:"Пара и рамка",c3d:"Рамка и пара",c4a:"Лист и три",c4b:"Четыре в ряд",c5a:"Пять",c6a:"Лента",c7a:"Семь"};
@@ -1494,7 +1501,7 @@ function pageHTML0(sp,ed){const I=k=>sp.ph[k]?`<i data-k="${k}" ${bg(sp.ph[k])}>
  if(sp.lay==="air")return{L:F(0),R:`<div class="pp one">${I(1)}</div>`};
  if(sp.lay==="mag")return{L:`<div class="pp"><div class="two">${I(1)}${I(2)}</div><p><b class="it"${txStyle(sp.tx||{})}>${esc(sp.cap)}</b></p></div>`,R:F(0)};
  return{L:`<div class="pp g4">${I(0)}${I(1)}${I(2)}${I(3)}</div>`,R:`<div class="pp g2">${I(4)}${I(5)}</div>`}}
-const cvOpts=()=>({tx:S.tx,ct:S.ct,photo:cover(),title:S.title,date:new Date().toLocaleDateString("ru-RU",{month:"2-digit",year:"numeric"})});
+const cvOpts=()=>({cp:S.cp,tx:S.tx,ct:S.ct,photo:cover(),title:S.title,date:new Date().toLocaleDateString("ru-RU",{month:"2-digit",year:"numeric"})});
 let EK=null,PAN=null,OBT=null,FID=null;
 const BK=()=>S.bk||(S.bk={ph:null,ts:[]}),isBk=()=>BI>S.sp.length;
 const pgTx=()=>isBk()?BK().ts:BI===0?(S.ct||(S.ct=[])):(S.sp[BI-1].ts||(S.sp[BI-1].ts=[]));const curFt=()=>pgTx().find(o=>o.id===FID);
@@ -1559,10 +1566,10 @@ $("otools").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)ret
 $("panel").addEventListener("change",e=>{if(e.target.id!=="txPick")return;curTx().c=e.target.value.toUpperCase();drawLayout(true)});
 $("panel").addEventListener("click",e=>{const fc=e.target.closest("[data-fc]");if(fc){FCAT=fc.dataset.fc;showBook(true);return}const b=e.target.closest("[data-v]");if(!b)return;const tx=curTx(),k=b.dataset.p;tx[k]=k==="c"?b.dataset.v:+b.dataset.v;drawLayout(true)});
 const HIS=[],RED=[];let HCUR="",HSKIP=false;
-const snap=()=>JSON.stringify({sp:S.sp,bk:S.bk||null,ct:S.ct||null,tx:S.tx||null,cov:S.cov,title:S.title,rt:S.rt,bw:S.bw,style:S.style,pf:PF});
+const snap=()=>JSON.stringify({sp:S.sp,bk:S.bk||null,ct:S.ct||null,tx:S.tx||null,cp:S.cp||null,cov:S.cov,title:S.title,rt:S.rt,bw:S.bw,style:S.style,pf:PF});
 function histUI(){$("undo").disabled=!HIS.length;$("redo").disabled=!RED.length}
 function hist(reset){const c=snap();if(reset){HIS.length=RED.length=0;HCUR=c}else if(!HSKIP&&c!==HCUR){HIS.push(HCUR);if(HIS.length>40)HIS.shift();RED.length=0;HCUR=c}histUI()}
-function hgo(from,to){hist();if(!from.length)return;to.push(HCUR);HCUR=from.pop();const o=JSON.parse(HCUR);Object.assign(S,{sp:o.sp,bk:o.bk,ct:o.ct,tx:o.tx,cov:o.cov,title:o.title,rt:o.rt,bw:o.bw,style:o.style});$("title").value=o.title||"";for(const k in PF)delete PF[k];Object.assign(PF,o.pf);
+function hgo(from,to){hist();if(!from.length)return;to.push(HCUR);HCUR=from.pop();const o=JSON.parse(HCUR);Object.assign(S,{sp:o.sp,bk:o.bk,ct:o.ct,tx:o.tx,cp:o.cp,cov:o.cov,title:o.title,rt:o.rt,bw:o.bw,style:o.style});$("title").value=o.title||"";for(const k in PF)delete PF[k];Object.assign(PF,o.pf);
  EK=null;OBT=null;FID=null;PAN=null;HSKIP=true;drawLayout(true);HSKIP=false;histUI()}
 $("undo").onclick=()=>hgo(HIS,RED);$("redo").onclick=()=>hgo(RED,HIS);
 $("pnBg").onclick=e=>{const b=e.target.closest("[data-b]");if(!b||BI<1||isBk())return;const x=S.sp[BI-1];x.bgc=+b.dataset.b;x.bgL=x.bgR=null;drawLayout(true)};
@@ -1588,21 +1595,30 @@ function zReset(an){if(Z.z===1&&!Z.x&&!Z.y)return;Z.z=1;Z.x=Z.y=0;zApply(an);if(
  const up=e=>{P.delete(e.pointerId);if(!P.size){st.style.transition="";setTimeout(()=>ZB=false,0)}};st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
  st.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();Z.z=Math.max(1,Math.min(3,Z.z*(1-e.deltaY*.01)));cl();zApply();st.style.transition=""},{passive:false})}
 {const st=$("bstage");let x0=null,D=null;
- st.addEventListener("pointerdown",e=>{x0=e.clientX;const f=e.target.closest(".ftx");if(f&&!flipping){D={el:f,id:+f.dataset.ft,x:e.clientX,y:e.clientY,mv:false,box:f.parentNode.getBoundingClientRect()};try{st.setPointerCapture(e.pointerId)}catch(_){}}});
+ st.addEventListener("pointerdown",e=>{x0=e.clientX;const f=e.target.closest(".ftx");if(f&&!flipping){D={el:f,id:+f.dataset.ft,x:e.clientX,y:e.clientY,mv:false,box:f.parentNode.getBoundingClientRect()};try{st.setPointerCapture(e.pointerId)}catch(_){}}
+  else if(!flipping&&!isBk()){let el=null,kind=null;if(BI===0&&OBT==="txt"&&(el=e.target.closest('[data-o="t"]')))kind="t";else if(BI===0&&OBT==="ph"&&(el=e.target.closest(".cv .ph")))kind="p";else if(BI>0&&OBT==="ph"&&(el=e.target.closest("[data-k]"))&&+el.dataset.k===EK&&S.sp[BI-1].ph[EK])kind="k";
+   if(kind){const b=kind==="t"?(S.tx||{}):kind==="p"?(S.cp||{}):{};D={kind,el,x:e.clientX,y:e.clientY,mv:false,w:(st.querySelector(".cv")||st).getBoundingClientRect().width,bx:b.dx||0,by:b.dy||0};try{st.setPointerCapture(e.pointerId)}catch(_){}}}});
  st.addEventListener("pointermove",e=>{if(!D||ZB)return;if(!D.mv&&Math.hypot(e.clientX-D.x,e.clientY-D.y)<5)return;D.mv=true;const q=st.querySelector(".selbox");if(q)q.remove();
+  if(D.kind){if(D.kind==="k"){D.el.style.translate=(e.clientX-D.x)/Z.z+"px "+(e.clientY-D.y)/Z.z+"px";D.el.style.zIndex=6;D.el.style.opacity=.85;D.el.style.boxShadow="0 8px 22px rgba(0,0,0,.3)";D.el.parentNode.style.overflow="visible";D.el.parentNode.style.zIndex=4}
+   else{D.nx=D.bx+(e.clientX-D.x)/D.w*100;D.ny=D.by+(e.clientY-D.y)/D.w*100;D.el.style.translate=D.nx+"cqw "+D.ny+"cqw"}return}
   D.el.style.left=(e.clientX-D.box.left)/D.box.width*100+"%";D.el.style.top=(e.clientY-D.box.top)/D.box.height*100+"%";D.el.parentNode.style.overflow="visible";D.el.parentNode.style.zIndex=4});
  st.addEventListener("pointercancel",()=>{D=null;x0=null});
- st.addEventListener("pointerup",e=>{if(ZB){D=null;x0=null;return}if(D){const d=D;D=null;x0=null;const o=pgTx().find(t=>t.id===d.id);if(!o)return;
+ st.addEventListener("pointerup",e=>{if(ZB){D=null;x0=null;return}if(D&&D.kind){const d=D;D=null;if(d.mv){x0=null;const r=v=>Math.round(v*10)/10;
+    if(d.kind==="t"){S.tx=S.tx||{};S.tx.dx=r(d.nx);S.tx.dy=r(d.ny)}else if(d.kind==="p")S.cp={dx:r(d.nx),dy:r(d.ny)};
+    else{d.el.style.pointerEvents="none";const t=document.elementFromPoint(e.clientX,e.clientY),k=t&&t.closest("#bstage [data-k]");if(k&&+k.dataset.k!==EK){const sp=S.sp[BI-1],a=EK,b=+k.dataset.k;[sp.ph[a],sp.ph[b]]=[sp.ph[b],sp.ph[a]];EK=b}}
+    drawLayout(true);return}}
+  if(D){const d=D;D=null;x0=null;const o=pgTx().find(t=>t.id===d.id);if(!o)return;
    if(d.mv){let box=d.box;if(BI>0&&!isBk()){const pg=[...st.querySelectorAll(".spread>.pp")],h=e.clientX<pg[1].getBoundingClientRect().left?0:1;o.h=h;box=pg[h].getBoundingClientRect()}
     const cl=v=>Math.max(6,Math.min(94,v));o.x=cl((e.clientX-box.left)/box.width*100);o.y=cl((e.clientY-box.top)/box.height*100)}
-   OBT="ftx";FID=d.id;EK=null;if(PAN!=="txt"&&PAN!=="font"&&PAN!=="size"&&PAN!=="color")PAN=null;drawLayout(true);return}
+   OBT="ftx";FID=d.id;EK=null;if(!d.mv)PAN="txt";else if(PAN!=="txt"&&PAN!=="font"&&PAN!=="size"&&PAN!=="color")PAN=null;drawLayout(true);if(!d.mv){$("ecapIn").focus();$("ecapIn").select()}return}
   if(x0===null||flipping)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>30){flipTo(BI+(dx<0?1:-1));return}
   const was=OBT;PAN=null;EK=null;OBT=null;FID=null;
   if(isBk()){if(e.target.closest(".bkph")){OBT="ph";if(!BK().ph)PAN="ph"}}
   else if(BI===0){if(e.target.closest('[data-o="t"]'))OBT="txt";else if(e.target.closest(".cv"))OBT="ph"}
   else{const k=e.target.closest("[data-k]");if(k){EK=+k.dataset.k;OBT="ph";if(!S.sp[BI-1].ph[EK])PAN="ph"}else if(e.target.closest("p"))OBT="txt"}
   if(!OBT&&!was)return;
-  showBook(true)});
+  if(OBT==="txt")PAN="txt";
+  showBook(true);if(OBT==="txt"){$("ecapIn").focus();$("ecapIn").select()}});
  const c=$("cmp"),mv=e=>{const r=c.getBoundingClientRect();c.style.setProperty("--x",Math.max(4,Math.min(96,(e.clientX-r.left)/r.width*100))+"%")};
  c.addEventListener("pointerdown",e=>{c.setPointerCapture(e.pointerId);mv(e);c.onpointermove=mv});c.addEventListener("pointerup",()=>c.onpointermove=null);c.addEventListener("pointercancel",()=>c.onpointermove=null)}
 $("tray").onclick=e=>{if(e.target.closest("[data-up]")){$("file").click();return}const t=e.target.closest("[data-i]");if(!t)return;const p=S.photos[+t.dataset.i];
@@ -1616,7 +1632,7 @@ const ADDSH=$("flow").appendChild(Object.assign(document.createElement("div"),{i
 function addSp(pos){ADDP=pos==null?S.sp.length:pos;const cap=S.title||"Тот самый день",d=DZ[(TPL.find(x=>x.id===S.tpl)||{}).dz]||[],mk=(r,n)=>({n,sp:{lay:r.lay,ph:Array(PER[r.lay]).fill(null),cap:r.cap||cap,bgL:r.L,bgR:r.R,dL:r.dL,dR:r.dR,fr:r.fr||0,ts:(r.ts||[]).map(t=>({...t}))}});
  const A=d.map(r=>mk(r,PER[r.lay]+" фото")),B=LAYS.map(l=>mk({lay:l[0]},l[1]+" · "+PER[l[0]]+" фото"));ADDO=A.concat(B);
  const card=(o,i)=>{const r=pageHTML(o.sp,true);return `<button class="op" data-i="${i}"><div class="spread">${r.L}${r.R}</div>${o.n}</button>`};
- ADDSH.innerHTML=`<div class="bx"><div class="hd"><b>Новый разворот</b><button aria-label="Закрыть" data-x>×</button></div><div class="sc">${A.length?`<small>Из шаблона</small><div class="gr">${A.map(card).join("")}</div>`:""}<small>Простые макеты</small><div class="gr">${B.map((o,i)=>card(o,i+A.length)).join("")}</div></div></div>`;ADDSH.classList.add("on")}
+ ADDSH.innerHTML=`<div class="bx"><div class="hd"><b>Новый разворот</b><button aria-label="Закрыть" data-x>×</button></div><div class="sc">${A.length?`<small>Из шаблона</small><div class="hr2">${A.map(card).join("")}</div>`:""}<small>Простые макеты</small><div class="g4">${B.map((o,i)=>`<button class="op ic" data-i="${i+A.length}"><svg viewBox="0 0 58 38">${LAYS[i][2]}</svg>${PER[LAYS[i][0]]} фото</button>`).join("")}</div></div></div>`;ADDSH.classList.add("on")}
 ADDSH.onclick=e=>{const b=e.target.closest(".op");if(!b){if(e.target===ADDSH||e.target.closest("[data-x]"))ADDSH.classList.remove("on");return}
  const sp=JSON.parse(JSON.stringify(ADDO[+b.dataset.i].sp));let id=Date.now();(sp.ts||[]).forEach(t=>t.id=id++);S.sp.splice(ADDP,0,sp);ADDSH.classList.remove("on");BI=ADDP+1;EK=0;OBT=null;FID=null;PAN="ph";zReset();drawLayout(true)};
 const SPOP=document.body.appendChild(Object.assign(document.createElement("div"),{id:"spop"}));
