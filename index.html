@@ -901,6 +901,11 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .dcr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .pp>i,.pp>.two,.pp>p{position:relative;z-index:2}
 .pin .dzb{display:inline-block;font-size:11px;font-weight:600;color:var(--ac);margin:3px 8px 0}
+.sty,.sty.add{height:48px;padding:0 16px 0 6px;gap:9px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--soft2);font-size:14px;font-weight:600}
+.sty i,.sty.add i{width:36px;height:36px;border-radius:50%;margin:0;box-shadow:none}
+.sty.add i{background:var(--soft);color:var(--ink)}.sty.add i svg{width:18px;height:18px}
+.pp[class*=" px"]:not(.f){background-image:var(--tex);background-size:cover;background-blend-mode:multiply}
+.pp.dk[class*=" px"]:not(.f){background-blend-mode:soft-light}
 </style>
 </head>
 <body>
@@ -1137,6 +1142,8 @@ const STYN={day:"Журнал",classic:"Тиснение",full:"Фото во в
 const CATI={"Школьные":0,"Свадебные":1,"Семейные":2,"Путешествия":3};
 const CATPH={"Свадебные":["wedding-field","couple","peonies"],"Школьные":["grad-class","grad-prom","grad-girl"],"Семейные":["newyear","dacha","baby"],"Путешествия":["sea","mountains","retro-family"]};
 const TPL=[
+ {id:"s0",cat:"Школьные",style:"classic",t1:"Наш выпуск",t2:"11 «Б» класс",date:"2026",photo:"grad-class",dz:"grad"},
+ {id:"f0",cat:"Семейные",style:"linen",c:"#8FAFC4",t1:"Первый год",b:"2026",photo:"baby",dz:"baby"},
  {id:"n1",cat:"Семейные",style:"linen",c:"#24402F",t1:"Зимняя сказка",b:"декабрь 2026",photo:"newyear",dz:"winter"},
  {id:"w0",cat:"Свадебные",style:"classic",t1:"Воздух",t2:"свадебный альбом",date:"2026",photo:"wedding-field",dz:"air"},
  {id:"t0",cat:"Путешествия",style:"full",t1:"Атлас",date:"в пути",photo:"mountains",dz:"atlas"},
@@ -1319,21 +1326,29 @@ LAYS.push(["duo","Пара",'<rect class="p" x="1" y="1" width="27" height="36" 
 const BGS=["","#F4ECE1","#F6E3DE","#E1E9DD","#DFE8F2","#ECE4F3","#2F4A3A","#5A1420","#14161B"],FRS=["Без рамки","Обводка","Полароид","Скругление"];
 document.head.appendChild(Object.assign(document.createElement("style"),{textContent:BGS.map((c,i)=>i?`.pp.pb${i}{background-color:${c}}`:"").join("")}));
 const esc=t=>String(t).replace(/</g,"&lt;");
-const PX=["#24402F","#F3EADB","#7A1F2B","#F6F1EA","#EAD9D2","#D5DCCD","#EFE6D6","#1F2D3D","#C9643C"],PXD=[0,2,7,8];
+const PX=["#24402F","#F3EADB","#7A1F2B","#F6F1EA","#EAD9D2","#D5DCCD","#EFE6D6","#1F2D3D","#C9643C","#1C2B4A","#F5EFE2","#E2B13C","#E3ECF2","#FBEDE3"],PXD=[0,2,7,8,9];
+document.documentElement.style.setProperty("--tex","url(\"data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='300' height='390'><filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.016 .021' numOctaves='5' seed='7'/><feDiffuseLighting surfaceScale='2.400' lighting-color='#fff'><feDistantLight azimuth='40' elevation='68'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(#p)'/></svg>")+"\")");
+const GOLD=/^#(C6A15B|E7C98A)$/i,FOIL='<defs><linearGradient id="gfoil" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="130"><stop offset="0" stop-color="#F3DFA2"/><stop offset=".3" stop-color="#B98F45"/><stop offset=".5" stop-color="#F6E6B0"/><stop offset=".72" stop-color="#9A7433"/><stop offset="1" stop-color="#EFD58D"/></linearGradient></defs>';
+const dzP=o=>o?{bgL:o.bgL,bgR:o.bgR,dL:o.dL,dR:o.dR,fr:o.fr,bgc:o.bgc}:{};
 document.head.appendChild(Object.assign(document.createElement("style"),{textContent:PX.map((c,i)=>`.pp.px${i}{background-color:${c}}`).join("")}));
 const star=(x,y,r,c)=>`<path fill="${c}" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z"/>`;
 const DEC={stars:c=>[[13,15,7],[27,8,3],[88,20,4],[89,113,8],[74,122,3],[9,106,3.5],[92,60,2.2]].map(a=>star(...a,c)).join(""),
  frame:c=>`<rect x="6" y="6" width="88" height="118" fill="none" stroke="${c}" stroke-width=".55"/><rect x="8.200" y="8.200" width="83.600" height="113.600" fill="none" stroke="${c}" stroke-width=".25"/>`,
  sprig:c=>`<path d="M32 118q18-5 36 0" fill="none" stroke="${c}" stroke-width=".5" stroke-linecap="round"/>`+[-4,-3,-2,-1,1,2,3,4].map(k=>`<ellipse cx="${50+k*4}" cy="${115.300+Math.abs(k)*.45}" rx="2.300" ry=".85" fill="${c}" transform="rotate(${k<0?28:-28} ${50+k*4} ${115.300+Math.abs(k)*.45})"/>`).join("")+`<circle cx="50" cy="114.600" r="1" fill="${c}"/>`,
+ flags:c=>`<path d="M-2 7Q50 21 102 7" fill="none" stroke="${c}" stroke-width=".4"/>`+[10,23,36.500,50,63.500,77,90].map((x,i)=>{const t=(x+2)/104,y=7+28*t*(1-t);return `<path fill="${c}" opacity="${i%2?.5:1}" d="M${x-4.200} ${y}L${x+4.200} ${y}L${x} ${y+9}Z"/>`}).join(""),
+ clouds:c=>[[20,15,1],[80,26,.7],[76,116,1.100],[16,106,.65]].map(([x,y,k])=>`<g fill="${c}"><ellipse cx="${x}" cy="${y}" rx="${7.500*k}" ry="${3*k}"/><circle cx="${x-2.500*k}" cy="${y-2*k}" r="${3.200*k}"/><circle cx="${x+2*k}" cy="${y-3*k}" r="${4.200*k}"/></g>`).join(""),
+ confetti:c=>[[11,10,1.400],[24,17,.8],[86,9,1],[92,24,1.500],[10,118,1],[21,124,1.500],[88,120,.9],[78,112,1.300],[93,70,.8],[8,58,.9]].map(([x,y,r],i)=>i%3===2?`<rect x="${x}" y="${y}" width="${r*3}" height="${r*.8}" rx=".4" fill="${c}" transform="rotate(${i*37} ${x} ${y})"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${i%2?.55:1}"/>`).join(""),
  route:c=>`<path d="M9 113C28 99 40 121 59 107S82 95 90 103" fill="none" stroke="${c}" stroke-width=".7" stroke-dasharray="1.400 2.600" stroke-linecap="round"/><circle cx="9" cy="113" r="1.700" fill="${c}"/>`+star(90,103,4.500,c)};
 const DZ={winter:[{lay:"air",R:1,dR:["stars","#C6A15B"],fr:2,ts:[{h:1,x:50,y:11,t:"С Новым годом",f:2,s:1.25,c:"#7A1F2B"}]},{lay:"quad",L:0,R:0,dL:["stars","#C6A15B"],dR:["stars","#C6A15B"],fr:1},{lay:"mag",L:1,dL:["frame","#C6A15B"],cap:"Тепло и вместе"},{lay:"duo",L:2,R:1,dL:["stars","#E7C98A"],dR:["stars","#C6A15B"],fr:2,ts:[{h:1,x:50,y:89,t:"наш декабрь",f:3,s:1,c:"#24402F"}]}],
  air:[{lay:"solo",L:3,dL:["frame","#B59A7A"],cap:"Наш день"},{lay:"duo",L:4,R:4,dL:["sprig","#A88B6C"],dR:["sprig","#A88B6C"],fr:1},{lay:"air",R:3,dR:["frame","#B59A7A"],ts:[{h:1,x:50,y:88,t:"и навсегда",f:4,s:1.25,c:"#8A7358"}]},{lay:"quad",L:5,R:5,fr:3}],
+ grad:[{lay:"air",R:10,dR:["flags","#1C2B4A"],fr:2,ts:[{h:1,x:50,y:89,t:"Наш выпуск",f:1,s:1.25,c:"#1C2B4A"}]},{lay:"col",L:9,R:9,fr:1},{lay:"mag",L:11,dL:["confetti","#1C2B4A"],cap:"Лучшие годы"},{lay:"duo",L:10,R:9,dL:["flags","#E2B13C"],dR:["confetti","#E2B13C"],fr:2}],
+ baby:[{lay:"air",R:12,dR:["clouds","#ffffff"],fr:3,ts:[{h:1,x:50,y:89,t:"первый год",f:4,s:1.25,c:"#6F8FA6"}]},{lay:"duo",L:13,R:13,dL:["stars","#E7C98A"],dR:["stars","#E7C98A"],fr:2},{lay:"mag",L:12,dL:["clouds","#ffffff"],cap:"Маленькие открытия"},{lay:"quad",L:3,R:3,dL:["confetti","#E9B9A0"],dR:["confetti","#9DB7C9"],fr:3}],
  atlas:[{lay:"air",R:6,dR:["route","#1F2D3D"],fr:2,ts:[{h:1,x:50,y:11,t:"В пути",f:1,s:1.25,c:"#1F2D3D"}]},{lay:"five",R:7,fr:1},{lay:"mag",L:6,dL:["route","#C9643C"],cap:"Самые красивые места"},{lay:"duo",L:8,R:6,dR:["stars","#C9643C"],fr:2}]};
 function genDz(d){const ph=S.photos.slice(1).concat(S.photos[0]);S.sp=[];let i=0,k=0,id=Date.now();while(i<ph.length){const r=d[k++%d.length],n=PER[r.lay],c=ph.slice(i,i+n);i+=n;while(c.length<n)c.push(null);
   S.sp.push({lay:r.lay,ph:c,cap:r.cap||S.title||"Тот самый день",bgL:r.L,bgR:r.R,dL:r.dL,dR:r.dR,fr:r.fr||0,ts:(r.ts||[]).map(t=>({...t,id:id++}))})}S.spSig=sig()}
 function genSpreads(){const _d=DZ[(TPL.find(x=>x.id===S.tpl)||{}).dz];if(_d){genDz(_d);return}const ph=S.photos.slice(1).concat(S.photos[0]),n=PER[S.lay];S.sp=[];for(let i=0;i<ph.length;i+=n){const c=ph.slice(i,i+n);while(c.length<n)c.push(null);S.sp.push({lay:S.lay,ph:c,cap:S.title||"Тот самый день"})}S.spSig=sig()}
 function pageHTML(sp,ed){const r0=pageHTML0(sp,ed),dc=(h,k)=>{const x=k?sp.bgR:sp.bgL,d=k?sp.dR:sp.dL,f=h.startsWith('<div class="pp f');h=h.replace('class="pp',`class="pp${x!=null?" px"+x+(PXD.includes(x)?" dk":""):sp.bgc?" pb"+sp.bgc+(sp.bgc>5?" dk":""):""}${sp.fr?" fr"+sp.fr:""}`);
-  return d&&!f&&DEC[d[0]]?h.replace(/<\/div>$/,`<svg class="dcr" viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice">${DEC[d[0]](d[1])}</svg></div>`):h},r={L:dc(r0.L,0),R:dc(r0.R,1)},inj=(h,k)=>h.replace(/<\/div>$/,ftxH(sp.ts,k)+"</div>");return sp.ts&&sp.ts.length?{L:inj(r.L,0),R:inj(r.R,1)}:r}
+  return d&&!f&&DEC[d[0]]?h.replace(/<\/div>$/,`<svg class="dcr" viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice">${GOLD.test(d[1])?FOIL+DEC[d[0]]("url(#gfoil)"):DEC[d[0]](d[1])}</svg></div>`):h},r={L:dc(r0.L,0),R:dc(r0.R,1)},inj=(h,k)=>h.replace(/<\/div>$/,ftxH(sp.ts,k)+"</div>");return sp.ts&&sp.ts.length?{L:inj(r.L,0),R:inj(r.R,1)}:r}
 function pageHTML0(sp,ed){const I=k=>sp.ph[k]?`<i data-k="${k}" ${bg(sp.ph[k])}></i>`:(ed?`<i data-k="${k}" class="emp"></i>`:"<i></i>"),F=k=>sp.ph[k]?`<div class="pp f" data-k="${k}" ${bg(sp.ph[k])}></div>`:`<div class="pp f ${ed?"emp":""}" data-k="${k}"></div>`;
  if(sp.lay==="solo")return{L:`<div class="pp solo"><p><b class="it"${txStyle(sp.tx||{})}>${esc(sp.cap)}</b></p></div>`,R:F(0)};
  if(sp.lay==="duo")return{L:`<div class="pp one">${I(0)}</div>`,R:`<div class="pp one">${I(1)}</div>`};
@@ -1451,10 +1466,10 @@ function zReset(an){if(Z.z===1&&!Z.x&&!Z.y)return;Z.z=1;Z.x=Z.y=0;zApply(an);if(
 $("tray").onclick=e=>{const t=e.target.closest("[data-i]");if(!t)return;const p=S.photos[+t.dataset.i];
  if(isBk())BK().ph=p;else if(BI===0)S.cov=p;else{const sp=S.sp[BI-1];let k=EK;if(k===null){k=sp.ph.findIndex(x=>!x);if(k<0)k=0}const was=sp.ph.indexOf(p);if(was>=0&&was!==k)sp.ph[was]=sp.ph[k];sp.ph[k]=p;EK=null}if(OBT){OBT=null;EK=null;PAN=null}drawLayout(true)};
 $("elays").onclick=e=>{const b=e.target.closest(".lay");if(!b)return;const sp=S.sp[BI-1];sp.lay=b.dataset.l;sp.ph=sp.ph.slice(0,PER[sp.lay]);while(sp.ph.length<PER[sp.lay])sp.ph.push(null);EK=null;drawLayout(true)};
-$("layAll").onclick=()=>{S.lay=S.sp[BI-1].lay;genSpreads();BI=Math.min(BI,S.sp.length);EK=null;drawLayout(true);toast(`${CHK("#fff")} Макет применён ко всем разворотам`)};
+$("layAll").onclick=()=>{const lay=S.sp[BI-1].lay,old=S.sp,ph=old.flatMap(x=>x.ph).filter(Boolean),n=PER[lay];S.lay=lay;S.sp=[];for(let i=0,k=0;i<ph.length||!k;i+=n,k++){const c=ph.slice(i,i+n);while(c.length<n)c.push(null);S.sp.push(k<old.length?{...old[k],lay,ph:c}:{...dzP(old[k%old.length]),cap:old[0].cap,lay,ph:c})}S.spSig=sig();BI=Math.min(BI,S.sp.length);EK=null;drawLayout(true);toast(`${CHK("#fff")} Макет применён ко всем разворотам`)};
 $("addTx").onclick=e=>{const q=e.target.closest("[data-k]");if(!q)return;const P={h:["Заголовок",2,1.5,14],s:["Подзаголовок",3,1,24],b:["Ваш текст",1,.8,86]}[q.dataset.k],o={id:Date.now(),h:1,x:50,y:isBk()?70:BI===0?84:P[3],t:P[0],f:P[1],s:P[2],c:""};pgTx().push(o);OBT="ftx";FID=o.id;EK=null;PAN="txt";drawLayout(true);$("ecapIn").focus();$("ecapIn").select()};
 $("ecapIn").oninput=e=>{const v=e.target.value;if(OBT==="ftx"&&curFt()){curFt().t=v;drawLayout(true);return}if(BI===0){$("title").value=v;S.title=v.trim();showBook(true)}else{S.sp[BI-1].cap=v;BSP=S.sp.map(x=>pageHTML(x,true));const b=$("bstage").querySelector("p b");if(b)b.textContent=v}};
-function addSp(){const sp=S.sp[S.sp.length-1];S.sp.push({lay:sp.lay,ph:Array(PER[sp.lay]).fill(null),cap:sp.cap});BI=S.sp.length;EK=0;OBT=null;FID=null;PAN="ph";zReset();drawLayout(true)}
+function addSp(){const sp=S.sp[S.sp.length-1];S.sp.push({...dzP(sp),lay:sp.lay,ph:Array(PER[sp.lay]).fill(null),cap:sp.cap});BI=S.sp.length;EK=0;OBT=null;FID=null;PAN="ph";zReset();drawLayout(true)}
 $("sacts").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled||BI<1||BI>S.sp.length)return;const a=b.dataset.a,i=BI-1,sp=S.sp[i];
  if(a==="add"){S.sp.splice(BI,0,{lay:sp.lay,ph:Array(PER[sp.lay]).fill(null),cap:sp.cap});BI++}
  else if(a==="dup"){S.sp.splice(BI,0,JSON.parse(JSON.stringify(sp)));BI++}
@@ -1470,8 +1485,8 @@ $("homeB").onclick=()=>{let a=S.draft&&ALBUMS.find(x=>x.id===S.draft);if(!a){a={
 /* ---------- итоговый альбом ---------- */
 function fillInfo(B){if(!S.sp||S.spSig!==sig())genSpreads();const have=S.sp.length*2,need=pages(B);return{have,need,empty:Math.max(0,need-have)}}
 function stretch(){const B=BOOKS.find(b=>b.id===S.book),t=pages(B)/2,used=S.sp.flatMap(x=>x.ph).filter(Boolean),ph=used.concat(S.photos.filter(p=>!used.includes(p))),n=ph.length,cap=S.title||"Тот самый день";
- S.sp=[];let k=0;for(let i=0;i<t;i++){let sz=n<=t?(i<n?1:0):Math.min(6,Math.floor(n/t)+(i<n%t?1:0));const c=ph.slice(k,k+sz);k+=sz;
-  const lay=sz<=1?"solo":sz===2?"air":sz===3?"mag":"col";while(c.length<PER[lay])c.push(null);S.sp.push({lay,ph:c,cap})}
+ const _o=S.sp;S.sp=[];let k=0;for(let i=0;i<t;i++){let sz=n<=t?(i<n?1:0):Math.min(6,Math.floor(n/t)+(i<n%t?1:0));const c=ph.slice(k,k+sz);k+=sz;
+  const lay=sz<=1?"solo":sz===2?"air":sz===3?"mag":"col";while(c.length<PER[lay])c.push(null);S.sp.push({...dzP(_o[i%_o.length]),lay,ph:c,cap})}
  drawBooks();sync();toast(`${CHK("#fff")} Макет растянут на ${t*2} стр.`)}
 $("fit").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;b.dataset.a==="st"?stretch():go(1)};
 function openFin(){const B=BOOKS.find(b=>b.id===S.book),f=fillInfo(B),[w,h]=S.fmt.split("×").map(Number),fb=$("finb");fb.classList.toggle("rt",S.rt);fb.classList.toggle("bw",S.bw);
