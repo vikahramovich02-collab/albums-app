@@ -1002,6 +1002,13 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .tops .tp i u{position:absolute;left:10px;top:10px;text-decoration:none;font-style:normal;font-size:11px;font-weight:700;background:#fff;border-radius:999px;padding:4px 9px}
 .tops .tp b{display:block;font-size:14px;font-weight:600;margin-top:9px;line-height:1.25}.tops .tp span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
 .tops .tp em{display:block;font-style:normal;font-size:14px;font-weight:700;margin-top:5px}.tops .tp em s{font-weight:500;color:var(--mut2);margin-right:5px}
+.ask{display:flex;align-items:center;gap:10px;width:100%;height:56px;margin-top:12px;padding:0 8px;border:0;border-radius:999px;background:var(--soft);font:inherit;color:var(--mut);font-size:16px;cursor:pointer;text-align:left}
+.ask i{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink)}.ask span{flex:1}
+.ask em{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.evc{flex:none;width:132px;scroll-snap-align:start;border:0;background:none;padding:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.evc i{display:block;aspect-ratio:1;border-radius:18px;background-color:var(--soft);background-size:cover;background-position:center}
+.evc b{display:block;font-size:15px;font-weight:500;margin-top:9px}.evc:active i{transform:scale(.97)}
+.bns{margin-top:22px}
 </style>
 </head>
 <body>
@@ -1020,7 +1027,9 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
   <!-- ===== ГЛАВНАЯ ===== -->
   <div class="tab scroll on" data-t="home">
    <div class="hrow h3"><button class="hbtn" onclick="tab('me')" aria-label="Настройки"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 7.5h8.600M17.400 7.500h3.100M3.500 16.500h3.100M11.900 16.500h8.600"/><circle cx="14.750" cy="7.500" r="2.650"/><circle cx="9.250" cy="16.500" r="2.650"/></svg></button><div class="logo">pic<span class="it">Pac</span></div><button class="hbtn r" id="bell" onclick="openInbox()" aria-label="Уведомления"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 16.200V10.500a6.500 6.500 0 0 1 13 0v5.700l1.800 2.300H3.700z"/><path d="M9.800 21a2.400 2.400 0 0 0 4.400 0"/></svg><u></u></button></div>
-   <div class="st-row" id="stories"></div>
+   <button class="ask" onclick="openFlow()"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span>Какой альбом соберём?</span><em><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></em></button>
+   <div class="sec" style="margin-top:20px"><b>По событиям</b></div>
+   <div class="hs" id="stories"></div>
    <div class="bns" id="bns">
     <button class="bn" onclick="openFlow()"><small>до 31 декабря</small><b>−20% на альбомы</b><p>Classic от 64,80 BYN</p><em>Выбрать шаблон</em><i class="c1" style="background-image:url(img/bn-1.webp)"></i><i class="c2" style="background-image:url(img/bn-2.webp)"></i><i class="c3" style="background-image:url(img/bn-3.webp)"></i></button>
     <button class="bn b2" onclick="openFlow();setTimeout(()=>$('aiGo').click(),350)"><small>пара минут</small><b>Альбом соберётся сам</b><p>ИИ разложит ваши фото</p><em>Собрать с ИИ</em><i class="ph" style="background-image:url(img/bn-open.webp)"></i></button>
@@ -1305,7 +1314,7 @@ function drawHome(){
  const cur=ALBUMS.find(a=>a.status==="work");
  $("nowBox").innerHTML=cur?`<div class="now" onclick="openAlbum(${cur.id})"><img src="${IMG(cur.photos[0])}" alt=""><div class="t"><b>${cur.title} · ${STAGES[cur.stage].toLowerCase()}</b><span>${cur.when}</span><div class="bar3"><i style="width:${(cur.stage+1)/STAGES.length*100}%"></i></div></div><span style="color:var(--mut2)">›</span></div>`:"";
  $("acount").textContent=ALBUMS.length;
- $("stories").innerHTML=`<button class="sty add" onclick="openFlow()"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span>Новый альбом</span></button>`+[["Новый год","ny",2],["Выпускной","grad",0],["Детям","kids",2],["Родителям","parents",2],["Путешествия","travel",3],["Рождество","xmas",2],["Праздники","party",2]].map(([n,f,i])=>`<button class="sty" onclick="openFlow(${i})"><i style="background-image:url(img/ev-${f}.webp)"></i><span>${n}</span></button>`).join("");
+ $("stories").innerHTML=[["Новый год","ny",2],["Выпускной","grad",0],["Детям","kids",2],["Родителям","parents",2],["Путешествия","travel",3],["Рождество","xmas",2],["Праздники","party",2]].map(([n,f,i])=>`<button class="evc" onclick="openFlow(${i})"><i style="background-image:url(img/ev-${f}.webp)"></i><b>${n}</b></button>`).join("");
  $("myAlbums").innerHTML=ALBUMS.map(a=>{const ph=a.photos.map(IMG),sp=[];for(let i=1;i<ph.length;i+=2)sp.push(`<div class="pg1" onclick="openAlbum(${a.id})"><div class="spread"><div class="pp f" style="background-image:url(${ph[i]})"></div><div class="pp one">${ph[i+1]?`<i style="background-image:url(${ph[i+1]})"></i>`:""}</div></div></div>`);
   return `<div class="acard" data-n="${sp.length+1}"><span class="badge">${statusText(a)}</span><div class="pgs"><div class="pg1" onclick="openAlbum(${a.id})">${cv({style:a.cvs||"day",bw:a.bw,c:a.c},{title:a.title,photo:ph[0],date:a.date||""})}</div>${sp.join("")}</div><div class="ft"><div class="tx" onclick="openAlbum(${a.id})"><b>${a.title}</b><span class="pn">Обложка · ${a.photos.length} фото</span></div><button data-d="-1" disabled aria-label="Назад">‹</button><button data-d="1" aria-label="Листать">›</button></div></div>`}).join("");
  document.querySelectorAll("#myAlbums .acard").forEach(c=>{const g=c.querySelector(".pgs"),n=+c.dataset.n,[p,x]=c.querySelectorAll("button"),lab=c.querySelector(".pn"),base=lab.textContent;
