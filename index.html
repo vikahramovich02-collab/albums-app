@@ -925,6 +925,16 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .efx button i{display:grid;place-items:center;height:58px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--soft2);font-style:normal;margin-bottom:5px}
 .efx button i b{font-size:22px;font-weight:600;color:#3a3d45}
 .efx button.on{color:var(--ink);font-weight:600}.efx button.on i{box-shadow:inset 0 0 0 2px var(--ink)}
+#flow.ed .ftop .cbtn{background:none;width:32px;height:40px}#flow.ed .ftop .cbtn svg{width:25px;height:25px}
+#flow.ed .fnav{gap:10px;margin-left:-4px}
+#flow.ed #ord{height:36px;padding:0 14px;font-size:14px;font-weight:600}
+.scr[data-s="2"] .bnav.ed{display:none}
+.hr{display:flex;align-items:center;gap:6px}.hr #undo,.hr #redo,.hr #errs{display:none}
+#flow.ed .hr #undo,#flow.ed .hr #redo{display:grid;place-items:center;width:30px;height:40px;border:0;background:none;color:var(--ink);cursor:pointer;padding:0}
+#flow.ed .hr #undo:disabled,#flow.ed .hr #redo:disabled{opacity:.3}
+#flow.ed .hr #undo svg,#flow.ed .hr #redo svg{width:23px;height:23px}
+#flow.ed .hr #errs{display:flex;border:0;cursor:pointer;height:36px;margin:0 2px}
+#flow.ed .hr #errs.ok{display:none}
 </style>
 </head>
 <body>
@@ -1549,6 +1559,7 @@ $("obSkip").onclick=hideOnb;
 $("obNext").onclick=()=>{if(obI>=3){hideOnb();setTimeout(()=>openFlow(),250)}else $("obs").scrollTo({left:$("obs").clientWidth*(obI+1),behavior:"smooth"})};
 {let seen=false;try{seen=!!localStorage.getItem("pp_onb")}catch(e){}if(!seen)showOnb()}
 $("appr").querySelector("i").innerHTML=CHK("#fff");$("appr").onclick=e=>{if(e.target.id==="apSee"){openFin();return}S.appr=!S.appr;$("appr").classList.toggle("on",S.appr);sync()};
+{const w=document.createElement("div");w.className="hr";$("ord").before(w);w.append($("undo"),$("redo"),$("errs"),$("ord"))}
 function canNext(){return[()=>!!S.tpl,()=>S.photos.length>=1,()=>true,()=>true][S.step]()}
 function sync(){S.title=$("title").value.trim();
  $("cta").innerHTML=["Дальше"+ARR,"Собрать альбом"+ARR,"","Оплатить"][S.step];
