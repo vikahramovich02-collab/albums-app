@@ -1090,6 +1090,13 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .aigo u i:nth-child(1){left:8px;right:auto;top:14px;transform:rotate(-10deg)}.aigo u i:nth-child(2){left:44px;right:auto;top:10px;transform:rotate(8deg)}.aigo u i:nth-child(3){left:24px;right:auto;top:34px;transform:rotate(-2deg);z-index:2}
 .aigo em{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;margin-left:auto;font-size:0}
 .aigo span{color:#5a5560}
+#myAlbums .acard{position:relative}
+#myAlbums .acard .ft{position:absolute;left:20px;right:150px;top:14px;margin:0;padding:0;background:none;border-radius:0;z-index:2;order:0}
+#myAlbums .acard .ft b{font-size:17px;font-weight:600}#myAlbums .acard .ft button{display:none}
+#myAlbums .acard .pgs{padding:44px 0 26px;box-sizing:content-box}
+#myAlbums .acard .ad{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+#myAlbums .acard .ad i{width:6px;height:6px;border-radius:50%;background:rgba(18,21,27,.18);transition:background .2s}#myAlbums .acard .ad i.on{background:var(--ink)}
+#myAlbums .acard .badge{top:12px!important}#myAlbums .acard .pgs{padding-top:30px}
 </style>
 </head>
 <body>
@@ -1403,10 +1410,10 @@ function drawHome(){
  $("acount").textContent=ALBUMS.length;
  $("stories").innerHTML=[["Новый год","ny",2],["Выпускной","grad",0],["Детям","kids",2],["Родителям","parents",2],["Путешествия","travel",3],["Рождество","xmas",2],["Праздники","party",2]].map(([n,f,i])=>`<button class="evc" onclick="openFlow(${i})"><i style="background-image:url(img/ev-${f}.webp)"></i><b>${n}</b></button>`).join("");
  $("myAlbums").innerHTML=ALBUMS.slice(0,1).map(a=>{const ph=a.photos.map(IMG),sp=[];for(let i=1;i<ph.length;i+=2)sp.push(`<div class="pg1" onclick="openAlbum(${a.id})"><div class="spread"><div class="pp f" style="background-image:url(${ph[i]})"></div><div class="pp one">${ph[i+1]?`<i style="background-image:url(${ph[i+1]})"></i>`:""}</div></div></div>`);
-  return `<div class="acard" data-n="${sp.length+1}"><span class="badge">${statusText(a)}</span><div class="pgs"><div class="pg1" onclick="openAlbum(${a.id})">${cv({style:a.cvs||"day",bw:a.bw,c:a.c},{title:a.title,photo:ph[0],date:a.date||""})}</div>${sp.join("")}</div><div class="ft"><div class="tx" onclick="openAlbum(${a.id})"><b>${a.title}</b><span class="pn">Обложка · ${a.photos.length} фото</span></div><button data-d="-1" disabled aria-label="Назад">‹</button><button data-d="1" aria-label="Листать">›</button></div></div>`}).join("");
+  return `<div class="acard" data-n="${sp.length+1}"><span class="badge">${statusText(a)}</span><div class="pgs"><div class="pg1" onclick="openAlbum(${a.id})">${cv({style:a.cvs||"day",bw:a.bw,c:a.c},{title:a.title,photo:ph[0],date:a.date||""})}</div>${sp.join("")}</div><div class="ft"><div class="tx" onclick="openAlbum(${a.id})"><b>${a.title}</b><span class="pn">Обложка · ${a.photos.length} фото</span></div><button data-d="-1" disabled aria-label="Назад">‹</button><button data-d="1" aria-label="Листать">›</button></div><div class="ad">${"<i></i>".repeat(sp.length+1)}</div></div>`}).join("");
  document.querySelectorAll("#myAlbums .acard").forEach(c=>{const g=c.querySelector(".pgs"),n=+c.dataset.n,[p,x]=c.querySelectorAll("button"),lab=c.querySelector(".pn"),base=lab.textContent;
-  const upd=()=>{const i=Math.round(g.scrollLeft/g.clientWidth);lab.textContent=i?`Разворот ${i} из ${n-1}`:base;p.disabled=i<=0;x.disabled=i>=n-1};
-  g.onscroll=upd;p.onclick=()=>g.scrollBy({left:-g.clientWidth,behavior:"smooth"});x.onclick=()=>g.scrollBy({left:g.clientWidth,behavior:"smooth"})});
+  const upd=()=>{const i=Math.round(g.scrollLeft/g.clientWidth);lab.textContent=i?`Разворот ${i} из ${n-1}`:base;[...c.querySelectorAll(".ad i")].forEach((d,j)=>d.classList.toggle("on",j===i));p.disabled=i<=0;x.disabled=i>=n-1};
+  g.onscroll=upd;upd();p.onclick=()=>g.scrollBy({left:-g.clientWidth,behavior:"smooth"});x.onclick=()=>g.scrollBy({left:g.clientWidth,behavior:"smooth"})});
  $("homeTpl").innerHTML=["w1","s1","w2","f2","s3","t1"].map(id=>{const t=TPL.find(x=>x.id===id);return `<div class="tile" onclick="openTpl('${t.id}')"><div class="bx">${cv(t)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${t.cat}</span></div>`}).join("");
  drawTpl();
  drawAlbums()}
