@@ -898,6 +898,9 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .pt{position:relative}.pt .more{position:absolute;right:3px;top:3px;width:22px;height:14px;border-radius:999px;background:var(--ac);display:grid;place-items:center}
 .pt .more svg{display:block}
 #tools [data-p="pg"]{display:none}
+.dcr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.pp>i,.pp>.two,.pp>p{position:relative;z-index:2}
+.pin .dzb{display:inline-block;font-size:11px;font-weight:600;color:var(--ac);margin:3px 8px 0}
 </style>
 </head>
 <body>
@@ -1134,6 +1137,9 @@ const STYN={day:"Журнал",classic:"Тиснение",full:"Фото во в
 const CATI={"Школьные":0,"Свадебные":1,"Семейные":2,"Путешествия":3};
 const CATPH={"Свадебные":["wedding-field","couple","peonies"],"Школьные":["grad-class","grad-prom","grad-girl"],"Семейные":["newyear","dacha","baby"],"Путешествия":["sea","mountains","retro-family"]};
 const TPL=[
+ {id:"n1",cat:"Семейные",style:"linen",c:"#24402F",t1:"Зимняя сказка",b:"декабрь 2026",photo:"newyear",dz:"winter"},
+ {id:"w0",cat:"Свадебные",style:"classic",t1:"Воздух",t2:"свадебный альбом",date:"2026",photo:"wedding-field",dz:"air"},
+ {id:"t0",cat:"Путешествия",style:"full",t1:"Атлас",date:"в пути",photo:"mountains",dz:"atlas"},
  {id:"w1",cat:"Свадебные",style:"classic",t1:"Наша свадьба",t2:"альбом Ани и Миши",date:"08.05.2026",photo:"wedding-field"},
  {id:"w2",cat:"Свадебные",style:"full",t1:"Аня & Миша",date:"10/10/2026",photo:"couple",bw:1},
  {id:"w3",cat:"Свадебные",style:"day",t1:"День свадьбы",date:"18.08.2026",photo:"wedding-field",bw:1},
@@ -1160,7 +1166,7 @@ $("tseg").onclick=e=>{const b=e.target.closest("button");if(!b)return;tcat=b.dat
 const tclick=t=>cv(t).replace('<div class="cv ',`<div onclick="openTpl('${t.id}')" class="cv `);
 function drawTpl(){const A=tcat==="all",l=TPL.filter(t=>A||t.cat===tcat),R=["3/4","1/1","4/5","3/4","5/6","1/1"];
  $("phero").style.backgroundImage=`url(${IMG(A?"sea":CATPH[tcat][0])})`;$("pht").textContent=A?"Все идеи":tcat;
- $("tbody").innerHTML=`<div class="pins">${l.map((t,i)=>`<div class="pin" onclick="openTpl('${t.id}')"><div class="pbx" style="aspect-ratio:${R[i%6]}">${cv(t)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${A?t.cat+" · ":""}${STYN[t.style]}</span></div>`).join("")}</div>`}
+ $("tbody").innerHTML=`<div class="pins">${l.map((t,i)=>`<div class="pin" onclick="openTpl('${t.id}')"><div class="pbx" style="aspect-ratio:${R[i%6]}">${cv(t)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${A?t.cat+" · ":""}${STYN[t.style]}</span>${t.dz?'<em class="dzb" style="font-style:normal">оформлены развороты</em>':""}</div>`).join("")}</div>`}
 function openTpl(id){const t=TPL.find(x=>x.id===id),ph=CATPH[t.cat].map(IMG);const _e=window.event&&window.event.target&&window.event.target.closest?window.event.target.closest(".pin,.tile,.tgrid>div,.cv"):null,_src=_e?(_e.matches(".cv")?_e:_e.querySelector(".cv")):null;sheetFade(!!_src);
  $("dscroll").innerHTML=`<div class="thero">${cv(t)}</div>
  <div class="dtop"><button class="cbtn" onclick="closeSheet('detail')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button class="pill light" style="height:42px;padding:0 16px;font-size:15px" onclick="share()">Поделиться</button></div>
@@ -1228,7 +1234,7 @@ $("title").oninput=sync;$("title").onkeydown=e=>{if(e.key==="Enter"&&canNext())n
 function resetFlow(){Object.assign(S,{step:0,title:"",theme:null,photos:[],book:"classic",fmt:"20×20",deliv:0,usePk:true,draft:null,tpl:null,style:null,cov:null,sp:null,spSig:"",lay:"air",rt:true,bw:false});$("done").classList.remove("on");PAN=null;EK=null;OBT=null;FID=null;S.tx=null;S.ct=null;S.bk=null;S.qty=1;S.lam=0;S.appr=false;$("appr").classList.remove("on");for(const k in PF)delete PF[k];$("fin").classList.remove("open");$("title").value="";document.querySelectorAll("#themes .theme").forEach(t=>t.classList.remove("sel"));drawPhotos();document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on","left"));document.querySelector('.scr[data-s="0"]').classList.add("on");sync()}
 let fcat="all";
 function drawFtpl(){[...$("fcat").children].forEach(b=>b.classList.toggle("on",b.dataset.c===fcat));const R=["3/4","1/1","4/5","3/4","5/6","1/1"];
- $("ftpl").innerHTML=TPL.filter(t=>fcat==="all"||t.cat===fcat).map((t,i)=>`<div class="pin ${S.tpl===t.id?"sel":""}" data-id="${t.id}"><div class="pbx" style="aspect-ratio:${R[i%6]}">${cv(t)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${STYN[t.style]}</span></div>`).join("")}
+ $("ftpl").innerHTML=TPL.filter(t=>fcat==="all"||t.cat===fcat).map((t,i)=>`<div class="pin ${S.tpl===t.id?"sel":""}" data-id="${t.id}"><div class="pbx" style="aspect-ratio:${R[i%6]}">${cv(t)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${STYN[t.style]}</span>${t.dz?'<em class="dzb" style="font-style:normal">оформлены развороты</em>':""}</div>`).join("")}
 function pickTpl(id){const t=TPL.find(x=>x.id===id);S.tpl=id;S.style=null;S.bw=!!t.bw;S.theme=CATI[t.cat];$("title").value=t.t1.replace(/,$/,"");document.querySelectorAll("#ftpl .pin").forEach(p=>p.classList.toggle("sel",p.dataset.id===id));sync()}
 $("fcat").onclick=e=>{const b=e.target.closest("button");if(!b)return;fcat=b.dataset.c;drawFtpl()};
 $("ftpl").onclick=e=>{const b=e.target.closest(".pin");if(b)pickTpl(b.dataset.id)};
@@ -1263,7 +1269,7 @@ function checkPhotos(){const n=S.photos.length,my=++chkN,box=$("check");if(!n){b
   LOW=low;[...$("grid").children].forEach((d,i)=>d.classList.toggle("low",!!low[i]));
   box.innerHTML=`<div><i>✓</i>${n-bad} из ${n} фото подходят для печати</div>`+(bad?`<div class="w" style="animation-delay:.12s"><i>!</i><span>${bad} фото маловаты для печати. Авторетушь подтянет резкость, но лучше заменить.<br><button class="lnk" onclick="delLow()">Убрать их</button></span></div>`:"")+(n<20?`<div class="w" style="animation-delay:.2s"><i>!</i>Маловато фото: альбом выйдет на минимум страниц. Добавить можно и позже</div>`:"")})}
 const PER={air:2,mag:3,col:6,solo:1,duo:2,quad:4,five:5};
-const sig=()=>S.lay+"|"+S.photos.join();
+const sig=()=>S.lay+"|"+(S.tpl||"")+"|"+S.photos.join();
 function pages(b){let p=(S.sp&&S.spSig===sig()?S.sp.length:Math.ceil(S.photos.length/PER[S.lay]))*2;return Math.min(b.max,Math.max(b.min,p))}
 function bookPrice(b){const p=pages(b);return b.price+Math.max(0,(p-b.base)/2)*b.step}
 function drawBooks(){const B=BOOKS.find(b=>b.id===S.book);
@@ -1313,8 +1319,21 @@ LAYS.push(["duo","Пара",'<rect class="p" x="1" y="1" width="27" height="36" 
 const BGS=["","#F4ECE1","#F6E3DE","#E1E9DD","#DFE8F2","#ECE4F3","#2F4A3A","#5A1420","#14161B"],FRS=["Без рамки","Обводка","Полароид","Скругление"];
 document.head.appendChild(Object.assign(document.createElement("style"),{textContent:BGS.map((c,i)=>i?`.pp.pb${i}{background-color:${c}}`:"").join("")}));
 const esc=t=>String(t).replace(/</g,"&lt;");
-function genSpreads(){const ph=S.photos.slice(1).concat(S.photos[0]),n=PER[S.lay];S.sp=[];for(let i=0;i<ph.length;i+=n){const c=ph.slice(i,i+n);while(c.length<n)c.push(null);S.sp.push({lay:S.lay,ph:c,cap:S.title||"Тот самый день"})}S.spSig=sig()}
-function pageHTML(sp,ed){const r0=pageHTML0(sp,ed),dc=h=>h.replace('class="pp',`class="pp${sp.bgc?" pb"+sp.bgc+(sp.bgc>5?" dk":""):""}${sp.fr?" fr"+sp.fr:""}`),r={L:dc(r0.L),R:dc(r0.R)},inj=(h,k)=>h.replace(/<\/div>$/,ftxH(sp.ts,k)+"</div>");return sp.ts&&sp.ts.length?{L:inj(r.L,0),R:inj(r.R,1)}:r}
+const PX=["#24402F","#F3EADB","#7A1F2B","#F6F1EA","#EAD9D2","#D5DCCD","#EFE6D6","#1F2D3D","#C9643C"],PXD=[0,2,7,8];
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:PX.map((c,i)=>`.pp.px${i}{background-color:${c}}`).join("")}));
+const star=(x,y,r,c)=>`<path fill="${c}" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z"/>`;
+const DEC={stars:c=>[[13,15,7],[27,8,3],[88,20,4],[89,113,8],[74,122,3],[9,106,3.5],[92,60,2.2]].map(a=>star(...a,c)).join(""),
+ frame:c=>`<rect x="6" y="6" width="88" height="118" fill="none" stroke="${c}" stroke-width=".55"/><rect x="8.200" y="8.200" width="83.600" height="113.600" fill="none" stroke="${c}" stroke-width=".25"/>`,
+ sprig:c=>`<path d="M32 118q18-5 36 0" fill="none" stroke="${c}" stroke-width=".5" stroke-linecap="round"/>`+[-4,-3,-2,-1,1,2,3,4].map(k=>`<ellipse cx="${50+k*4}" cy="${115.300+Math.abs(k)*.45}" rx="2.300" ry=".85" fill="${c}" transform="rotate(${k<0?28:-28} ${50+k*4} ${115.300+Math.abs(k)*.45})"/>`).join("")+`<circle cx="50" cy="114.600" r="1" fill="${c}"/>`,
+ route:c=>`<path d="M9 113C28 99 40 121 59 107S82 95 90 103" fill="none" stroke="${c}" stroke-width=".7" stroke-dasharray="1.400 2.600" stroke-linecap="round"/><circle cx="9" cy="113" r="1.700" fill="${c}"/>`+star(90,103,4.500,c)};
+const DZ={winter:[{lay:"air",R:1,dR:["stars","#C6A15B"],fr:2,ts:[{h:1,x:50,y:11,t:"С Новым годом",f:2,s:1.25,c:"#7A1F2B"}]},{lay:"quad",L:0,R:0,dL:["stars","#C6A15B"],dR:["stars","#C6A15B"],fr:1},{lay:"mag",L:1,dL:["frame","#C6A15B"],cap:"Тепло и вместе"},{lay:"duo",L:2,R:1,dL:["stars","#E7C98A"],dR:["stars","#C6A15B"],fr:2,ts:[{h:1,x:50,y:89,t:"наш декабрь",f:3,s:1,c:"#24402F"}]}],
+ air:[{lay:"solo",L:3,dL:["frame","#B59A7A"],cap:"Наш день"},{lay:"duo",L:4,R:4,dL:["sprig","#A88B6C"],dR:["sprig","#A88B6C"],fr:1},{lay:"air",R:3,dR:["frame","#B59A7A"],ts:[{h:1,x:50,y:88,t:"и навсегда",f:4,s:1.25,c:"#8A7358"}]},{lay:"quad",L:5,R:5,fr:3}],
+ atlas:[{lay:"air",R:6,dR:["route","#1F2D3D"],fr:2,ts:[{h:1,x:50,y:11,t:"В пути",f:1,s:1.25,c:"#1F2D3D"}]},{lay:"five",R:7,fr:1},{lay:"mag",L:6,dL:["route","#C9643C"],cap:"Самые красивые места"},{lay:"duo",L:8,R:6,dR:["stars","#C9643C"],fr:2}]};
+function genDz(d){const ph=S.photos.slice(1).concat(S.photos[0]);S.sp=[];let i=0,k=0,id=Date.now();while(i<ph.length){const r=d[k++%d.length],n=PER[r.lay],c=ph.slice(i,i+n);i+=n;while(c.length<n)c.push(null);
+  S.sp.push({lay:r.lay,ph:c,cap:r.cap||S.title||"Тот самый день",bgL:r.L,bgR:r.R,dL:r.dL,dR:r.dR,fr:r.fr||0,ts:(r.ts||[]).map(t=>({...t,id:id++}))})}S.spSig=sig()}
+function genSpreads(){const _d=DZ[(TPL.find(x=>x.id===S.tpl)||{}).dz];if(_d){genDz(_d);return}const ph=S.photos.slice(1).concat(S.photos[0]),n=PER[S.lay];S.sp=[];for(let i=0;i<ph.length;i+=n){const c=ph.slice(i,i+n);while(c.length<n)c.push(null);S.sp.push({lay:S.lay,ph:c,cap:S.title||"Тот самый день"})}S.spSig=sig()}
+function pageHTML(sp,ed){const r0=pageHTML0(sp,ed),dc=(h,k)=>{const x=k?sp.bgR:sp.bgL,d=k?sp.dR:sp.dL,f=h.startsWith('<div class="pp f');h=h.replace('class="pp',`class="pp${x!=null?" px"+x+(PXD.includes(x)?" dk":""):sp.bgc?" pb"+sp.bgc+(sp.bgc>5?" dk":""):""}${sp.fr?" fr"+sp.fr:""}`);
+  return d&&!f&&DEC[d[0]]?h.replace(/<\/div>$/,`<svg class="dcr" viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice">${DEC[d[0]](d[1])}</svg></div>`):h},r={L:dc(r0.L,0),R:dc(r0.R,1)},inj=(h,k)=>h.replace(/<\/div>$/,ftxH(sp.ts,k)+"</div>");return sp.ts&&sp.ts.length?{L:inj(r.L,0),R:inj(r.R,1)}:r}
 function pageHTML0(sp,ed){const I=k=>sp.ph[k]?`<i data-k="${k}" ${bg(sp.ph[k])}></i>`:(ed?`<i data-k="${k}" class="emp"></i>`:"<i></i>"),F=k=>sp.ph[k]?`<div class="pp f" data-k="${k}" ${bg(sp.ph[k])}></div>`:`<div class="pp f ${ed?"emp":""}" data-k="${k}"></div>`;
  if(sp.lay==="solo")return{L:`<div class="pp solo"><p><b class="it"${txStyle(sp.tx||{})}>${esc(sp.cap)}</b></p></div>`,R:F(0)};
  if(sp.lay==="duo")return{L:`<div class="pp one">${I(0)}</div>`,R:`<div class="pp one">${I(1)}</div>`};
@@ -1389,9 +1408,9 @@ function hist(reset){const c=snap();if(reset){HIS.length=RED.length=0;HCUR=c}els
 function hgo(from,to){hist();if(!from.length)return;to.push(HCUR);HCUR=from.pop();const o=JSON.parse(HCUR);Object.assign(S,{sp:o.sp,bk:o.bk,ct:o.ct,tx:o.tx,cov:o.cov,title:o.title,rt:o.rt,bw:o.bw,style:o.style});$("title").value=o.title||"";for(const k in PF)delete PF[k];Object.assign(PF,o.pf);
  EK=null;OBT=null;FID=null;PAN=null;HSKIP=true;drawLayout(true);HSKIP=false;histUI()}
 $("undo").onclick=()=>hgo(HIS,RED);$("redo").onclick=()=>hgo(RED,HIS);
-$("pnBg").onclick=e=>{const b=e.target.closest("[data-b]");if(!b||BI<1||isBk())return;S.sp[BI-1].bgc=+b.dataset.b;drawLayout(true)};
+$("pnBg").onclick=e=>{const b=e.target.closest("[data-b]");if(!b||BI<1||isBk())return;const x=S.sp[BI-1];x.bgc=+b.dataset.b;x.bgL=x.bgR=null;drawLayout(true)};
 $("pnFr").onclick=e=>{const b=e.target.closest("[data-f]");if(!b||BI<1||isBk())return;S.sp[BI-1].fr=+b.dataset.f;drawLayout(true)};
-$("bgAll").onclick=()=>{const v=S.sp[BI-1].bgc||0;S.sp.forEach(x=>x.bgc=v);drawLayout(true);toast(`${CHK("#fff")} Фон применён ко всем разворотам`)};
+$("bgAll").onclick=()=>{const v=S.sp[BI-1].bgc||0;S.sp.forEach(x=>{x.bgc=v;x.bgL=x.bgR=null});drawLayout(true);toast(`${CHK("#fff")} Фон применён ко всем разворотам`)};
 $("frAll").onclick=()=>{const v=S.sp[BI-1].fr||0;S.sp.forEach(x=>x.fr=v);drawLayout(true);toast(`${CHK("#fff")} Рамки применены ко всем разворотам`)};
 $("errs").onclick=()=>{const i=S.sp.findIndex(x=>x.ph.some(p=>!p));if(i<0){toast(`${CHK("#fff")} Пустых мест нет, можно заказывать`);return}const n=S.sp.reduce((a,x)=>a+x.ph.filter(p=>!p).length,0);toast(`Пустых мест под фото: ${n}`);if(BI!==i+1)flipTo(i+1)};
 function drawLayout(keep){if(!S.sp||S.spSig!==sig())genSpreads();BSP=S.sp.map(x=>pageHTML(x,true));if(!keep){BI=0;EK=null;PAN=null;OBT=null}BI=Math.min(BI,BSP.length+1);drawCovers();showBook(keep);hist(!keep)}
