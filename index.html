@@ -895,6 +895,9 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .appr.on i{background:var(--ink);box-shadow:none}.appr i svg{opacity:0}.appr.on i svg{opacity:1}
 .appr b{display:block;font-size:15px;font-weight:600}.appr span{display:block;font-size:13px;color:var(--mut);line-height:1.4;margin-top:3px}
 .appr.shake{animation:apsh .35s}@keyframes apsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pt{position:relative}.pt .more{position:absolute;right:3px;top:3px;width:22px;height:14px;border-radius:999px;background:var(--ac);display:grid;place-items:center}
+.pt .more svg{display:block}
+#tools [data-p="pg"]{display:none}
 </style>
 </head>
 <body>
@@ -1340,7 +1343,7 @@ function flipTo(n){if(flipping||n<0||n>BSP.length+1||n===BI)return;const st=$("b
  sp.append(stat,leaf);const end=()=>{stat.remove();leaf.remove();flipping=false};leaf.onanimationend=end;setTimeout(()=>flipping&&end(),1000)}
 function drawCovers(){const T=curTpl(),o=cvOpts(),sl=$("cvpick").scrollLeft;
  $("cvpick").innerHTML=STY.map(st=>cv({...T,style:st},o).replace('class="cv ',`data-st="${st}" class="cv ${st===T.style?"on ":""}`)).join("");$("cvpick").scrollLeft=sl}
-function drawStrip(){const ps=$("pstrip");ps.innerHTML=`<button class="pt ${BI===0?"on":""}" data-i="0"><i ${bg(cover())}></i></button>`+S.sp.map((x,i)=>`<button class="pt ${BI===i+1?"on":""}" data-i="${i+1}"><i ${x.ph[0]?bg(x.ph[0]):""}></i><i ${x.ph[1]?bg(x.ph[1]):""}></i></button>`).join("")+`<button class="pt add" data-add aria-label="Добавить разворот"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="pt bk ${BI===S.sp.length+1?"on":""}" data-i="${S.sp.length+1}" aria-label="Задняя обложка"><i></i></button>`;{const c=$("bstage").querySelector(".cv"),k=ps.querySelector(".bk i");if(BI>S.sp.length&&c)BKC=getComputedStyle(c).backgroundColor;if(BKC)k.style.background=BKC}
+function drawStrip(){const ps=$("pstrip");ps.innerHTML=`<button class="pt ${BI===0?"on":""}" data-i="0"><i ${bg(cover())}></i></button>`+S.sp.map((x,i)=>`<button class="pt ${BI===i+1?"on":""}" data-i="${i+1}"><i ${x.ph[0]?bg(x.ph[0]):""}></i><i ${x.ph[1]?bg(x.ph[1]):""}></i>${BI===i+1?'<span class="more" aria-label="Действия с разворотом"><svg width="12" height="4" viewBox="0 0 12 4" fill="#fff"><circle cx="2" cy="2" r="1.300"/><circle cx="6" cy="2" r="1.300"/><circle cx="10" cy="2" r="1.300"/></svg></span>':""}</button>`).join("")+`<button class="pt add" data-add aria-label="Добавить разворот"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="pt bk ${BI===S.sp.length+1?"on":""}" data-i="${S.sp.length+1}" aria-label="Задняя обложка"><i></i></button>`;{const c=$("bstage").querySelector(".cv"),k=ps.querySelector(".bk i");if(BI>S.sp.length&&c)BKC=getComputedStyle(c).backgroundColor;if(BKC)k.style.background=BKC}
  const o=ps.querySelector(".on");if(o)ps.scrollLeft=o.offsetLeft-ps.clientWidth/2+o.offsetWidth/2}
 function drawPanel(){const cov=BI===0,sp=S.sp[BI-1]||S.sp[S.sp.length-1],n=S.sp.length;
  $("panel").classList.toggle("open",!!PAN);document.querySelectorAll("#panel .pn").forEach(p=>p.classList.toggle("on",p.dataset.p===PAN));
@@ -1395,7 +1398,7 @@ function drawLayout(keep){if(!S.sp||S.spSig!==sig())genSpreads();BSP=S.sp.map(x=
 $("tools").onclick=e=>{const b=e.target.closest("button");if(!b)return;PAN=PAN===b.dataset.p?null:b.dataset.p;if(!PAN)EK=null;showBook(true)};
 $("pnX").onclick=()=>{PAN=null;if(!OBT)EK=null;showBook(true)};
 
-$("pstrip").onclick=e=>{const b=e.target.closest(".pt");if(!b)return;"add" in b.dataset?addSp():flipTo(+b.dataset.i)};
+$("pstrip").onclick=e=>{const b=e.target.closest(".pt");if(!b)return;if(e.target.closest(".more")||(+b.dataset.i===BI&&BI>0&&!isBk())){EK=null;OBT=null;FID=null;PAN=PAN==="pg"?null:"pg";showBook(true);return}"add" in b.dataset?addSp():flipTo(+b.dataset.i)};
 $("useRt").onclick=()=>{S.rt=!S.rt;drawLayout(true)};$("useBw").onclick=()=>{S.bw=!S.bw;drawLayout(true)};
 $("bprev").onclick=()=>flipTo(BI-1);$("bnext").onclick=()=>flipTo(BI+1);
 const Z={z:1,x:0,y:0};let ZB=false;
