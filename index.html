@@ -943,6 +943,24 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .sacts button,.sacts button.del{grid-column:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:66px;padding:0;border-radius:14px;font-size:12px;font-weight:500;background:var(--soft)}
 .sacts button svg{width:22px;height:22px}
 [data-p="pg"] #laySub{margin-bottom:10px}
+#spop{position:fixed;z-index:999;min-width:228px;background:#fff;border-radius:16px;box-shadow:inset 0 0 0 1px var(--soft2),0 12px 32px rgba(18,21,27,.16);padding:6px;display:none}
+#spop.on{display:block}
+#spop button{display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 12px;border:0;background:none;border-radius:10px;font:inherit;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;text-align:left}
+#spop button:active{background:var(--soft)}#spop button:disabled{opacity:.35}
+#spop button.del{color:#D43A3A}#spop button svg{width:20px;height:20px;flex:none}
+#spop hr{border:0;border-top:1px solid var(--soft2);margin:4px 8px}
+#addsh{position:absolute;inset:0;z-index:60;display:none;flex-direction:column;justify-content:flex-end;background:rgba(18,21,27,.32)}
+#addsh.on{display:flex}
+#addsh .bx{background:#fff;border-radius:24px 24px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));max-height:78%;display:flex;flex-direction:column}
+#addsh .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}#addsh .hd b{font-size:18px;font-weight:700}
+#addsh .hd button{width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);font-size:18px;cursor:pointer;color:var(--ink)}
+#addsh .sc{overflow-y:auto;margin:0 -20px;padding:0 20px}
+#addsh small{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 8px}
+#addsh .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#addsh .op{border:0;padding:0;background:none;cursor:pointer;font:inherit;font-size:12px;color:var(--mut);text-align:left}
+#addsh .op .spread{margin:0 0 5px;width:100%;box-shadow:inset 0 0 0 1px var(--soft2);border-radius:8px;animation:none;pointer-events:none}
+#addsh .op:active{transform:scale(.97)}
+#addsh .op .emp{background:rgba(18,21,27,.08)!important;box-shadow:none!important;border:0!important}#addsh .op .emp::before,#addsh .op .emp::after{display:none!important}
 </style>
 </head>
 <body>
@@ -1479,7 +1497,7 @@ function drawLayout(keep){if(!S.sp||S.spSig!==sig())genSpreads();BSP=S.sp.map(x=
 $("tools").onclick=e=>{const b=e.target.closest("button");if(!b)return;PAN=PAN===b.dataset.p?null:b.dataset.p;if(!PAN)EK=null;showBook(true)};
 $("pnX").onclick=()=>{PAN=null;if(!OBT)EK=null;showBook(true)};
 
-$("pstrip").onclick=e=>{const b=e.target.closest(".pt");if(!b)return;if(e.target.closest(".more")||(+b.dataset.i===BI&&BI>0&&!isBk())){EK=null;OBT=null;FID=null;PAN=PAN==="pg"?null:"pg";showBook(true);return}"add" in b.dataset?addSp():flipTo(+b.dataset.i)};
+$("pstrip").onclick=e=>{const b=e.target.closest(".pt");if(!b)return;if(e.target.closest(".more")||(+b.dataset.i===BI&&BI>0&&!isBk())){EK=null;OBT=null;FID=null;PAN=null;showBook(true);openSpop();return}"add" in b.dataset?addSp(null):flipTo(+b.dataset.i)};
 $("useRt").onclick=()=>{S.rt=!S.rt;drawLayout(true)};$("useBw").onclick=()=>{S.bw=!S.bw;drawLayout(true)};
 $("bprev").onclick=()=>flipTo(BI-1);$("bnext").onclick=()=>flipTo(BI+1);
 const Z={z:1,x:0,y:0};let ZB=false;
@@ -1516,7 +1534,42 @@ $("elays").onclick=e=>{const b=e.target.closest(".lay");if(!b)return;const sp=S.
 $("layAll").onclick=()=>{const lay=S.sp[BI-1].lay,old=S.sp,ph=old.flatMap(x=>x.ph).filter(Boolean),n=PER[lay];S.lay=lay;S.sp=[];for(let i=0,k=0;i<ph.length||!k;i+=n,k++){const c=ph.slice(i,i+n);while(c.length<n)c.push(null);S.sp.push(k<old.length?{...old[k],lay,ph:c}:{...dzP(old[k%old.length]),cap:old[0].cap,lay,ph:c})}S.spSig=sig();BI=Math.min(BI,S.sp.length);EK=null;drawLayout(true);toast(`${CHK("#fff")} Макет применён ко всем разворотам`)};
 $("addTx").onclick=e=>{const q=e.target.closest("[data-k]");if(!q)return;const P={h:["Заголовок",2,1.5,14],s:["Подзаголовок",3,1,24],b:["Ваш текст",1,.8,86]}[q.dataset.k],o={id:Date.now(),h:1,x:50,y:isBk()?70:BI===0?84:P[3],t:P[0],f:P[1],s:P[2],c:""};pgTx().push(o);OBT="ftx";FID=o.id;EK=null;PAN="txt";drawLayout(true);$("ecapIn").focus();$("ecapIn").select()};
 $("ecapIn").oninput=e=>{const v=e.target.value;if(OBT==="ftx"&&curFt()){curFt().t=v;drawLayout(true);return}if(BI===0){$("title").value=v;S.title=v.trim();showBook(true)}else{S.sp[BI-1].cap=v;BSP=S.sp.map(x=>pageHTML(x,true));const b=$("bstage").querySelector("p b");if(b)b.textContent=v}};
-function addSp(){const sp=S.sp[S.sp.length-1];S.sp.push({...dzP(sp),lay:sp.lay,ph:Array(PER[sp.lay]).fill(null),cap:sp.cap});BI=S.sp.length;EK=0;OBT=null;FID=null;PAN="ph";zReset();drawLayout(true)}
+const ADDSH=$("flow").appendChild(Object.assign(document.createElement("div"),{id:"addsh"}));let ADDO=[],ADDP=0;
+function addSp(pos){ADDP=pos==null?S.sp.length:pos;const cap=S.title||"Тот самый день",d=DZ[(TPL.find(x=>x.id===S.tpl)||{}).dz]||[],mk=(r,n)=>({n,sp:{lay:r.lay,ph:Array(PER[r.lay]).fill(null),cap:r.cap||cap,bgL:r.L,bgR:r.R,dL:r.dL,dR:r.dR,fr:r.fr||0,ts:(r.ts||[]).map(t=>({...t}))}});
+ const A=d.map(r=>mk(r,PER[r.lay]+" фото")),B=LAYS.map(l=>mk({lay:l[0]},l[1]+" · "+PER[l[0]]+" фото"));ADDO=A.concat(B);
+ const card=(o,i)=>{const r=pageHTML(o.sp,true);return `<button class="op" data-i="${i}"><div class="spread">${r.L}${r.R}</div>${o.n}</button>`};
+ ADDSH.innerHTML=`<div class="bx"><div class="hd"><b>Новый разворот</b><button aria-label="Закрыть" data-x>×</button></div><div class="sc">${A.length?`<small>Из шаблона</small><div class="gr">${A.map(card).join("")}</div>`:""}<small>Простые макеты</small><div class="gr">${B.map((o,i)=>card(o,i+A.length)).join("")}</div></div></div>`;ADDSH.classList.add("on")}
+ADDSH.onclick=e=>{const b=e.target.closest(".op");if(!b){if(e.target===ADDSH||e.target.closest("[data-x]"))ADDSH.classList.remove("on");return}
+ const sp=JSON.parse(JSON.stringify(ADDO[+b.dataset.i].sp));let id=Date.now();(sp.ts||[]).forEach(t=>t.id=id++);S.sp.splice(ADDP,0,sp);ADDSH.classList.remove("on");BI=ADDP+1;EK=0;OBT=null;FID=null;PAN="ph";zReset();drawLayout(true)};
+const SPOP=document.body.appendChild(Object.assign(document.createElement("div"),{id:"spop"}));
+function openSpop(){const m=document.querySelector("#pstrip .pt.on");if(!m||SPOP.classList.contains("on")){SPOP.classList.remove("on");return}
+ const ic=a=>$("sacts").querySelector(`[data-a="${a}"] svg`).outerHTML,i=BI-1,n=S.sp.length;
+ SPOP.innerHTML=`<button data-a="add">${ic("add")}Добавить разворот</button><button data-a="dup">${ic("dup")}Дублировать</button><button data-a="l" ${i<1?"disabled":""}>${ic("l")}Сдвинуть влево</button><button data-a="r" ${i>=n-1?"disabled":""}>${ic("r")}Сдвинуть вправо</button><hr><button data-a="png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 19h14"/></svg>Скачать картинкой</button><button data-a="pngall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="12" height="12" rx="2.500"/><path d="M8 20h9.500a2.500 2.500 0 0 0 2.500-2.500V8"/></svg>Скачать все развороты</button><hr><button data-a="del" class="del" ${n<2?"disabled":""}>${ic("del")}Удалить</button>`;
+ SPOP.classList.add("on");const r=m.getBoundingClientRect(),w=SPOP.offsetWidth,fr=$("flow").getBoundingClientRect();SPOP.style.left=Math.max(fr.left+12,Math.min(r.left,fr.right-w-12))+"px";SPOP.style.bottom=(innerHeight-r.top+8)+"px"}
+SPOP.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;SPOP.classList.remove("on");const a=b.dataset.a;if(a==="png")savePNG([BI-1]);else if(a==="pngall")savePNG(S.sp.map((_,i)=>i));else if(a==="add")addSp(BI);else $("sacts").querySelector(`[data-a="${a}"]`).click()};
+document.addEventListener("pointerdown",e=>{if(SPOP.classList.contains("on")&&!e.target.closest("#spop")&&!e.target.closest(".pt .more"))SPOP.classList.remove("on")},true);
+const ldImg=u=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=u});
+async function spreadCanvas(sp){const host=document.body.appendChild(Object.assign(document.createElement("div"),{className:"bstage"}));host.style.cssText="position:fixed;left:-3000px;top:0;width:600px;pointer-events:none";
+ const r=pageHTML(sp,false);host.innerHTML=`<div class="spread" style="animation:none;margin:0;width:600px">${r.L}${r.R}</div>`;const el=host.firstChild,R=el.getBoundingClientRect(),K=2400/R.width,cv=document.createElement("canvas");cv.width=2400;cv.height=Math.round(R.height*K);
+ const c=cv.getContext("2d"),bx=e=>{const b=e.getBoundingClientRect();return{x:(b.left-R.left)*K,y:(b.top-R.top)*K,w:b.width*K,h:b.height*K}},url=cs=>{const m=/url\("?([^")]+)"?\)/.exec(cs.backgroundImage);return m&&!m[1].startsWith("data:image/svg")?m[1]:null},
+  cover=(im,b)=>{const s=Math.max(b.w/im.width,b.h/im.height),sw=b.w/s,sh=b.h/s;c.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,b.x,b.y,b.w,b.h)};
+ c.fillStyle="#fff";c.fillRect(0,0,cv.width,cv.height);
+ for(const pg of el.querySelectorAll(":scope>.pp")){const b=bx(pg),cs=getComputedStyle(pg);c.fillStyle=cs.backgroundColor;c.fillRect(b.x,b.y,b.w,b.h);
+  if(pg.classList.contains("f")){const u=url(cs),im=u&&await ldImg(u);if(im){c.save();if(cs.filter!=="none")c.filter=cs.filter;cover(im,b);c.restore()}}
+  const d=pg.querySelector("svg.dcr");if(d){const k=d.cloneNode(true);k.setAttribute("xmlns","http://www.w3.org/2000/svg");k.setAttribute("width",b.w);k.setAttribute("height",b.h);const im=await ldImg("data:image/svg+xml,"+encodeURIComponent(k.outerHTML));if(im)c.drawImage(im,b.x,b.y,b.w,b.h)}
+  for(const ph of pg.querySelectorAll("i")){const s2=getComputedStyle(ph),u=url(s2);if(!u)continue;const o=bx(ph),bw=["Left","Top","Right","Bottom"].map(k=>parseFloat(s2["border"+k+"Width"])*K),rad=parseFloat(s2.borderTopLeftRadius)*K||0,ring=pg.classList.contains("fr1")?.022*b.w:0;
+   c.save();c.shadowColor="rgba(0,0,0,.22)";c.shadowBlur=(bw[0]||ring)?.03*b.w:0;c.shadowOffsetY=(bw[0]||ring)?.006*b.w:0;if(bw[0]||ring){c.fillStyle="#fff";c.fillRect(o.x-ring,o.y-ring,o.w+2*ring,o.h+2*ring)}c.restore();
+   const q={x:o.x+bw[0],y:o.y+bw[1],w:o.w-bw[0]-bw[2],h:o.h-bw[1]-bw[3]},im=await ldImg(u);if(!im)continue;c.save();if(rad){c.beginPath();c.roundRect(q.x,q.y,q.w,q.h,rad);c.clip()}if(s2.filter!=="none")c.filter=s2.filter;cover(im,q);c.restore()}
+  for(const t of pg.querySelectorAll(".ftx,p b")){const s3=getComputedStyle(t),o=bx(t),z=parseFloat(s3.zoom)||1,fs=parseFloat(s3.fontSize)*z*K;let tx=t.textContent;if(s3.textTransform==="uppercase")tx=tx.toUpperCase();
+   c.font=`${s3.fontStyle} ${s3.fontWeight} ${fs}px ${s3.fontFamily}`;c.fillStyle=s3.webkitTextFillColor==="rgba(0, 0, 0, 0)"?"#B03A78":s3.color;c.textBaseline="middle";const al=t.classList.contains("ftx")?"center":s3.textAlign==="center"?"center":"left";c.textAlign=al;
+   const L=[];let cur="";for(const w of tx.split(" ")){const n=cur?cur+" "+w:w;if(cur&&c.measureText(n).width>o.w*1.04){L.push(cur);cur=w}else cur=n}L.push(cur);const lh=fs*1.2,x=al==="center"?o.x+o.w/2:o.x,y0=o.y+o.h/2-(L.length-1)*lh/2;
+   if(/inline-block/.test(s3.display)&&s3.backgroundColor!=="rgba(0, 0, 0, 0)"){c.save();c.fillStyle=s3.backgroundColor;c.beginPath();c.roundRect(o.x,o.y,o.w,o.h,fs*.3);c.fill();c.restore();c.fillStyle=s3.color}
+   L.forEach((l,i)=>c.fillText(l,x,y0+i*lh))}}
+ host.remove();return cv}
+async function savePNG(ids){toast(ids.length>1?"Готовим картинки…":"Готовим картинку…");try{await document.fonts.ready;const files=[];for(const i of ids){const cv=await spreadCanvas(S.sp[i]),bl=await new Promise(r=>cv.toBlob(r,"image/jpeg",.93));files.push(new File([bl],`razvorot-${i+1}.jpg`,{type:"image/jpeg"}))}
+  if(navigator.canShare&&navigator.canShare({files})&&matchMedia("(pointer:coarse)").matches){await navigator.share({files});return}
+  for(const f of files){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,250))}
+  toast(`${CHK("#fff")} ${files.length>1?"Развороты сохранены":"Разворот сохранён"}`)}catch(e){if(e&&e.name==="AbortError")return;console.warn(e);toast("Не получилось сохранить картинку")}}
 $("sacts").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled||BI<1||BI>S.sp.length)return;const a=b.dataset.a,i=BI-1,sp=S.sp[i];
  if(a==="add"){S.sp.splice(BI,0,{lay:sp.lay,ph:Array(PER[sp.lay]).fill(null),cap:sp.cap});BI++}
  else if(a==="dup"){S.sp.splice(BI,0,JSON.parse(JSON.stringify(sp)));BI++}
