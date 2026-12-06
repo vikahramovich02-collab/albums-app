@@ -986,6 +986,22 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 .svc b{display:block;font-size:15px;font-weight:600;line-height:1.25}.svc span{display:block;font-size:13px;color:var(--mut);margin-top:4px;line-height:1.35}.svc em{display:block;font-style:normal;font-size:14px;font-weight:600;margin-top:10px}
 .rate{display:flex;align-items:center;gap:10px;margin-top:12px;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--soft2)}
 .rate b{font-size:26px;font-weight:700;letter-spacing:-.02em}.rate span{font-size:13px;color:var(--mut);line-height:1.35}
+.bns{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:14px -20px 0;padding:0 20px;scroll-snap-type:x mandatory;scroll-padding:0 20px}.bns::-webkit-scrollbar{display:none}
+.bn{flex:none;width:100%;height:204px;border-radius:24px;position:relative;overflow:hidden;scroll-snap-align:start;border:0;padding:20px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:#F3EEE7}
+.bn.b2{background:#E9EEF0}.bn.b3{background:#EFEAF3}
+.bn small{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.bn b{display:block;font-size:23px;line-height:1.1;font-weight:700;letter-spacing:-.02em;max-width:58%}
+.bn p{font-size:13px;line-height:1.35;color:var(--mut);margin:7px 0 0;max-width:54%}
+.bn em{position:absolute;left:20px;bottom:18px;font-style:normal;height:34px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center}
+.bn i{position:absolute;width:104px;height:104px;border-radius:5px;background-size:142%;background-position:center;box-shadow:0 10px 22px rgba(18,21,27,.22)}
+.bn i.c1{right:74px;top:20px;transform:rotate(-9deg)}.bn i.c2{right:-8px;top:8px;transform:rotate(7deg)}.bn i.c3{right:28px;top:82px;transform:rotate(-2deg);width:112px;height:112px}
+.bn i.ph{right:-18px;top:24px;width:152px;height:156px;border-radius:14px;background-size:cover;transform:rotate(4deg)}
+.bdots{display:flex;gap:5px;justify-content:center;margin-top:10px}.bdots i{width:6px;height:6px;border-radius:50%;background:var(--soft2)}.bdots i.on{background:var(--ink)}
+.tops .tp{flex:none;width:172px;scroll-snap-align:start;border:0;background:none;padding:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.tops .tp i{display:block;aspect-ratio:1;border-radius:18px;background-size:cover;background-position:center;position:relative}
+.tops .tp i u{position:absolute;left:10px;top:10px;text-decoration:none;font-style:normal;font-size:11px;font-weight:700;background:#fff;border-radius:999px;padding:4px 9px}
+.tops .tp b{display:block;font-size:14px;font-weight:600;margin-top:9px;line-height:1.25}.tops .tp span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.tops .tp em{display:block;font-style:normal;font-size:14px;font-weight:700;margin-top:5px}.tops .tp em s{font-weight:500;color:var(--mut2);margin-right:5px}
 </style>
 </head>
 <body>
@@ -1005,11 +1021,18 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
   <div class="tab scroll on" data-t="home">
    <div class="hrow h3"><button class="hbtn" onclick="tab('me')" aria-label="Настройки"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 7.5h8.600M17.400 7.500h3.100M3.500 16.500h3.100M11.900 16.500h8.600"/><circle cx="14.750" cy="7.500" r="2.650"/><circle cx="9.250" cy="16.500" r="2.650"/></svg></button><div class="logo">pic<span class="it">Pac</span></div><button class="hbtn r" id="bell" onclick="openInbox()" aria-label="Уведомления"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 16.200V10.500a6.500 6.500 0 0 1 13 0v5.700l1.800 2.300H3.700z"/><path d="M9.800 21a2.400 2.400 0 0 0 4.400 0"/></svg><u></u></button></div>
    <div class="st-row" id="stories"></div>
+   <div class="bns" id="bns">
+    <button class="bn" onclick="openFlow()"><small>до 31 декабря</small><b>−20% на альбомы</b><p>Classic от 64,80 BYN</p><em>Выбрать шаблон</em><i class="c1" style="background-image:url(img/bn-1.webp)"></i><i class="c2" style="background-image:url(img/bn-2.webp)"></i><i class="c3" style="background-image:url(img/bn-3.webp)"></i></button>
+    <button class="bn b2" onclick="openFlow();setTimeout(()=>$('aiGo').click(),350)"><small>пара минут</small><b>Альбом соберётся сам</b><p>ИИ разложит ваши фото</p><em>Собрать с ИИ</em><i class="ph" style="background-image:url(img/bn-open.webp)"></i></button>
+    <button class="bn b3" onclick="openInbox('chat')"><small>от 15,00 BYN</small><b>Соберём альбом за вас</b><p>Макет сделает дизайнер</p><em>Написать</em><i class="ph" style="background-image:url(img/bn-flat.webp)"></i></button>
+   </div><div class="bdots" id="bdots"><i class="on"></i><i></i><i></i></div>
    <div id="nowBox"></div>
    <div class="sec"><b>Мои альбомы</b><span onclick="tab('albums')"><span id="acount" hidden></span>Все ›</span></div>
    <div class="hs" id="myAlbums"></div>
    <div class="sec"><b>Шаблоны альбомов</b><span onclick="tab('tpl')">Все ›</span></div>
    <div class="hs" id="homeTpl"></div>
+   <div class="sec"><b>Популярное</b></div>
+   <div class="hs tops"><button class="tp" onclick="openFlow()"><i style="background-image:url(img/top-3.jpg)"><u>Выбор picPac</u></i><b>Альбом Classic 20×20</b><span>от 10 разворотов</span><em><s>81,00</s>64,80 BYN</em></button><button class="tp" onclick="openFlow()"><i style="background-image:url(img/top-1.jpg)"><u>Новинка</u></i><b>Альбом Lite 25×25</b><span>от 24 страниц</span><em><s>90,00</s>72,00 BYN</em></button><button class="tp" onclick="openFlow()"><i style="background-image:url(img/top-2.jpg)"><u>Скидка</u></i><b>Альбом Premium 21×30</b><span>от 5 разворотов</span><em><s>130,00</s>84,50 BYN</em></button></div>
    <div class="sec"><b>Ещё от picPac</b></div>
    <div class="svc"><button onclick="openInbox('chat')"><b>Соберём альбом за вас</b><span>Пришлите фото, дизайнер сделает макет</span><em>от 15,00 BYN</em></button><button onclick="openInbox('chat')"><b>Подарочный сертификат</b><span>Для близкого, родственника или коллеги</span><em>от 25,00 BYN</em></button></div>
    <div class="rate"><b>4,85</b><span>средняя оценка из 5<br>297 отзывов на сайте</span></div>
@@ -1331,6 +1354,7 @@ function drawFtpl(){[...$("fcat").children].forEach(b=>b.classList.toggle("on",b
 function pickTpl(id){const t=TPL.find(x=>x.id===id);S.tpl=id;S.style=null;S.bw=!!t.bw;S.theme=CATI[t.cat];$("title").value=t.t1.replace(/,$/,"");document.querySelectorAll("#ftpl .pin").forEach(p=>p.classList.toggle("sel",p.dataset.id===id));sync()}
 $("fcat").onclick=e=>{const b=e.target.closest("button");if(!b)return;fcat=b.dataset.c;drawFtpl()};
 $("ftpl").onclick=e=>{const b=e.target.closest(".pin");if(b)pickTpl(b.dataset.id)};
+$("bns").onscroll=()=>{const b=$("bns"),n=Math.round(b.scrollLeft/(b.clientWidth-30));[...$("bdots").children].forEach((d,i)=>d.classList.toggle("on",i===n))};
 function openFlow(theme){resetFlow();if(theme!==undefined){S.theme=theme;fcat=Object.keys(CATI).find(c=>CATI[c]===theme)||"all"}else fcat="all";drawFtpl();$("flow").classList.add("open")}
 function continueDraft(id){const a=ALBUMS.find(x=>x.id===id);closeSheet("detail");resetFlow();S.draft=id;$("title").value=a.title;S.photos=a.photos.map(IMG);drawPhotos();$("flow").classList.add("open");setTimeout(()=>go(2),350)}
 function drawStack(){const ph=S.photos.length>=3?S.photos:THEMES[S.theme??0][1];$("stack").innerHTML=[ph[1],ph[0],ph[2]].map(p=>`<img src="${IMG(p)}" alt="">`).join("")}
