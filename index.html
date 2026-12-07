@@ -1181,6 +1181,10 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .serbar{z-index:5}#dscroll .spread{position:relative;z-index:0}
 .kinds{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px}.kinds::-webkit-scrollbar{display:none}.kinds button{flex:none;width:150px;aspect-ratio:1/1.150;scroll-snap-align:start}
 .kinds{scroll-padding:0 20px;margin-top:16px}
+.kinds button{width:150px;aspect-ratio:auto;border-radius:0;background:none!important;padding:0;color:var(--ink);display:block;overflow:visible}.kinds button::before{display:none}
+.kinds button>i{display:grid;place-items:center;aspect-ratio:1/1.080;border-radius:22px;overflow:hidden}.kinds u{display:block;width:62%;text-decoration:none}.kinds u .cv{width:100%;pointer-events:none}
+.kinds b{display:block;font-size:16px;font-weight:600;margin-top:9px;color:var(--ink)}.kinds span{display:block;font-size:13px;color:var(--mut);opacity:1;margin-top:2px}
+.kinds{align-items:flex-start}.kinds button{text-align:left}
 </style>
 </head>
 <body>
@@ -1201,13 +1205,7 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
    <div class="hrow h3"><button class="hbtn" onclick="tab('me')" aria-label="Настройки"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 7.5h8.600M17.400 7.500h3.100M3.500 16.500h3.100M11.900 16.500h8.600"/><circle cx="14.750" cy="7.500" r="2.650"/><circle cx="9.250" cy="16.500" r="2.650"/></svg></button><div class="logo">pic<span class="it">Pac</span></div><button class="hbtn r" id="bell" onclick="openInbox()" aria-label="Уведомления"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 16.200V10.500a6.500 6.500 0 0 1 13 0v5.700l1.800 2.300H3.700z"/><path d="M9.800 21a2.400 2.400 0 0 0 4.400 0"/></svg><u></u></button></div>
    <div id="nowBox"></div>
    <form class="ask" id="askF"><button type="button" onclick="openFlow()" aria-label="Новый альбом"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><input id="askIn" placeholder="Какой альбом соберём?" maxlength="40" autocomplete="off" enterkeyhint="go"><button type="submit" class="go" aria-label="Собрать"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
-   <div class="kinds">
-    <button onclick="openGroup('Праздники')" style="background-image:url(img/ev-ny.webp)"><b>Праздники</b><span>Новый год, дни рождения</span></button>
-    <button onclick="openFlow(3)" style="background-image:url(img/ev-travel.webp)"><b>Путешествия</b><span>Поездки и походы</span></button>
-    <button onclick="openFlow(0)" style="background-image:url(img/ev-grad.webp)"><b>Выпускные</b><span>Школа, сад, универ</span></button>
-    <button onclick="openGroup('Воспоминания')" style="background-image:url(img/ev-parents.webp)"><b>Воспоминания</b><span>Семья, дети, наш год</span></button>
-    <button onclick="openGroup('Корпоративные')" style="background-image:url(img/bn-flat.webp)"><b>Для компании</b><span>Журнал о мероприятии</span></button>
-   </div>
+   <div class="kinds" id="kinds"></div>
    <div class="sec" style="margin-top:20px"><b>По событиям</b></div>
    <div class="hs" id="stories"></div>
    <div class="bns" id="bns">
@@ -2066,6 +2064,8 @@ function aiBuild(){const T=["Смотрим ваши фото","Убираем �
 function next(){if(S.step===1&&SEL.size){delSel();return}if(S.step===1&&S.ai){aiAsk();return}if(S.step===1&&!S.fewOk&&S.photos.length&&Math.ceil(S.photos.length/2)<spn()){fewSheet();return}if(S.step===3){if(!S.appr){const a=$("appr");a.scrollIntoView({block:"center",behavior:"smooth"});a.classList.remove("shake");void a.offsetWidth;a.classList.add("shake");toast("Сначала утвердите макет");return}pay();return}if(S.step===2&&S.title.length<2){S.title="Мой альбом";$("title").value=S.title}go(S.step+1)}
 $("cta").onclick=next;$("back").onclick=()=>S.step===0?closeSheet("flow"):go(S.step-1);
 $("itabs").onclick=e=>{const b=e.target.closest("button");if(b)inTab(b.dataset.p)};$("qk").onclick=e=>{const b=e.target.closest("button");if(b)sendMsg(b.textContent)};$("msgGo").onclick=()=>sendMsg($("msgIn").value);$("msgIn").onkeydown=e=>{if(e.key==="Enter")sendMsg($("msgIn").value)};
+{const T=id=>TPL.find(t=>t.id===id),K=[["Праздники","Журнал на день рождения","openGroup('Праздники')",T("m1"),"#F1E4E8"],["Путешествия","Поездки и походы","openFlow(3)",T("z1"),"#E3ECF1"],["Выпускные","Школа, сад, универ","openFlow(0)",T("s1"),"#ECEAE4"],["Воспоминания","Семья, дети, наш год","openGroup('Воспоминания')",T("f1"),"#F3E6E2"],["Для компании","Журнал о мероприятии","openGroup('Корпоративные')",T("k1"),"#E2E8F0"]];
+ $("kinds").innerHTML=K.map(([n,d,f,t,bg],i)=>`<button onclick="${f}"><i style="background:${bg}"><u style="rotate:${[-4,3,-2,4,-3][i]}deg">${cv(t)}</u></i><b>${n}</b><span>${d}</span></button>`).join("")}
 drawHome();sync();
 </script>
 </body>
