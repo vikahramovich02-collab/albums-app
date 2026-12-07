@@ -1575,6 +1575,10 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 #kinds .scard>b::before{content:"Коллекция альбомов"!important;display:block!important;color:rgba(255,255,255,.88)!important;font-size:13px;font-weight:500;letter-spacing:0;margin-bottom:4px;line-height:1}
 .hcnt{font-style:normal;font-weight:600;color:var(--mut);margin-left:4px}
 #kinds .kph{position:absolute;inset:0;background:center 40%/cover;z-index:1}#kinds .kph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+.scar{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:10px -20px 0;padding:14px calc(50% - 74px) 16px}.scar::-webkit-scrollbar{display:none}
+.sci{flex:none;width:148px;border:0;background:none;padding:0;scroll-snap-align:center;cursor:pointer;transform:scale(.82);opacity:.5;transition:transform .3s cubic-bezier(.2,.9,.3,1),opacity .3s}
+.sci.on{transform:scale(1);opacity:1}.sci .cv{width:100%;box-shadow:0 14px 28px -12px rgba(18,21,27,.45)}
+.scap{text-align:center;font-size:14px;color:var(--mut);margin:0 0 6px}.scap b{color:var(--ink);font-weight:600}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 </head>
@@ -2037,12 +2041,19 @@ function openSerItem(k,i){const D=SERDEF[k],st=SR.st,[t,y,p]=D.ex[i],tr=k==="П�
  const H=$("hsw");H.onscroll=()=>{const n=Math.round(H.scrollLeft/Math.max(1,H.scrollWidth-H.clientWidth)*(H.children.length-1));const q=$("hdots");q&&q.querySelectorAll("i").forEach((d,j)=>d.classList.toggle("on",j===n))}}
 function openSeries(k){k=SERDEF[k]?k:SR.kind;SR.kind=k;SR.st=kst(k);SR.ci=serOf(k).length%palN(SR.st);SR.name="";drawSerSheet()}
 function serPrev(){const D=SERDEF[SR.kind];return serCv(SR.kind,SR.st,SR.ci,SR.name||D.ph,SR.y,D.ex[0][2])}
-function drawSerSheet(){const D=SERDEF[SR.kind],has=serOf(SR.kind).length,n=palN(SR.st);
- msh(`<div class="hd"><b>${has?"Следующий альбом коллекции":`Коллекция «${SR.kind}»`}</b><button data-x aria-label="Закрыть">×</button></div><p class="sb">${has?`В коллекции уже ${plA(has)}. Стиль тот же, поменяйте название и ${SR.st==="art"?"рисунок":"цвет"}.`:"Один стиль на все альбомы. Меняются название, цвет и фото."}</p><div class="serp" id="serP">${serPrev()}</div>
- ${has||D.st.length<2?"":`<small>Обложка</small><div class="sch">${D.st.map(x=>`<button data-ss="${x}" class="${SR.st===x?"on":""}">${sdot(SR.kind,x)}${STN[x]}</button>`).join("")}</div>`}
+function serItems(){const D=SERDEF[SR.kind],has=serOf(SR.kind).length,S2=has||D.st.length<2?[SR.st]:D.st;return S2.flatMap(st=>[...Array(palN(st))].map((_,i)=>({st,i})))}
+function serCvAt(st,i){const D=SERDEF[SR.kind],e=D.ex[i%D.ex.length];return serCv(SR.kind,st,i,SR.name||e[0],SR.y||e[1],e[2])}
+function serCap(){const L=serItems().filter(x=>x.st===SR.st),n=L.length,D=SERDEF[SR.kind];$("serCap").innerHTML=`<b>${STN[SR.st]||""}</b> · ${SR.ci+1} из ${n}`;$("serCar").querySelectorAll(".sci").forEach(x=>x.classList.toggle("on",x.dataset.st===SR.st&&+x.dataset.i===SR.ci));const t=$("serN");if(t)t.placeholder=D.ex[SR.ci%D.ex.length][0]}
+function drawSerSheet(){const D=SERDEF[SR.kind],has=serOf(SR.kind).length;
+ msh(`<div class="hd"><b>${has?"Следующий альбом коллекции":`Коллекция «${SR.kind}»`}</b><button data-x aria-label="Закрыть">×</button></div><p class="sb">${has?`В коллекции уже ${plA(has)}. Выберите обложку для нового альбома.`:"Листайте и выберите обложку. Потом название и фото."}</p>
+ <div class="scar" id="serCar">${serItems().map(x=>`<button class="sci" data-st="${x.st}" data-i="${x.i}" aria-label="Обложка">${serCvAt(x.st,x.i)}</button>`).join("")}</div>
+ <div class="scap" id="serCap"></div>
  <small>Название и год</small><div class="serf"><input id="serN" maxlength="16" placeholder="${D.ph}" value="${SR.name.replace(/"/g,"&quot;")}" autocomplete="off"><input id="serY" maxlength="9" inputmode="numeric" value="${SR.y}" autocomplete="off"></div>
- <small>${SR.st==="art"?"Рисунок":"Цвет"}</small><div class="serc ${SR.st==="art"?"arts":""}">${[...Array(n)].map((_,i)=>{const P=pal(SR.st,i);return SR.st==="art"?`<button data-sc="${i}" class="${i===SR.ci?"on":""}" style="background-image:url(${P.art})" aria-label="Рисунок ${i+1}"></button>`:`<button data-sc="${i}" class="${i===SR.ci?"on":""}" style="background:${SR.st==="mag"?"#3a3a3a":P.c}" aria-label="Цвет ${i+1}"><i style="background:${P.c2}"></i></button>`}).join("")}</div>
- <button class="pill big" data-a="sergo">Добавить фото</button>`)}
+ <button class="pill big" data-a="sergo">Добавить фото</button>`);
+ const car=$("serCar"),cur=[...car.children].find(x=>x.dataset.st===SR.st&&+x.dataset.i===SR.ci)||car.children[0];
+ requestAnimationFrame(()=>{car.scrollLeft=cur.offsetLeft-(car.clientWidth-cur.offsetWidth)/2;serCap()});
+ let tm;car.addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(()=>{const c=car.scrollLeft+car.clientWidth/2;let best,bd=1e9;for(const x of car.children){const d=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(d<bd){bd=d;best=x}}if(best){SR.st=best.dataset.st;SR.ci=+best.dataset.i;serCap()}},60)},{passive:true});
+ car.addEventListener("click",ev=>{const x=ev.target.closest(".sci");if(!x)return;ev.stopPropagation();x.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})})}
 {const _d=drawHome;drawHome=function(){_d();drawSeries()}}
 function drawAlbums(){const list=ALBUMS.filter(a=>filt==="all"||(filt==="work"?a.status!=="done":a.status==="done"));
  $("agrid").innerHTML=`<div class="ag new" onclick="openFlow()"><div class="c"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></div><b>Новый альбом</b><span>за 4 шага</span></div>`+list.map(a=>`<div class="ag" onclick="openAlbum(${a.id})"><div class="c" style="background-image:url(${IMG(a.photos[0])})"></div><b>${a.title}</b><span>${statusText(a)} · ${a.when}</span></div>`).join("")}
@@ -2515,7 +2526,7 @@ MSH.addEventListener("click",e=>{const b=e.target.closest("[data-a='igload'],[da
   setTimeout(()=>{if(!MSH.querySelector(".igl"))return;const P=POOL.map(IMG);msh(`<div class="hd"><b>${HD}</b><button data-x aria-label="Закрыть">×</button></div><p class="sb">Нашли ${P.length} фото. Снимите отметку с лишних. В прототипе это демо-фото.</p><div class="igg">${P.map(x=>`<button class="on" data-ig="${x}" style="background-image:url(${x})"><i></i></button>`).join("")}</div><button class="pill big" data-a="igadd">Добавить ${P.length} фото</button>`,true)},1400)}
  else{const l=[...MSH.querySelectorAll(".igg .on")].map(x=>x.dataset.ig).filter(x=>!S.photos.includes(x));S.photos=S.photos.concat(l);mshX();drawPhotos();sync();toast(`${CHK("#fff")} Добавили ${l.length} фото ${ISRC==="gd"?"с Google Диска":"из Instagram"}`)}});
 MSH.addEventListener("click",e=>{const g=e.target.closest(".igg button");if(!g)return;g.classList.toggle("on");const n=MSH.querySelectorAll(".igg .on").length,b=MSH.querySelector("[data-a='igadd']");b.textContent=n?`Добавить ${n} фото`:"Выберите фото";b.disabled=!n});
-MSH.addEventListener("input",e=>{if(e.target.id==="serN")SR.name=e.target.value.trim();else if(e.target.id==="serY")SR.y=e.target.value.trim();else return;$("serP").innerHTML=serPrev()});
+MSH.addEventListener("input",e=>{if(e.target.id==="serN")SR.name=e.target.value.trim();else if(e.target.id==="serY")SR.y=e.target.value.trim();else return;$("serCar").querySelectorAll(".sci").forEach(x=>x.innerHTML=serCvAt(x.dataset.st,+x.dataset.i))});
 MSH.addEventListener("click",e=>{const b=e.target.closest("[data-sk],[data-ss],[data-sc],[data-a='sergo']");if(!b)return;
  if(b.dataset.ss){SR.st=b.dataset.ss;SR.ci=0;drawSerSheet()}else if(b.dataset.sc){SR.ci=+b.dataset.sc;drawSerSheet()}
  else{if(SR.name.length<2){toast("Напишите название альбома");$("serN").focus();return}const D=SERDEF[SR.kind];mshX();openFlow(D.th);S.tpl=STT[SR.st];S.style=null;S.ser={sid:SR.kind,t:{...(D.x||{}),...pal(SR.st,SR.ci),y:SR.y}};$("title").value=SR.name;sync();go(1);toast("Обложка коллекции готова. Добавьте фото")}});
