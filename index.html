@@ -1546,6 +1546,14 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .scard.tcard{flex:0 0 330px!important;width:330px!important}
 .scard.tcard .kwall{grid-template-columns:repeat(4,1fr);left:-14%;width:128%;top:-60px}
 .tab .rate{display:none!important}
+.pkcard.pk2{padding:14px 16px;gap:0;cursor:pointer}
+.pk2 .r{align-items:center;gap:12px}.pk2 .coin.big{width:40px;height:40px;flex:none}.pk2 .coin.big i{font-size:20px}
+.pk2 .r b{font-size:17px}.pk2 .r p{font-size:13px;margin:1px 0 0}
+.pk2 .fr{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(73,79,92,.1)}
+.pk2 .avs{display:flex;flex:none}.pk2 .avs i{width:28px;height:28px;border-radius:50%;background:#ddd 50% 9%/230% auto no-repeat;box-shadow:0 0 0 2px #F1F2F5;margin-left:-8px;font-style:normal}.pk2 .avs i:first-child{margin-left:0}
+.pk2 .avs .pl{background:#fff;display:grid;place-items:center;font-size:17px;line-height:1;color:var(--ink);font-weight:500}
+.pk2 .ft{flex:1;font-size:14px;font-weight:500;color:var(--ink)}
+.pk2 .fr u{text-decoration:none;font-size:13px;font-weight:600;background:var(--ink);color:#fff;border-radius:999px;padding:6px 11px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 </head>
@@ -1590,9 +1598,8 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
     <button onclick="openInbox('chat')"><i class="im gc"><u><span class="logo">pic<span class="it">Pac</span></span><small>подарочный сертификат</small></u></i><b>Подарочный сертификат</b><span>Близкому, родным или коллеге</span><em>от 25,00 BYN</em></button>
    </div>
    <div class="rate"><b>4,85</b><div><i><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500l2.900 6.200 6.600.8-4.900 4.600 1.300 6.600L12 17.400l-5.900 3.300 1.300-6.600L2.500 9.500l6.600-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500l2.900 6.200 6.600.8-4.900 4.600 1.300 6.600L12 17.400l-5.900 3.300 1.300-6.600L2.500 9.500l6.600-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500l2.900 6.200 6.600.8-4.900 4.600 1.300 6.600L12 17.400l-5.900 3.300 1.300-6.600L2.500 9.500l6.600-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500l2.900 6.200 6.600.8-4.900 4.600 1.300 6.600L12 17.400l-5.900 3.300 1.300-6.600L2.500 9.500l6.600-.8z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500l2.900 6.200 6.600.8-4.900 4.600 1.300 6.600L12 17.400l-5.900 3.300 1.300-6.600L2.500 9.500l6.600-.8z"/></svg></i><span>297 отзывов на сайте</span></div></div>
-   <div class="pkcard"><div class="r"><span class="coin big"><i>P</i></span><div><b><span class="pkn">350</span> пиков</b><p>Спишем до 30% стоимости альбома</p></div></div>
-    <p>Пригласите друга. Пики придут, когда он закажет свою книгу.</p>
-    <button class="pill" style="align-self:flex-start" onclick="share()">Пригласить друга · +100</button><p style="margin-top:10px">Оцените готовый альбом и получите +50 пиков.</p></div>
+   <div class="pkcard pk2" onclick="share()"><div class="r"><span class="coin big"><i>P</i></span><div><b><span class="pkn">350</span> пиков</b><p>Спишем до 30% стоимости альбома</p></div></div>
+    <div class="fr"><span class="avs"><i style="background-image:url(img/gr-0.webp)"></i><i style="background-image:url(img/gr-1.webp)"></i><i style="background-image:url(img/gr-5.webp)"></i><i class="pl">+</i></span><span class="ft">Пригласите друга</span><u>+100</u></div></div>
    <div class="pad"></div>
   </div>
 
