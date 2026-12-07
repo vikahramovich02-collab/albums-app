@@ -1207,6 +1207,13 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .mini{display:inline-flex;gap:6px;padding:6px;border-radius:14px;background:rgba(255,255,255,.75);margin-top:16px}
 .mini button{width:30px;height:40px;border:0;border-radius:6px;padding:0;background:none;overflow:hidden;cursor:pointer;opacity:.55;transition:opacity .2s,box-shadow .2s}
 .mini button .cv{width:30px;border-radius:4px;box-shadow:none;pointer-events:none}.mini button.on{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+.shero{overflow:hidden;background:#1b1b1d}.shero:before{display:none}
+.wall{position:absolute;left:-7%;top:-10px;width:114%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;transform:rotate(-3deg);transform-origin:50% 30%;pointer-events:none}
+.wall .cv{width:100%;border-radius:0;box-shadow:none}
+.shero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.18) 34%,rgba(0,0,0,.78))}
+.shero .fch,.shero .pb{z-index:2}
+.wall{grid-template-columns:repeat(5,1fr);gap:4px;top:-34px;left:-8%;width:116%}
+.shero:after{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.08) 36%,rgba(0,0,0,.1) 52%,rgba(0,0,0,.8))}
 </style>
 </head>
 <body>
@@ -1578,7 +1585,7 @@ function drawSeries(){const ks=[...new Set(ALBUMS.map(a=>a.ser).filter(k=>k&&SER
  $("serBox").innerHTML=!ks.length?"":`<div class="sec"><b>Мои серии</b></div>`+ks.map(k=>{const l=serOf(k);return `<div class="shelf"><div class="shh" onclick="openSerPage('${k}')"><b>${k} ›</b><span>${plA(l.length)} в одном стиле</span></div><div class="shr">${l.map(a=>`<div onclick="openAlbum(${a.id})">${acv(a)}</div>`).join("")}<button onclick="openSeries('${k}')" aria-label="Добавить альбом в серию"><i>+</i>Следующий</button></div></div>`}).join("")}
 function openSerPage(k){k=SERDEF[k]?k:"Путешествия";SR.kind=k;const D=SERDEF[k],l=serOf(k),st=kst(k);SR.st=st;const ph=D.ex.slice(0,3).map(e=>IMG(e[2]));
  const R=["3/4","1/1","4/5","3/4","5/6","1/1"];
- sheetFade(false);$("dscroll").innerHTML=`<div class="phero shero" style="background-image:url(${IMG(D.ex[0][2])})"><div class="fch"><button class="bk" onclick="closeSheet('detail')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>${l.length?"":D.st.map(x=>`<button class="${st===x?"on":""}" onclick="SR.st='${x}';openSerPage('${k}')">${STN[x]}</button>`).join("")}</div><div class="pb"><div><small>${l.length?`Моя серия · ${plA(l.length)}`:"Серия альбомов"}</small><b>${k}</b></div><button onclick="closeSheet('detail');setTimeout(()=>openSeries('${k}'),350)">${l.length?"Следующий":"Собрать"}</button></div></div>
+ sheetFade(false);$("dscroll").innerHTML=`<div class="phero shero"><div class="wall">${[...Array(20)].map((_,i)=>{const q=(i*5+Math.floor(i/5)*2)%6,e=D.ex[q];return serCv(k,st,st==="art"?q:(q+Math.floor(i/5)*3)%palN(st),e[0],e[1],e[2])}).join("")}</div><div class="fch"><button class="bk" onclick="closeSheet('detail')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>${l.length?"":D.st.map(x=>`<button class="${st===x?"on":""}" onclick="SR.st='${x}';openSerPage('${k}')">${STN[x]}</button>`).join("")}</div><div class="pb"><div><small>${l.length?`Моя серия · ${plA(l.length)}`:"Серия альбомов"}</small><b>${k}</b></div><button onclick="closeSheet('detail');setTimeout(()=>openSeries('${k}'),350)">${l.length?"Следующий":"Собрать"}</button></div></div>
  <div class="tb2"><p class="sub">${l.length?"Следующий альбом будет в том же стиле: меняются название, цвет и фото.":D.d+" Один стиль на все альбомы: меняются название, цвет и фото."}</p>
  <div class="pins">${l.length?l.map((a,i)=>`<div class="pin" onclick="closeSheet('detail');setTimeout(()=>openAlbum(${a.id}),350)"><div class="pbx" style="aspect-ratio:${R[i%6]}">${acv(a)}</div><b>${a.title}</b><span>${a.y||""} · ${statusText(a)}</span></div>`).join(""):D.ex.map(([t,y,p],i)=>`<div class="pin" onclick="SR.ci=${i};closeSheet('detail');setTimeout(()=>{openSeries('${k}');SR.ci=${i}%palN(SR.st);drawSerSheet()},350)"><div class="pbx" style="aspect-ratio:${R[i%6]}">${serCv(k,st,i,t,y,p)}</div><b>${t} ${y}</b><span>Серия · ${STN[st].toLowerCase()}</span></div>`).join("")}</div>
  <div class="sec" style="margin:22px 8px 12px"><b>Внутри</b><span>пример разворотов</span></div>
