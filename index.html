@@ -1463,6 +1463,24 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .hs.ov .sgg{grid-template-columns:repeat(3,1fr);gap:9px 8px;width:100%}
 .hs.ov .sgg>div{cursor:default}
 #dscroll.sib .hsw .hs.ov .sgg>div>.spread{width:330px}#dscroll.sib .hdots i{background:rgba(140,144,152,.45)}#dscroll.sib .hdots i.on{background:#8C9098}
+#splash .fan{height:270px;margin-top:30px;animation:none;overflow:visible}
+#splash .whl{position:absolute;left:50%;top:0;width:0;height:0;animation:whin 1.9s cubic-bezier(.16,.84,.3,1) both}
+#splash .whr{position:absolute;left:0;top:0;width:0;height:0;animation:whrot 60s linear infinite}
+#splash .fan .whr u{position:absolute;left:-52px;top:0;bottom:auto;margin:0;width:104px;transform-origin:52px 560px;transform:rotate(var(--a));animation:whu .7s var(--d) cubic-bezier(.2,.9,.25,1.1) both}
+#splash .fan .whr u .cv{width:104px}
+@keyframes whin{from{transform:rotate(-150deg) scale(.82)}to{transform:rotate(0) scale(1)}}
+@keyframes whrot{from{transform:translateY(0) rotate(0)}to{transform:translateY(0) rotate(360deg)}}
+#splash .whr{transform-origin:0 560px}#splash .whl{transform-origin:0 560px}
+@keyframes whu{from{opacity:0;transform:rotate(var(--a)) translateY(60px) scale(.7)}to{opacity:1;transform:rotate(var(--a)) translateY(0) scale(1)}}
+#splash .spb{margin-top:34px}
+#dscroll.sib .hsw .hs{flex:0 0 100%;min-width:100%}
+#nav .plus{display:flex!important;flex-direction:column;align-items:center;justify-content:center;align-content:center;gap:3px;width:68px;height:54px;padding:0;margin:0;transform:none!important;transition:none;line-height:1}
+#nav .plus svg{width:21px;height:21px;display:block;flex:none}
+#splash .fan .whr u{transform-origin:52px 450px}#splash .whr,#splash .whl{transform-origin:0 450px}#splash .whr{animation-duration:48s}
+#dscroll.sib .thero.hsw{margin:calc(-1 * (var(--st) + 12px)) -20px 0;padding-top:0;height:500px;border-radius:0 0 28px 28px;background:#fff}
+#dscroll.sib .hsw .hs{padding-top:calc(var(--st) + 40px);box-sizing:border-box;align-self:stretch}
+#dscroll.sib .hsw .hs.ov{padding:calc(var(--st) + 56px) 16px 30px}
+#dscroll.sib .hsw .hs>.cv{width:200px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 </head>
@@ -1861,8 +1879,8 @@ function drawSeries(){const ks=[...new Set(ALBUMS.map(a=>a.ser).filter(k=>k&&SER
  $("serBox").innerHTML=!ks.length?"":`<div class="sec"><b>Мои коллекции</b></div>`+ks.map(k=>{const l=serOf(k);return `<div class="shelf"><div class="shh" onclick="openSerPage('${k}')"><b>${k} ›</b><span>${plA(l.length)} в одном стиле</span></div><div class="shr">${l.map(a=>`<div onclick="openAlbum(${a.id})">${acv(a)}</div>`).join("")}<button onclick="openSeries('${k}')" aria-label="Добавить альбом в коллекцию"><i>+</i>Следующий</button></div></div>`}).join("")}
 function openSerPage(k){k=SERDEF[k]?k:"Путешествия";SR.kind=k;const D=SERDEF[k],l=serOf(k),st=kst(k);SR.st=st;const ph=D.ex.slice(0,3).map(e=>IMG(e[2]));
  const R=["3/4","1/1","4/5","3/4","5/6","1/1"];
- sheetFade(false);$("dscroll").innerHTML=`<div class="phero shero"><div class="wall">${[...Array(20)].map((_,i)=>{const q=(i*5+Math.floor(i/5)*2)%6,e=D.ex[q];return serCv(k,st,st==="art"?q:(q+Math.floor(i/5)*3)%palN(st),e[0],e[1],e[2])}).join("")}</div><div class="fch"><button class="bk" onclick="closeSheet('detail')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button></div><div class="pb"><div><small>${l.length?`Моя коллекция · ${plA(l.length)}`:"Коллекция альбомов"}</small><b>${k}</b></div><button onclick="closeSheet('detail');setTimeout(()=>openSeries('${k}'),350)">${l.length?"Следующий":"Собрать"}</button></div></div>
- <div class="tb2">${l.length||D.st.length<2?`<p class="sub">${l.length?"Следующий альбом будет в том же стиле.":D.s}</p>`:`<div class="sch hch tbch">${D.st.map(x=>`<button class="${st===x?"on":""}" onclick="SR.st='${x}';openSerPage('${k}')">${sdot(k,x)}${STN[x]}</button>`).join("")}</div>`}
+ sheetFade(false);$("dscroll").innerHTML=`<div class="phero shero"><div class="wall">${[...Array(20)].map((_,i)=>{const q=(i*5+Math.floor(i/5)*2)%6,e=D.ex[q];return serCv(k,st,st==="art"?q:(q+Math.floor(i/5)*3)%palN(st),e[0],e[1],e[2])}).join("")}</div><div class="fch"><button class="bk" onclick="closeSheet('detail')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>${l.length||D.st.length<2?"":`<div class="sch hch">${D.st.map(x=>`<button class="${st===x?"on":""}" onclick="SR.st='${x}';openSerPage('${k}')">${sdot(k,x)}${STN[x]}</button>`).join("")}</div>`}</div><div class="pb"><div><small>${l.length?`Моя коллекция · ${plA(l.length)}`:"Коллекция альбомов"}</small><b>${k}</b></div><button onclick="closeSheet('detail');setTimeout(()=>openSeries('${k}'),350)">${l.length?"Следующий":"Собрать"}</button></div></div>
+ <div class="tb2"><p class="sub">${l.length?"Следующий альбом будет в том же стиле.":D.s}</p>
  <div class="pins">${l.length?l.map((a,i)=>`<div class="pin" onclick="closeSheet('detail');setTimeout(()=>openAlbum(${a.id}),350)"><div class="pbx" style="aspect-ratio:${R[i%6]}">${acv(a)}</div><b>${a.title}</b><span>${a.y||""} · ${statusText(a)}</span></div>`).join(""):D.ex.map(([t,y,p],i)=>`<div class="pin" onclick="openSerItem('${k}',${i})"><div class="pbx" style="aspect-ratio:${R[i%6]}">${serCv(k,st,i,t,y,p)}</div><b>${t} ${y}</b></div>`).join("")}</div>
  <div class="serbar"><button class="pill" onclick="closeSheet('detail');setTimeout(()=>openSeries('${k}'),350)">${l.length?"Собрать следующий альбом":"Собрать альбом коллекции"}</button></div></div>`;
  $("dscroll").scrollTop=0;$("detail").classList.add("open")}
@@ -2432,7 +2450,7 @@ function drawMe(){const a=typeof ALBUMS!=="undefined"?ALBUMS:[];$("meA").textCon
 document.addEventListener("click",e=>{const h=e.target.closest("[data-fav]");if(h)setTimeout(()=>{drawMe();document.querySelectorAll("#dscroll .dtop .hrt").forEach(x=>{x.className="hrt"+(FAV.has(x.getAttribute("data-fav"))?" on":"")})},30)},true);
 
 document.querySelector('#nav [data-t="me"]').addEventListener("click",drawMe);setTimeout(drawMe,0);
-(function(){const sp=$("splash");if(!sp)return;try{$("spFan").innerHTML=[3,1,0,2,4].map((q,j)=>{const e=SERDEF["Путешествия"].ex[q];return `<u style="--a:${(j-2)*19}deg;--d:${j*70}ms">${serCv("Путешествия","art",q,e[0],e[1],e[2])}</u>`}).join("")}catch(e){}
+(function(){const sp=$("splash");if(!sp)return;try{const K=[["Путешествия","art"],["Выпускные","typ"],["Праздники","mag"],["Путешествия","art"],["Выпускные","typ"],["Воспоминания","ser"]],N=24;$("spFan").innerHTML=`<div class="whl"><div class="whr">${[...Array(N)].map((_,j)=>{const [k,st]=K[j%K.length],D=SERDEF[k],q=(j*5+Math.floor(j/6))%6,e=D.ex[q];return `<u style="--a:${j*360/N}deg;--d:${j*45}ms">${serCv(k,D.st.includes(st)?st:D.st[0],q,e[0],e[1],e[2])}</u>`}).join("")}</div></div>`}catch(e){}
  setTimeout(()=>sp.classList.add("out"),2700);setTimeout(()=>sp.remove(),3300);sp.onclick=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),500)}})();
 const ZC=[
  `<div class="zc z2"><b>НАШ<br>ЖУРНАЛ<br>ВЫПУСК 06</b><small><span>ТОМ 01</span><span>ЛЕТО 2026</span></small><i style="background-image:url(img/tr-3-1.webp)"></i><em>© ИЮЛЬ 26</em></div>`,
