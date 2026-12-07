@@ -2543,7 +2543,7 @@ function drawMe(){const a=typeof ALBUMS!=="undefined"?ALBUMS:[];$("meA").textCon
 document.addEventListener("click",e=>{const h=e.target.closest("[data-fav]");if(h)setTimeout(()=>{drawMe();document.querySelectorAll("#dscroll .dtop .hrt").forEach(x=>{x.className="hrt"+(FAV.has(x.getAttribute("data-fav"))?" on":"")})},30)},true);
 
 document.querySelector('#nav [data-t="me"]').addEventListener("click",drawMe);setTimeout(drawMe,0);
-(function(){const sp=$("splash");if(!sp)return;try{const K=[["Путешествия","art"],["Выпускные","typ"],["Праздники","mag"],["Путешествия","art"],["Выпускные","typ"],["Воспоминания","ser"]],N=24;$("spFan").innerHTML=`<div class="whl"><div class="whr">${[...Array(N)].map((_,j)=>{const [k,st]=K[j%K.length],D=SERDEF[k],q=(j*5+Math.floor(j/6))%6,e=D.ex[q];return `<u style="--a:${j*360/N}deg;--d:${j*45}ms">${serCv(k,D.st.includes(st)?st:D.st[0],q,e[0],e[1],e[2])}</u>`}).join("")}</div></div>`}catch(e){}
+(function(){const sp=$("splash");if(!sp)return;try{const K=[["Путешествия","art"],["Выпускные","typ"],["Праздники","bd"],["Воспоминания","ser2"]],N=24;$("spFan").innerHTML=`<div class="whl"><div class="whr">${[...Array(N)].map((_,j)=>{const [k,st]=K[j%4],D=SERDEF[k],q=Math.floor(j/4),e=D.ex[q];return `<u style="--a:${j*360/N}deg;--d:${j*45}ms">${serCv(k,D.st.includes(st)?st:D.st[0],q,e[0],e[1],e[2])}</u>`}).join("")}</div></div>`}catch(e){}
  setTimeout(()=>sp.classList.add("out"),2700);setTimeout(()=>sp.remove(),3300);sp.onclick=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),500)}})();
 const ZC=[
  `<div class="zc z2"><b>НАШ<br>ЖУРНАЛ<br>ВЫПУСК 06</b><small><span>ТОМ 01</span><span>ЛЕТО 2026</span></small><i style="background-image:url(img/tr-3-1.webp)"></i><em>© ИЮЛЬ 26</em></div>`,
