@@ -1588,6 +1588,7 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .ag .c u,.ag .c u.kd,.ag .c u.kx{background:rgba(20,22,28,.3)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.28);color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.2);line-height:26px}.ag .c u.kr{background:rgba(229,72,77,.55)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.3);line-height:26px}
 .scr[data-s="3"] .s4b{display:none}.scr[data-s="3"].s4on .s4b{display:block}.scr[data-s="3"].s4on .s4a{display:none}
 #homeTpl .glk.on svg{color:#FF5A60}
+.serbar .pill,.fbar #cta:not([disabled]),.serbar.glass .pill{background:rgba(17,18,22,.9)!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 </head>
@@ -1624,7 +1625,6 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
    </div><div class="bdots" id="bdots"><i class="on"></i><i></i><i></i></div>
    <div class="sec"><b>Мои альбомы</b><span onclick="tab('albums')"><span id="acount" hidden></span>Все ›</span></div>
    <div class="hs" id="myAlbums"></div>
-   <div id="serBox"></div>
    <div class="sec"><b>Популярное</b></div>
    <div class="hs tops"><button class="tp" onclick="openFlow()"><i style="background-image:url(img/top-3.jpg)"><u>Выбор picPac</u></i><b>Альбом Classic 20×20</b><span>от 10 разворотов</span><em><s>81,00</s>64,80 BYN</em></button><button class="tp" onclick="openFlow()"><i style="background-image:url(img/top-1.jpg)"><u>Новинка</u></i><b>Альбом Lite 25×25</b><span>от 24 страниц</span><em><s>90,00</s>72,00 BYN</em></button><button class="tp" onclick="openFlow()"><i style="background-image:url(img/top-2.jpg)"><u>Скидка</u></i><b>Альбом Premium 21×30</b><span>от 5 разворотов</span><em><s>130,00</s>84,50 BYN</em></button></div>
    <div class="sec"><b>Ещё от picPac</b></div>
@@ -1669,7 +1669,7 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
    <div class="mcard" onclick="share()"><div class="r"><b><span class="pkn">350</span> пиков ≈ <span id="pkByn">35,00</span> BYN</b><span class="coin"><i>P</i></span></div>
     <p>Спишем до 30% стоимости альбома при оплате.</p></div>
    <div class="msheet"><u class="grab"></u>
-    <div class="mtiles" id="meTiles"></div><div id="meBig"></div><div id="meFav"></div>
+    <div class="mtiles" id="meTiles"></div><div id="serBox"></div><div id="meBig"></div><div id="meFav"></div>
    <div class="sec"><b>Как получить пики</b></div>
    <div class="list">
     <div class="li" onclick="share()"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M19 8v6M16 11h6"/></svg></span><div class="t"><b>Пригласить друга</b><span>когда друг закажет книгу</span></div><span class="ch">›</span></div>
@@ -1996,7 +1996,7 @@ const serOf=k=>ALBUMS.filter(a=>a.ser===k),kst=k=>{const l=serOf(k),D=SERDEF[k];
 const acv=a=>cv({style:a.cvs,c:a.c,c2:a.c2,y:a.y,date:a.y,grid:a.grid,hl:a.hl,sb:a.sb,l:a.l,k:a.k,art:a.art},{title:a.title,photo:IMG(a.cov||a.photos[0])});
 function drawSeries(){const ks=[...new Set(ALBUMS.map(a=>a.ser).filter(k=>k&&SERDEF[k]))];
  $("serBox").innerHTML=!ks.length?"":`<div class="sec"><b>Мои коллекции</b></div>`+ks.map(k=>{const l=serOf(k);return `<div class="shelf"><div class="shh" onclick="openSerPage('${k}')"><b>${k} ›</b><span>${plA(l.length)} в одном стиле</span></div><div class="shr">${l.map(a=>`<div onclick="openAlbum(${a.id})">${acv(a)}</div>`).join("")}<button onclick="openSeries('${k}')" aria-label="Добавить альбом в коллекцию"><i>+</i>Следующий</button></div></div>`}).join("")}
-function openSerPage(k){k=SERDEF[k]?k:"Путешествия";SR.kind=k;const D=SERDEF[k],l=serOf(k),st=kst(k);SR.st=st;const ph=D.ex.slice(0,3).map(e=>IMG(e[2]));
+function openSerPage(k){k=SERDEF[k]?k:"Путешествия";SR.kind=k;const D=SERDEF[k],l=[],st=kst(k);SR.st=st;const ph=D.ex.slice(0,3).map(e=>IMG(e[2]));
  const R=["3/4","1/1","4/5","3/4","5/6","1/1"];
  sheetFade(false);$("dscroll").innerHTML=`<div class="phero shero"><div class="wall">${[...Array(20)].map((_,i)=>{const q=(i*5+Math.floor(i/5)*2)%6,e=D.ex[q];return serCv(k,st,st==="art"?q:(q+Math.floor(i/5)*3)%palN(st),e[0],e[1],e[2])}).join("")}</div><div class="fch"><button class="bk" onclick="closeSheet('detail')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>${l.length||D.st.length<2?"":`<div class="sch hch">${D.st.map(x=>`<button class="${st===x?"on":""}" onclick="SR.st='${x}';openSerPage('${k}')">${sdot(k,x)}${STN[x]}</button>`).join("")}</div>`}</div><div class="pb"><div><small>${l.length?`Моя коллекция · ${plA(l.length)}`:"Коллекция альбомов"}</small><b>${k}</b></div><button onclick="closeSheet('detail');setTimeout(()=>openSeries('${k}'),350)">${l.length?"Следующий":"Собрать"}</button></div></div>
  <div class="tb2">${l.length?`<p class="sub">Следующий альбом будет в том же стиле.</p>`:`<div style="height:6px"></div>`}
@@ -2009,7 +2009,7 @@ function likeTxt(seed,add=0){let h=2166136261;for(const c of String(seed)+"lk")h
 const HOL='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>',HFL='<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
 function glkH(id){const on=FAV.has(id);return `<button class="glk${on?" on":""}" data-fav="${id}" aria-label="Нравится">${on?HFL:HOL}${likeTxt(id,on?1:0)}</button>`}
 document.addEventListener("click",e=>{const g=e.target.closest(".glk[data-fav]");if(g)setTimeout(()=>{document.querySelectorAll(`.glk[data-fav="${g.dataset.fav}"]`).forEach(x=>x.outerHTML=glkH(g.dataset.fav))},0)},true);
-function dmeta(seed){let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))>>>0;const lk=180+h%2300,mk=40+(h>>5)%760,d=DZN[(h>>9)%DZN.length],f=n=>n>=1000?(n/1000).toFixed(1).replace(".",",").replace(",0","")+" тыс":n;
+function dmeta(seed){let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))>>>0;const lk=180+h%2300,mk=40+(h>>>5)%760,d=DZN[(h>>>9)%DZN.length],f=n=>n>=1000?(n/1000).toFixed(1).replace(".",",").replace(",0","")+" тыс":n;
  return `<div class="dmeta"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.1 5.4 3 1.8-1.9 3.3-3 5.4-3C21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>${f(lk)}</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5z"/></svg>${f(mk)} собрали</span><span class="dz"><i style="background:${["#F2C3B3","#CFE3EE","#D8E8B0","#F3D9A4","#E3D4F0","#BFE3D6"][d[1]]}">${d[0].split(" ").map(w=>w[0]).join("")}</i><small>дизайн</small>${d[0]}</span></div>`}
 function openSerItem(k,i){const D=SERDEF[k],st=SR.st,[t,y,p]=D.ex[i],tr=k==="Путешествия",U=[...new Set([p,...D.ex.map(e=>e[2])])],co=k==="Для компании",P=n=>tr?`img/tr-${i}-${n%5}.webp`:co?`img/co-${(n+[2,0,3,1,4,2][i])%5}.webp`:IMG(U[n%U.length]),q=pal(st,i),C=tr?TRC[i]:(st==="mag"?q.c2:q.c),N=tr?TRN[i]:["Начало","Подписи к фото добавляются одной строкой."],
  F=n=>`<div class="pp f" style="background-image:url(${P(n)})"></div>`,I=n=>`<i style="background-image:url(${P(n)})"></i>`;
