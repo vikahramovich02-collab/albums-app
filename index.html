@@ -1242,6 +1242,14 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .dock nav .plus::after{content:"Создать"}.dock nav button::after{white-space:nowrap}
 .dock nav button::after{content:attr(aria-label);font-size:10.5px;font-weight:600;line-height:1;letter-spacing:-.01em}
 .dock nav button svg{width:21px;height:21px}
+.serbar,.tb2 .serbar{background:none}
+.serbar .pill,.fbar #cta:not([disabled]){background:rgba(24,25,29,.46);color:#fff;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 8px 24px rgba(0,0,0,.14)}
+.fbar .cap:not(.sel){background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.fbar .cap:not(.sel) #cta[disabled]{background:rgba(232,234,239,.7);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.fbar .cap:not(.sel) .total{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:999px;padding:6px 16px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.thero.hsw{display:flex;place-items:initial;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.thero.hsw::-webkit-scrollbar{display:none}
+.hsw .hs{flex:0 0 100%;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always}.hsw .hs .spread{width:86%;margin:0}
+.hdots{display:flex;justify-content:center;gap:6px;margin:-22px 0 0;position:relative;height:22px}.hdots i{width:6px;height:6px;border-radius:50%;background:rgba(18,21,27,.2);transition:all .2s}.hdots i.on{background:var(--ink);width:16px;border-radius:3px}
 </style>
 </head>
 <body>
@@ -1568,11 +1576,10 @@ function openTpl(id){const t=TPL.find(x=>x.id===id),ph=CATPH[t.cat].map(IMG);con
  $("dscroll").innerHTML=`<div class="thero">${cv(t)}</div>
  <div class="dtop"><button class="cbtn" onclick="closeSheet('detail')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button class="pill light" style="height:42px;padding:0 16px;font-size:15px" onclick="share()">Поделиться</button></div>
  <h1 style="margin-top:22px">${t.t1.replace(/,$/,"")}</h1><div class="sub" style="margin-top:8px">${t.cat} · обложка «${STYN[t.style]}»</div>
- <button class="pill" style="width:100%;margin-top:18px;height:54px" onclick="useTpl('${t.id}')">Собрать такой же</button>
  <div class="sec"><b>Внутри</b><span>пример разворотов</span></div>
  <div class="spread ${t.bw?"bw":""}"><div class="pp"><div class="two"><i style="background-image:url(${ph[1]})"></i><i style="background-image:url(${ph[2]})"></i></div><p><b class="it">Тот самый день</b>Подписи к фото добавляются одной строкой.</p></div><div class="pp f" style="background-image:url(${ph[0]})"></div></div>
  <div class="spread ${t.bw?"bw":""}"><div class="pp f" style="background-image:url(${ph[2]})"></div><div class="pp one"><i style="background-image:url(${ph[1]})"></i></div></div>
- <div style="height:60px"></div>`;
+ <div class="serbar"><button class="pill" onclick="useTpl('${t.id}')">Собрать такой же</button></div>`;
  $("dscroll").scrollTop=0;$("detail").classList.add("open");if(_src){const d=document.querySelector("#dscroll .thero .cv");d.style.animation="none";fly(_src,d)}}
 function useTpl(id){const t=TPL.find(x=>x.id===id);closeSheet("detail");openFlow(CATI[t.cat]);pickTpl(id);go(1)}
 function curTpl(){const base=TPL.find(x=>x.id===S.tpl)||{style:"day",photo:"grad-class"};return{...base,style:S.style||base.style,bw:S.bw,...(S.ser?S.ser.t:{})}}
@@ -1622,19 +1629,19 @@ function openSerPage(k){k=SERDEF[k]?k:"Путешествия";SR.kind=k;const D
 const TRC=["#CFE07A","#EBC1CC","#CFE3EE","#A9CFA0","#F2D25C","#E9B7AE"],TRN=[["Побережье","Лимоны, море и лестницы к пляжу."],["Токио и Киото","Сакура, рамен и поезда."],["Босфор","Паромы, чайки и чай в стаканчиках."],["Горы","Башни, хинкали и тропы."],["Берег","Костёр, туман и холодная вода."],["Прогулки","Кофе, крыши и набережная."]];
 function openSerItem(k,i){const D=SERDEF[k],st=SR.st,[t,y,p]=D.ex[i],tr=k==="Путешествия",U=[...new Set([p,...D.ex.map(e=>e[2])])],P=n=>tr?`img/tr-${i}-${n%5}.webp`:IMG(U[n%U.length]),q=pal(st,i),C=tr?TRC[i]:(st==="mag"?q.c2:q.c),N=tr?TRN[i]:["Начало","Подписи к фото добавляются одной строкой."],
  F=n=>`<div class="pp f" style="background-image:url(${P(n)})"></div>`,I=n=>`<i style="background-image:url(${P(n)})"></i>`;
- $("dscroll").innerHTML=`<div class="thero">${serCv(k,st,i,t,y,p)}</div>
+ const SP=[`<div class="spread"><div class="pp c tt"><b class="it">${t}</b><em>${y}</em><p>${N[1]}</p></div>${F(0)}</div>`,
+ `<div class="spread"><div class="pp one">${I(1)}</div><div class="pp"><div class="two">${I(2)}${I(3)}</div><p><b class="it">${N[0]}</b>Подпись к фото в одну строку.</p></div></div>`,
+ `<div class="spread">${F(4)}<div class="pp c sm">${I(2)}<u>5</u></div></div>`,
+ `<div class="spread"><div class="pp"><div class="two g4">${I(0)}${I(1)}${I(3)}${I(4)}</div></div><div class="pp tx"><b class="it">Лучшее</b><p>Короткий текст о поездке: где были, что ели, что запомнилось. Его можно написать самим или оставить пустым.</p></div></div>`,
+ `<div class="spread">${F(3)}${F(1)}</div>`,
+ `<div class="spread"><div class="pp c sm top">${I(4)}<u>10</u></div><div class="pp one big">${I(0)}</div></div>`];
+ $("dscroll").innerHTML=`<div class="thero hsw spx" id="hsw" style="--pc:${C}"><div class="hs">${serCv(k,st,i,t,y,p)}</div>${SP.map(x=>`<div class="hs">${x}</div>`).join("")}</div><div class="hdots" id="hdots">${[0,...SP].map((_,j)=>`<i class="${j?"":"on"}"></i>`).join("")}</div>
  <div class="dtop"><button class="cbtn" onclick="openSerPage('${k}')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button></div>
  <h1 style="margin-top:22px">${t} ${y}</h1><div class="sub" style="margin-top:8px">Серия «${k}» · обложка «${STN[st]}»</div>
  <div class="sec"><b>Внутри</b><span>6 разворотов для примера</span></div>
- <div class="spx" style="--pc:${C}">
- <div class="spread"><div class="pp c tt"><b class="it">${t}</b><em>${y}</em><p>${N[1]}</p></div>${F(0)}</div>
- <div class="spread"><div class="pp one">${I(1)}</div><div class="pp"><div class="two">${I(2)}${I(3)}</div><p><b class="it">${N[0]}</b>Подпись к фото в одну строку.</p></div></div>
- <div class="spread">${F(4)}<div class="pp c sm">${I(2)}<u>5</u></div></div>
- <div class="spread"><div class="pp"><div class="two g4">${I(0)}${I(1)}${I(3)}${I(4)}</div></div><div class="pp tx"><b class="it">Лучшее</b><p>Короткий текст о поездке: где были, что ели, что запомнилось. Его можно написать самим или оставить пустым.</p></div></div>
- <div class="spread">${F(3)}${F(1)}</div>
- <div class="spread"><div class="pp c sm top">${I(4)}<u>10</u></div><div class="pp one big">${I(0)}</div></div>
- </div>
- <div class="serbar glass"><button class="pill" onclick="closeSheet('detail');setTimeout(()=>{openSeries('${k}');SR.ci=${i}%palN(SR.st);SR.name='${t.replace(/['"]/g,"")}';drawSerSheet()},350)">Собрать такой же</button></div>`;$("dscroll").scrollTop=0}
+ <div class="spx" style="--pc:${C}">${SP.join("")}</div>
+ <div class="serbar glass"><button class="pill" onclick="closeSheet('detail');setTimeout(()=>{openSeries('${k}');SR.ci=${i}%palN(SR.st);SR.name='${t.replace(/['"]/g,"")}';drawSerSheet()},350)">Собрать такой же</button></div>`;$("dscroll").scrollTop=0;
+ const H=$("hsw");H.onscroll=()=>{const n=Math.round(H.scrollLeft/Math.max(1,H.scrollWidth-H.clientWidth)*(H.children.length-1));$("hdots").querySelectorAll("i").forEach((d,j)=>d.classList.toggle("on",j===n))}}
 function openSeries(k){k=SERDEF[k]?k:SR.kind;SR.kind=k;SR.st=kst(k);SR.ci=serOf(k).length%palN(SR.st);SR.name="";drawSerSheet()}
 function serPrev(){const D=SERDEF[SR.kind];return serCv(SR.kind,SR.st,SR.ci,SR.name||D.ph,SR.y,D.ex[0][2])}
 function drawSerSheet(){const D=SERDEF[SR.kind],has=serOf(SR.kind).length,n=palN(SR.st);
