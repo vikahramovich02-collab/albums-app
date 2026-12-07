@@ -1192,6 +1192,8 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .kinds{margin-top:0}.kinds button{flex:0 0 150px;width:150px;min-width:150px;max-width:150px}.kinds button>i{width:150px;height:162px;aspect-ratio:auto}.kinds u{width:92px}.kinds u .cv{width:92px}
 .kinds span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #msh .serc.arts button{width:52px;height:68px;border-radius:8px;background-size:cover;background-position:center}
+.kinds button>i{position:relative;display:block}.kinds u{position:absolute;left:50%;top:50%;width:78px;margin:-52px 0 0 -39px}.kinds u .cv{width:78px}
+.kinds u.k2{transform:translate(-30px,-4px) rotate(-11deg)}.kinds u.k1{transform:translate(30px,-2px) rotate(10deg)}.kinds u.k0{transform:translate(0,6px) rotate(-2deg)}
 </style>
 </head>
 <body>
@@ -2084,7 +2086,7 @@ function aiBuild(){const T=["Смотрим ваши фото","Убираем �
 function next(){if(S.step===1&&SEL.size){delSel();return}if(S.step===1&&S.ai){aiAsk();return}if(S.step===1&&!S.fewOk&&S.photos.length&&Math.ceil(S.photos.length/2)<spn()){fewSheet();return}if(S.step===3){if(!S.appr){const a=$("appr");a.scrollIntoView({block:"center",behavior:"smooth"});a.classList.remove("shake");void a.offsetWidth;a.classList.add("shake");toast("Сначала утвердите макет");return}pay();return}if(S.step===2&&S.title.length<2){S.title="Мой альбом";$("title").value=S.title}go(S.step+1)}
 $("cta").onclick=next;$("back").onclick=()=>S.step===0?closeSheet("flow"):go(S.step-1);
 $("itabs").onclick=e=>{const b=e.target.closest("button");if(b)inTab(b.dataset.p)};$("qk").onclick=e=>{const b=e.target.closest("button");if(b)sendMsg(b.textContent)};$("msgGo").onclick=()=>sendMsg($("msgIn").value);$("msgIn").onkeydown=e=>{if(e.key==="Enter")sendMsg($("msgIn").value)};
-$("kinds").innerHTML=Object.keys(SERDEF).map((k,i)=>{const D=SERDEF[k],e=D.ex[0];return `<button onclick="openSerPage('${k}')"><i style="background:${D.bg}"><u style="rotate:${[-4,3,-2,4,-3][i]}deg">${serCv(k,D.st[0],0,e[0],e[1],e[2])}</u></i><b>${k}</b><span>${D.d.split(":")[0].replace(/\.$/,"")}</span></button>`}).join("");
+$("kinds").innerHTML=Object.keys(SERDEF).map((k,i)=>{const D=SERDEF[k],e=D.ex[0];return `<button onclick="openSerPage('${k}')"><i style="background:${D.bg}">${[2,1,0].map(j=>`<u class="k${j}">${serCv(k,D.st[0],j,D.ex[j][0],D.ex[j][1],D.ex[j][2])}</u>`).join("")}</i><b>${k}</b><span>${D.d.split(":")[0].replace(/\.$/,"")}</span></button>`}).join("");
 drawHome();sync();
 </script>
 </body>
