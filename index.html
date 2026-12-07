@@ -1369,6 +1369,8 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .zc.z4 b{font-size:2.55em;top:.25em}.zc.z4 small{top:3.6em}
 .zc.z3 b{font-size:1.72em;top:.4em}.zc.z3 small{top:3.3em;left:.6em}
 .harc{isolation:isolate;z-index:1}
+.tempty{text-align:center;padding:48px 24px 0}.tempty .hrt{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--soft)}.tempty b{display:block;font-size:19px;font-weight:600;margin-top:16px}.tempty p{color:var(--mut);font-size:15px;line-height:1.4;margin-top:6px}.tempty .pill{margin-top:20px}
+#kinds .scard{background:#F6F6F5!important;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #EEEEEC}
 </style>
 </head>
 <body>
@@ -1692,7 +1694,7 @@ function cv(t,o={}){const s=t.style,u=!!o.title,T=o.title||t.t1,D=o.date||t.date
  if(s==="school")h=`<div class="k">${u?"":(t.k||"")}</div><div class="hand h1"${ts}>${T}</div>${P}<div class="hand h2">${t2||D}</div><div class="b">${u?"":(t.b||"")}</div>`;
  return `<div class="cv cv-${s}" ${t.c?`style="--c:${t.c}${t.c2?";--c2:"+t.c2:""}${CVFS[s]?";--fs:"+Math.min(CVFS[s][0],CVFS[s][1]/Math.max(1,String(T).length)).toFixed(1)+"cqw":""}"`:""}>${s==="art"?`<i class="art" style="background-image:url(${t.art})"></i>`:""}${s==="full"||s==="mag"||s==="biz"?P:""}<div class="in">${h}</div>${ftxH(o.ct)}</div>`}
 let tcat="all";
-$("tseg").onclick=e=>{const b=e.target.closest("button");if(!b)return;tcat=b.dataset.c;[...$("tseg").children].forEach(x=>x.classList.toggle("on",x===b));drawTpl()};
+$("tseg").onclick=e=>{const b=e.target.closest("button");if(!b)return;b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});tcat=b.dataset.c;[...$("tseg").children].forEach(x=>x.classList.toggle("on",x===b));drawTpl()};
 const tclick=t=>cv(t).replace('<div class="cv ',`<div onclick="openTpl('${t.id}')" class="cv `);
 let FAV=new Set;try{FAV=new Set(JSON.parse(localStorage.getItem("pp_fav")||"[]"))}catch(e){}let TQ="";
 const HRT=id=>`<button class="hrt ${FAV.has(id)?"on":""}" data-fav="${id}" aria-label="В избранное"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.500s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 7.500 2.700c0 5.600-7.500 10.200-7.500 10.200z"/></svg></button>`,tq=t=>!TQ||(t.t1+" "+t.cat+" "+STYN[t.style]).toLowerCase().includes(TQ);
@@ -1707,6 +1709,7 @@ function drawTpl(){if(tcat==="ser"){const R=["3/4","1/1","4/5","3/4","5/6","1/1"
  ${CT.map(c=>{const l=TPL.filter(t=>t.cat===c);return l.length?`<div class="sec"><b>${nm(c)}</b><span onclick="${go(c)}">Все ›</span></div><div class="trow">${l.map(t=>`<div onclick="openTpl('${t.id}')"><div class="bx">${cv(t)}${HRT(t.id)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${STYN[t.style]}</span></div>`).join("")}</div>`:""}).join("")}</div>`;return}
  const A=tcat==="all"||tcat==="fav",l=TPL.filter(t=>(tcat==="fav"?FAV.has(t.id):A||t.cat===tcat)&&tq(t)),R=["3/4","1/1","4/5","3/4","5/6","1/1"];
  $("phero").style.backgroundImage=`url(${IMG(A?"sea":CATPH[tcat][0])})`;$("pht").textContent=tcat==="fav"?"Избранное":A?"Все идеи":tcat;
+ if(!l.length){$("tbody").innerHTML=`<div class="tempty"><span class="hrt on" style="position:static">${HRT("x").match(/<svg.*<\/svg>/)[0]}</span><b>${tcat==="fav"&&!TQ?"В избранном пока пусто":"Ничего не нашли"}</b><p>${tcat==="fav"&&!TQ?"Отмечайте шаблоны сердечком, и они соберутся здесь.":"Попробуйте другое слово."}</p><button class="pill" onclick="$('tqIn').value='';TQ='';$('tseg').querySelector('[data-c=all]').click()">Смотреть все шаблоны</button></div>`;return}
  $("tbody").innerHTML=`<div class="pins">${l.map((t,i)=>`<div class="pin" onclick="openTpl('${t.id}')"><div class="pbx" style="aspect-ratio:${R[i%6]}">${cv(t)}${HRT(t.id)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${A?t.cat+" · ":""}${STYN[t.style]}</span>${t.dz?'<em class="dzb" style="font-style:normal">оформлены развороты</em>':""}</div>`).join("")||'<p class="sub" style="padding:20px 0">Ничего не нашли. Попробуйте другое слово.</p>'}</div>`}
 function openTpl(id){const t=TPL.find(x=>x.id===id),ph=CATPH[t.cat].map(IMG);const _e=window.event&&window.event.target&&window.event.target.closest?window.event.target.closest(".pin,.tile,.tgrid>div,.cv"):null,_src=_e?(_e.matches(".cv")?_e:_e.querySelector(".cv")):null;sheetFade(!!_src);
  $("dscroll").innerHTML=`<div class="thero">${cv(t)}</div>
