@@ -1450,6 +1450,10 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .dtop.adt{display:none}.ash{border:0;background:none;padding:0;font:inherit;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tbch{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 16px;padding:0 20px}.tbch::-webkit-scrollbar{display:none}.tbch button{flex:none;background:var(--soft)!important;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;cursor:pointer;white-space:nowrap}.tbch button.on{background:var(--ink)!important;color:#fff}
 .tbch{margin:10px -6px 18px;padding:0 12px}
+#dscroll.sib .thero.hsw{margin:calc(var(--st) + 56px) 0 0;padding-top:0;height:400px;background:#fff;border-radius:28px}
+#dscroll.sib .hdots{margin-top:-26px;height:26px}
+#dscroll.sib .hsw .hs>.cv{width:180px}#dscroll.sib .hsw .hs .spread{width:90%}
+#dscroll.sib .spx>.spread,#dscroll.sib .tb2{background-color:transparent}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 </head>
@@ -1892,7 +1896,7 @@ function openSerItem(k,i){const D=SERDEF[k],st=SR.st,[t,y,p]=D.ex[i],tr=k==="П�
  <div class="sec"><b>Внутри</b><span>${co?"пример отчёта":"6 разворотов для примера"}</span></div>
  <div class="spx" style="--pc:${C}">${SP.join("")}</div>
  <div class="serbar glass"><button class="pill" onclick="closeSheet('detail');setTimeout(()=>{openSeries('${k}');SR.ci=${i}%palN(SR.st);SR.name='${t.replace(/['"]/g,"")}';drawSerSheet()},350)">Собрать такой же</button></div>`;$("dscroll").scrollTop=0;
- const H=$("hsw");H.onscroll=()=>{const n=Math.round(H.scrollLeft/Math.max(1,H.scrollWidth-H.clientWidth)*(H.children.length-1));$("hdots").querySelectorAll("i").forEach((d,j)=>d.classList.toggle("on",j===n))}}
+ const H=$("hsw");H.onscroll=()=>{const n=Math.round(H.scrollLeft/Math.max(1,H.scrollWidth-H.clientWidth)*(H.children.length-1));const q=$("hdots");q&&q.querySelectorAll("i").forEach((d,j)=>d.classList.toggle("on",j===n))}}
 function openSeries(k){k=SERDEF[k]?k:SR.kind;SR.kind=k;SR.st=kst(k);SR.ci=serOf(k).length%palN(SR.st);SR.name="";drawSerSheet()}
 function serPrev(){const D=SERDEF[SR.kind];return serCv(SR.kind,SR.st,SR.ci,SR.name||D.ph,SR.y,D.ex[0][2])}
 function drawSerSheet(){const D=SERDEF[SR.kind],has=serOf(SR.kind).length,n=palN(SR.st);
@@ -2465,6 +2469,7 @@ drawAlbums=function(){const G={act:"Ждут вас",work:"В работе",done
  if(h)T.insertAdjacentHTML("afterend",h);
  if(a.pay||a.co){const t=document.querySelector("#dscroll .track");if(a.pay&&t){t.nextElementSibling&&t.nextElementSibling.remove();t.remove()}}}}
 drawAlbums();
+{const _i=openSerItem;openSerItem=function(){const r=_i.apply(this,arguments);const d=$("dscroll");d.classList.add("abg","sib");return r};const _f=sheetFade;sheetFade=function(){$("dscroll").classList.remove("sib");return _f.apply(this,arguments)};const _p=openSerPage;openSerPage=function(){$("dscroll").classList.remove("abg","sib");return _p.apply(this,arguments)};const _t=openTpl;openTpl=function(){$("dscroll").classList.remove("abg","sib");return _t.apply(this,arguments)}}
 </script>
 </body>
 </html>
