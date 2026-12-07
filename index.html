@@ -1332,8 +1332,8 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .tqk,.tbig,.trow{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px 4px}.tqk::-webkit-scrollbar,.tbig::-webkit-scrollbar,.trow::-webkit-scrollbar{display:none}
 .tqk>div{flex:0 0 84px;text-align:center;cursor:pointer}.tqk .bx{height:96px;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--soft2);display:grid;place-items:center}.tqk .bx .cv{width:44px;pointer-events:none}.tqk span{display:block;font-size:12.5px;font-weight:500;margin-top:8px;white-space:nowrap}
 .tbig>div{flex:0 0 186px;height:240px;border-radius:24px;background:center/cover var(--soft);position:relative;overflow:hidden;cursor:pointer}.tbig>div::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0) 46%)}
-.tbig b{position:absolute;left:16px;top:14px;right:44px;color:#fff;font-size:21px;font-weight:600;line-height:1.1;letter-spacing:-.01em}.tbig i{position:absolute;right:14px;top:16px;color:#fff;font-style:normal;font-size:13px;font-weight:600;opacity:.85}
-.tbig u{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);text-decoration:none;display:grid;place-items:center;font-size:24px;font-weight:300;line-height:1}
+.tbig>div>b{position:absolute;left:16px;top:14px;right:44px;color:#fff;font-size:21px;font-weight:600;line-height:1.1;letter-spacing:-.01em}.tbig>div>i{position:absolute;right:14px;top:16px;color:#fff;font-style:normal;font-size:13px;font-weight:600;opacity:.85}
+.tbig>div>u{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);text-decoration:none;display:grid;place-items:center;font-size:24px;font-weight:300;line-height:1}
 .trow>div{flex:0 0 150px;min-width:0;cursor:pointer}.trow .bx{position:relative;height:196px;border-radius:22px;background:var(--soft);display:grid;place-items:center}.trow .bx .cv{width:104px;pointer-events:none}
 .trow b{display:block;font-size:15px;font-weight:600;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trow span{font-size:13px;color:var(--mut)}
 .sec.hsec{display:none}#kinds{margin-top:-64px}
@@ -1344,13 +1344,15 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .tqk{gap:12px;margin-top:6px}.tqk>div{flex:0 0 76px}.tqk .bx{height:76px;width:76px;border-radius:50%;box-shadow:none;background:var(--soft);overflow:hidden}.tqk .bx .cv{width:40px;transform:rotate(-6deg) translateY(4px)}.tqk span{font-size:12px;font-weight:600;margin-top:7px}
 .tbig{gap:12px}.tbig>div{flex:0 0 214px;height:286px;border-radius:26px}
 .tbig>div::before{background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 46%,rgba(0,0,0,.66))}
-.tbig i{left:16px;right:auto;top:14px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12px;opacity:1}
-.tbig b{top:auto;bottom:38px;left:16px;right:64px;font-size:22px}.tbig span{position:absolute;left:16px;right:64px;bottom:16px;color:#fff;opacity:.85;font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tbig u{width:42px;height:42px;right:14px;bottom:14px}
+.tbig>div>i{left:16px;right:auto;top:14px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12px;opacity:1}
+.tbig>div>b{top:auto;bottom:38px;left:16px;right:64px;font-size:22px}.tbig>div>span{position:absolute;left:16px;right:64px;bottom:16px;color:#fff;opacity:.85;font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbig>div>u{width:42px;height:42px;right:14px;bottom:14px}
 .tab[data-t="tpl"] .sec{margin-top:26px}
 .trow>div{flex:0 0 158px}.trow .bx{height:204px;border-radius:24px}.trow .bx .cv{width:108px}
 .tbig>div{height:252px;flex-basis:200px}
 .tov{padding:0 14px}.tov .tqk,.tov .tbig,.tov .trow{margin:0 -20px;padding:2px 20px 4px}
+.tbig>div{background:#1b1b1d}.tbig .wall{grid-template-columns:repeat(3,1fr);gap:4px;left:-12%;width:124%;top:-26px;transform:rotate(-4deg)}
+.tbig>div::before{z-index:1;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 44%,rgba(0,0,0,.78))}.tbig>div>i,.tbig>div>b,.tbig>div>span,.tbig>div>u{z-index:2}
 </style>
 </head>
 <body>
@@ -1685,7 +1687,7 @@ function drawTpl(){if(tcat==="ser"){const R=["3/4","1/1","4/5","3/4","5/6","1/1"
  if(tcat==="all"&&!TQ){const K=Object.keys(SERDEF),CT=["Свадебные","Школьные","Семейные","Путешествия","Журналы","Корпоративные"],go=c=>`$('tseg').querySelector('[data-c=&quot;${c}&quot;]').click()`,nm=c=>c==="Корпоративные"?"Для компании":c;
  $("tbody").innerHTML=`<div class="tov"><div class="tqk">${[["ser","Коллекции",serCv(K[1],kst(K[1]),0,...SERDEF[K[1]].ex[0])],...CT.map(c=>[c,nm(c),cv(TPL.find(t=>t.cat===c))])].map(([c,n,h])=>`<div onclick="${go(c)}"><div class="bx">${h}</div><span>${n}</span></div>`).join("")}</div>
  <div class="sec"><b>Коллекции альбомов</b><span onclick="${go("ser")}">Все ›</span></div>
- <div class="tbig">${K.map((k,j)=>`<div style="background-image:url(${IMG(SERDEF[k].ex[k==="Праздники"?1:0][2])})" onclick="openSerPage('${k}')"><i>0${j+1}</i><b>${k}</b><span>${SERDEF[k].s.replace(/\.$/,"")}</span><u>+</u></div>`).join("")}</div>
+ <div class="tbig">${K.map((k,j)=>`<div onclick="openSerPage('${k}')"><div class="wall">${[...Array(12)].map((_,i)=>{const D=SERDEF[k],st=kst(k),q=(i*5+Math.floor(i/3)*2)%6,e=D.ex[q];return serCv(k,st,st==="art"?q:(q+Math.floor(i/3)*3)%palN(st),e[0],e[1],e[2])}).join("")}</div><i>0${j+1}</i><b>${k}</b><span>${SERDEF[k].s.replace(/\.$/,"")}</span><u>+</u></div>`).join("")}</div>
  ${CT.map(c=>{const l=TPL.filter(t=>t.cat===c);return l.length?`<div class="sec"><b>${nm(c)}</b><span onclick="${go(c)}">Все ›</span></div><div class="trow">${l.map(t=>`<div onclick="openTpl('${t.id}')"><div class="bx">${cv(t)}${HRT(t.id)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${STYN[t.style]}</span></div>`).join("")}</div>`:""}).join("")}</div>`;return}
  const A=tcat==="all"||tcat==="fav",l=TPL.filter(t=>(tcat==="fav"?FAV.has(t.id):A||t.cat===tcat)&&tq(t)),R=["3/4","1/1","4/5","3/4","5/6","1/1"];
  $("phero").style.backgroundImage=`url(${IMG(A?"sea":CATPH[tcat][0])})`;$("pht").textContent=tcat==="fav"?"Избранное":A?"Все идеи":tcat;
