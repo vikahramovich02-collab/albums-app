@@ -1415,6 +1415,19 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .ag em{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--blue,#0064FF);margin-top:3px}
 .ag.off .c{filter:grayscale(1);opacity:.6}
 .abn{background:var(--soft);border-radius:22px;padding:16px;margin-top:14px}.abn b{display:block;font-size:16px;font-weight:600}.abn p{font-size:14px;line-height:1.4;color:var(--mut);margin-top:4px}.abn .pill{width:100%;height:48px;margin-top:12px}
+.spread.gr{container-type:inline-size;background:#fff}.spread.gr .gp{position:relative;overflow:hidden;min-width:0;background:#F1F1F1 center/cover;color:#111}
+.gr .gph{background-position:50% 30%}
+.gr .gtt{background:#2447C6;color:#F4D53B}.gr .gtt b{position:absolute;left:4cqw;top:2cqw;font:700 19.5cqw/.86 Oswald,'Arial Narrow',sans-serif}.gr .gtt small{position:absolute;right:3cqw;bottom:2.5cqw;font-size:1.9cqw;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.gr .gbig{background-size:cover;background-position:50% 0}.gr .gbig i,.gr .gbig u{position:absolute;border-radius:50%}
+.gr .gbig i{left:-6cqw;bottom:-8cqw;width:26cqw;height:26cqw;background:#E23B2E}.gr .gbig u{right:-8cqw;bottom:-14cqw;width:34cqw;height:30cqw;background:#18191D}
+.gr .gbig.alt i{background:#E23B2E;left:auto;right:-8cqw;bottom:-10cqw}.gr .gbig.alt u{background:#F4F2EE;right:auto;left:-6cqw;bottom:-16cqw;width:44cqw}
+.gr .gbig b{position:absolute;left:3.5cqw;bottom:8cqw;font:800 4.6cqw/1 Unbounded,sans-serif;letter-spacing:-.03em;color:#fff}.gr .gbig.alt b{color:#18191D}
+.gr .gbig p{position:absolute;left:3.5cqw;right:8cqw;bottom:2.6cqw;font-size:1.5cqw;line-height:1.25;font-weight:600;color:#fff}.gr .gbig.alt p{color:#18191D}
+.gr .ggrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2cqw 2.4cqw;padding:3cqw 3.4cqw;background:#fff}.gr .ggrid>div{display:flex;flex-direction:column;min-height:0}
+.gr .ggrid i{flex:1;min-height:0;background:#EEE center top/cover}.gr .ggrid b{font:700 2.3cqw/1 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;color:#E23B2E;margin-top:1cqw}.gr .ggrid p{font-size:1.25cqw;line-height:1.25;color:#555;margin-top:.5cqw}
+.gr .ggrid.red{background:#E23B2E}.gr .ggrid.red b{color:#fff}.gr .ggrid.red p{color:rgba(255,255,255,.85)}
+.gr .gtx{background:#F4F2EE;padding:5cqw 4.5cqw}.gr .gtx b{display:block;font:800 4.4cqw/1.05 Unbounded,sans-serif;letter-spacing:-.03em;color:#E23B2E}.gr .gtx p{font-size:1.9cqw;line-height:1.4;color:#333;margin-top:2.4cqw}.gr .gtx small{position:absolute;left:4.5cqw;bottom:3.5cqw;font-size:1.6cqw;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.spread.gr .gtt{background:#2447C6;color:#F4D53B}.spread.gr .gtx{background:#F4F2EE}.spread.gr .ggrid{background:#fff}.spread.gr .ggrid.red{background:#E23B2E}.gr .gbig.alt u{left:-8cqw;width:50cqw;height:36cqw;bottom:-14cqw}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 </head>
@@ -1835,6 +1848,16 @@ function openSerItem(k,i){const D=SERDEF[k],st=SR.st,[t,y,p]=D.ex[i],tr=k==="П�
  `<div class="spread co">${F(2)}<div class="pp cp">${LG}<h4>Команда</h4><h5>Разработка</h5><p>Имена и роли.</p><h5>Продажи</h5><p>Имена и роли.</p><h5>Поддержка</h5><p>Имена и роли.</p></div></div>`,
  `<div class="spread co"><div class="pp cp">${LG}<h4>В цифрах</h4>${BR}</div>${F(3)}</div>`,
  `<div class="spread co"><div class="pp one big">${I(4)}</div><div class="pp cp">${LG}<h4>Планы на ${+y+1}</h4><p>Три главные цели и даты. Журнал можно напечатать на всю команду.</p></div></div>`)}
+ if(k==="Выпускные"){const g=n=>`img/gr-${n%8}.webp`,Q=["Спасибо всем, с кем дошли до выпуска.","Главный урок за эти годы: верить в свои силы.","Самое лучшее в школе: звонок с последнего урока.","Это не конец книги, только первая глава."],
+  big=(n,c)=>`<div class="gp gbig ${c}" style="background-image:url(${g(n)})"><i></i><u></u><b>Фамилия<br>Имя</b><p>${Q[n%4]}</p></div>`,
+  cell=n=>`<div><i style="background-image:url(${g(n)})"></i><b>Имя Фамилия</b><p>${Q[n%4]}</p></div>`,grid=(o,c)=>`<div class="gp ggrid ${c}">${[0,1,2,3].map(j=>cell(o+j)).join("")}</div>`;
+ SP.splice(0,6,
+ `<div class="spread gr"><div class="gp gtt"><b>ВЫП<br>УСК<br>${y}</b><small>${t}</small></div><div class="gp gph" style="background-image:url(${IMG("grad-class")})"></div></div>`,
+ `<div class="spread gr">${big(0,"")}${big(1,"alt")}</div>`,
+ `<div class="spread gr">${grid(0,"red")}${grid(4,"red")}</div>`,
+ `<div class="spread gr">${grid(4,"")}${grid(0,"")}</div>`,
+ `<div class="spread gr"><div class="gp gph" style="background-image:url(${IMG("grad-prom")})"></div><div class="gp gtx"><b>Выпускной бал</b><p>Место для слов классного руководителя и учителей. Текст можно написать самим или собрать от всего класса.</p><small>${t} · ${y}</small></div></div>`,
+ `<div class="spread gr">${big(6,"alt")}${big(7,"")}</div>`)}
  $("dscroll").innerHTML=`<div class="thero hsw spx" id="hsw" style="--pc:${C}"><div class="hs">${serCv(k,st,i,t,y,p)}</div>${SP.map(x=>`<div class="hs">${x}</div>`).join("")}</div><div class="hdots" id="hdots">${[0,...SP].map((_,j)=>`<i class="${j?"":"on"}"></i>`).join("")}</div>
  <div class="dtop"><button class="cbtn" onclick="openSerPage('${k}')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>${HRT(`ser|${k}|${st}|${i}`)}</div>
  <h1 style="margin-top:22px">${t} ${y}</h1><div class="sub" style="margin-top:8px">Коллекция «${k}» · обложка «${STN[st]}»</div>
