@@ -1337,6 +1337,20 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .trow>div{flex:0 0 150px;min-width:0;cursor:pointer}.trow .bx{position:relative;height:196px;border-radius:22px;background:var(--soft);display:grid;place-items:center}.trow .bx .cv{width:104px;pointer-events:none}
 .trow b{display:block;font-size:15px;font-weight:600;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trow span{font-size:13px;color:var(--mut)}
 .sec.hsec{display:none}#kinds{margin-top:-64px}
+.hrow.thd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.hrow.thd b{font-size:17px;font-weight:600}.hrow.thd .hava{justify-self:start}
+.hrow.thd .tnew{justify-self:end;height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:none}
+.fch.tchips{margin-top:14px}
+.tsr label{box-shadow:none;background:var(--soft)}.tsr>button{box-shadow:none;background:var(--soft)}
+.tqk{gap:12px;margin-top:6px}.tqk>div{flex:0 0 76px}.tqk .bx{height:76px;width:76px;border-radius:50%;box-shadow:none;background:var(--soft);overflow:hidden}.tqk .bx .cv{width:40px;transform:rotate(-6deg) translateY(4px)}.tqk span{font-size:12px;font-weight:600;margin-top:7px}
+.tbig{gap:12px}.tbig>div{flex:0 0 214px;height:286px;border-radius:26px}
+.tbig>div::before{background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 46%,rgba(0,0,0,.66))}
+.tbig i{left:16px;right:auto;top:14px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12px;opacity:1}
+.tbig b{top:auto;bottom:38px;left:16px;right:64px;font-size:22px}.tbig span{position:absolute;left:16px;right:64px;bottom:16px;color:#fff;opacity:.85;font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbig u{width:42px;height:42px;right:14px;bottom:14px}
+.tab[data-t="tpl"] .sec{margin-top:26px}
+.trow>div{flex:0 0 158px}.trow .bx{height:204px;border-radius:24px}.trow .bx .cv{width:108px}
+.tbig>div{height:252px;flex-basis:200px}
+.tov{padding:0 14px}.tov .tqk,.tov .tbig,.tov .trow{margin:0 -20px;padding:2px 20px 4px}
 </style>
 </head>
 <body>
@@ -1397,7 +1411,7 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 
   <!-- ===== ШАБЛОНЫ ===== -->
   <div class="tab scroll" data-t="tpl">
-   <div class="thd"><span></span><b>Шаблоны</b><button onclick="openFlow()">Собрать свой</button></div>
+   <div class="hrow thd"><button class="hbtn hava" onclick="tab('me')" aria-label="Профиль"></button><b>Шаблоны</b><button class="tnew" onclick="openFlow()">Свой альбом</button></div>
    <div class="fch tchips" id="tseg"><button class="on" data-c="all">Все</button><button data-c="ser">Коллекции</button><button data-c="Свадебные">Свадебные</button><button data-c="Школьные">Школьные</button><button data-c="Семейные">Семейные</button><button data-c="Путешествия">Путешествия</button><button data-c="Журналы">Журналы</button><button data-c="Корпоративные">Для компании</button><button data-c="fav">Избранное</button></div>
    <div class="tsr"><label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><input id="tqIn" placeholder="Найти шаблон" autocomplete="off"></label><button onclick="$('tseg').querySelector('[data-c=fav]').click()" aria-label="Избранное"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.500s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 7.500 2.700c0 5.600-7.500 10.200-7.500 10.200z"/></svg></button></div>
    <div class="phero" id="phero" style="display:none"><b id="pht"></b></div>
@@ -1669,10 +1683,10 @@ function drawTpl(){if(tcat==="ser"){const R=["3/4","1/1","4/5","3/4","5/6","1/1"
  $("phero").style.backgroundImage=`url(${IMG("mountains")})`;$("pht").textContent="Коллекции альбомов";
  $("tbody").innerHTML=`<p class="sub" style="margin:4px 4px 14px">Один стиль на все альбомы: поездка за поездкой, год за годом. Меняются только название, цвет и фото.</p><div class="pins">${L.map(([k,st,j],i)=>{const e=SERDEF[k].ex[j];return `<div class="pin" onclick="SR.st='${st}';openSerPage('${k}')"><div class="pbx" style="aspect-ratio:${R[i%6]}">${serCv(k,st,j,e[0],e[1],e[2])}</div><b>${k}</b><span>Коллекция · ${STN[st].toLowerCase()}</span></div>`}).join("")}</div>`;return}
  if(tcat==="all"&&!TQ){const K=Object.keys(SERDEF),CT=["Свадебные","Школьные","Семейные","Путешествия","Журналы","Корпоративные"],go=c=>`$('tseg').querySelector('[data-c=&quot;${c}&quot;]').click()`,nm=c=>c==="Корпоративные"?"Для компании":c;
- $("tbody").innerHTML=`<div class="tqk">${[["ser","Коллекции",serCv(K[1],kst(K[1]),0,...SERDEF[K[1]].ex[0])],...CT.map(c=>[c,nm(c),cv(TPL.find(t=>t.cat===c))])].map(([c,n,h])=>`<div onclick="${go(c)}"><div class="bx">${h}</div><span>${n}</span></div>`).join("")}</div>
+ $("tbody").innerHTML=`<div class="tov"><div class="tqk">${[["ser","Коллекции",serCv(K[1],kst(K[1]),0,...SERDEF[K[1]].ex[0])],...CT.map(c=>[c,nm(c),cv(TPL.find(t=>t.cat===c))])].map(([c,n,h])=>`<div onclick="${go(c)}"><div class="bx">${h}</div><span>${n}</span></div>`).join("")}</div>
  <div class="sec"><b>Коллекции альбомов</b><span onclick="${go("ser")}">Все ›</span></div>
- <div class="tbig">${K.map((k,j)=>`<div style="background-image:url(${IMG(SERDEF[k].ex[k==="Праздники"?1:0][2])})" onclick="openSerPage('${k}')"><b>${k}</b><i>0${j+1}</i><u>+</u></div>`).join("")}</div>
- ${CT.map(c=>{const l=TPL.filter(t=>t.cat===c);return l.length?`<div class="sec"><b>${nm(c)}</b><span onclick="${go(c)}">Все ›</span></div><div class="trow">${l.map(t=>`<div onclick="openTpl('${t.id}')"><div class="bx">${cv(t)}${HRT(t.id)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${STYN[t.style]}</span></div>`).join("")}</div>`:""}).join("")}`;return}
+ <div class="tbig">${K.map((k,j)=>`<div style="background-image:url(${IMG(SERDEF[k].ex[k==="Праздники"?1:0][2])})" onclick="openSerPage('${k}')"><i>0${j+1}</i><b>${k}</b><span>${SERDEF[k].s.replace(/\.$/,"")}</span><u>+</u></div>`).join("")}</div>
+ ${CT.map(c=>{const l=TPL.filter(t=>t.cat===c);return l.length?`<div class="sec"><b>${nm(c)}</b><span onclick="${go(c)}">Все ›</span></div><div class="trow">${l.map(t=>`<div onclick="openTpl('${t.id}')"><div class="bx">${cv(t)}${HRT(t.id)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${STYN[t.style]}</span></div>`).join("")}</div>`:""}).join("")}</div>`;return}
  const A=tcat==="all"||tcat==="fav",l=TPL.filter(t=>(tcat==="fav"?FAV.has(t.id):A||t.cat===tcat)&&tq(t)),R=["3/4","1/1","4/5","3/4","5/6","1/1"];
  $("phero").style.backgroundImage=`url(${IMG(A?"sea":CATPH[tcat][0])})`;$("pht").textContent=tcat==="fav"?"Избранное":A?"Все идеи":tcat;
  $("tbody").innerHTML=`<div class="pins">${l.map((t,i)=>`<div class="pin" onclick="openTpl('${t.id}')"><div class="pbx" style="aspect-ratio:${R[i%6]}">${cv(t)}${HRT(t.id)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${A?t.cat+" · ":""}${STYN[t.style]}</span>${t.dz?'<em class="dzb" style="font-style:normal">оформлены развороты</em>':""}</div>`).join("")||'<p class="sub" style="padding:20px 0">Ничего не нашли. Попробуйте другое слово.</p>'}</div>`}
