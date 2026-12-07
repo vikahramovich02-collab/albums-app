@@ -1353,6 +1353,22 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .tov{padding:0 14px}.tov .tqk,.tov .tbig,.tov .trow{margin:0 -20px;padding:2px 20px 4px}
 .tbig>div{background:#1b1b1d}.tbig .wall{grid-template-columns:repeat(3,1fr);gap:4px;left:-12%;width:124%;top:-26px;transform:rotate(-4deg)}
 .tbig>div::before{z-index:1;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 44%,rgba(0,0,0,.78))}.tbig>div>i,.tbig>div>b,.tbig>div>span,.tbig>div>u{z-index:2}
+.zc{position:relative;width:98px;aspect-ratio:3/4;border-radius:3px;overflow:hidden;background:#222 center/cover;box-shadow:0 12px 26px rgba(0,0,0,.2);font-size:9.8px;font-family:'HelveticaNeue-CondensedBold','Arial Narrow',Impact,'Helvetica Neue',Arial,sans-serif;font-stretch:condensed;pointer-events:none;text-align:left}
+.zc *{position:absolute;margin:0;text-decoration:none;font-style:normal;line-height:.9}
+.zc.z1{background-size:250% auto;background-position:44% 30%}.zc.z1 b{color:#F4D61C;font-size:2.5em;font-weight:800;transform:skewX(-10deg);letter-spacing:-.02em}
+.zc.z1 .a{right:.25em;top:.35em}.zc.z1 .b{left:.3em;top:1.95em;font-size:2.7em}.zc.z1 .c{right:.5em;top:1.95em}.zc.z1 .d{right:.3em;bottom:.3em;font-size:2.9em}
+.zc.z1 small{left:.6em;bottom:.7em;color:#F4D61C;font-size:.5em;font-weight:700;line-height:1.1;text-transform:uppercase;font-family:inherit}
+.zc.z2{background:#C5202E}.zc.z2 b{left:.5em;top:.45em;color:#F6C9CF;font:400 1.45em/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.01em}
+.zc.z2 small{left:.7em;right:.7em;top:9.4em;display:flex;justify-content:space-between;color:#F6C9CF;font:400 .45em/1 'Helvetica Neue',Arial,sans-serif}.zc.z2 small span{position:static}
+.zc.z2 i{left:1.9em;right:1.2em;top:5.2em;height:4.4em;background:center 30%/cover}.zc.z2 em{left:.5em;bottom:.4em;color:#F6C9CF;font:400 1.35em/1 'Helvetica Neue',Arial,sans-serif}
+.zc.z3{background-position:50% 20%}.zc.z3 b{left:.35em;right:.3em;top:.3em;color:#111;font:900 2.15em/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.06em;white-space:nowrap}.zc.z3 b s{position:static;font-style:italic}
+.zc.z3 small{left:.9em;top:5em;color:#111;font:700 .8em/1 'Helvetica Neue',Arial,sans-serif}
+.zc.z4{background-size:230% auto;background-position:50% 22%}.zc.z4 b{left:.2em;right:.2em;top:.15em;color:#E8344E;font:900 3.3em/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.07em;text-align:center}
+.zc.z4 small{right:.6em;top:5.6em;color:#E8344E;font:500 .85em/1 'Helvetica Neue',Arial,sans-serif}.zc.z4 em{left:.5em;bottom:.6em;color:#E8344E;font:500 1em/.95 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.03em}
+.zc.z2 small{top:11em}.zc.z2 i{top:5.9em;height:4.1em}
+.zc.z4 b{font-size:2.55em;top:.25em}.zc.z4 small{top:3.6em}
+.zc.z3 b{font-size:1.72em;top:.4em}.zc.z3 small{top:3.3em;left:.6em}
+.harc{isolation:isolate;z-index:1}
 </style>
 </head>
 <body>
@@ -2296,8 +2312,13 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-fav]"))setTimeo
 document.querySelector('#nav [data-t="me"]').addEventListener("click",drawMe);setTimeout(drawMe,0);
 (function(){const sp=$("splash");if(!sp)return;try{$("spFan").innerHTML=[3,1,0,2,4].map((q,j)=>{const e=SERDEF["Путешествия"].ex[q];return `<u style="--a:${(j-2)*19}deg;--d:${j*70}ms">${serCv("Путешествия","art",q,e[0],e[1],e[2])}</u>`}).join("")}catch(e){}
  setTimeout(()=>sp.classList.add("out"),2700);setTimeout(()=>sp.remove(),3300);sp.onclick=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),500)}})();
-(function(){try{const L=[["Путешествия","art",3],["Праздники","mag",1],["Путешествия","art",1],["Путешествия","art",0],["Путешествия","art",2],["Для компании","biz",0],["Путешествия","art",4]];
- $("harc").innerHTML=L.map(([k,st,q],j)=>{const e=SERDEF[k].ex[q];return `<u style="--a:${(j-3)*14}deg;--d:${j*60}ms" onclick="openSerPage('${k}')">${serCv(k,st,q,e[0],e[1],e[2])}</u>`}).join("")}catch(e){}})();
+const ZC=[
+ `<div class="zc z2"><b>НАШ<br>ЖУРНАЛ<br>ВЫПУСК 06</b><small><span>ТОМ 01</span><span>ЛЕТО 2026</span></small><i style="background-image:url(img/tr-3-1.webp)"></i><em>© ИЮЛЬ 26</em></div>`,
+ `<div class="zc z1" style="background-image:url(img/tr-0-1.webp)"><b class="a">СЕЗОН</b><b class="b">2025</b><b class="c">–</b><b class="d">2026</b><small>семейный<br>альманах</small></div>`,
+ `<div class="zc z4" style="background-image:url(img/tr-5-1.webp)"><b>МАША</b><small>журнал</small><em>лучший год<br>в сорока<br>страницах</em></div>`,
+ `<div class="zc z3" style="background-image:url(img/tr-2-1.webp)"><b><s>НА</s>МОРЕ</b><small>лето!</small></div>`];
+(function(){try{const A=(k,st,q)=>{const e=SERDEF[k].ex[q];return serCv(k,st,q,e[0],e[1],e[2])},L=[[A("Путешествия","art",3),"Путешествия"],[ZC[0],"Праздники"],[A("Путешествия","art",1),"Путешествия"],[ZC[1],"Праздники"],[ZC[2],"Праздники"],[ZC[3],"Праздники"],[A("Путешествия","art",2),"Путешествия"]];
+ $("harc").innerHTML=L.map(([h,k],j)=>`<u style="--a:${(j-3)*14}deg;--d:${j*60}ms;z-index:${9-Math.abs(j-3)}" onclick="openSerPage('${k}')">${h}</u>`).join("")}catch(e){}})();
 $("tqIn").oninput=e=>{TQ=e.target.value.trim().toLowerCase();drawTpl()};
 </script>
 </body>
