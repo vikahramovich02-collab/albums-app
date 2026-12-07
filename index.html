@@ -1523,6 +1523,9 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .bdy .l17.r>i{height:44%}.bdy .l17.r ol{font-size:1.25cqw;line-height:1.4;margin-top:1cqw}
 .sec.hsec b,.bn .bt b{font-size:18px!important;font-weight:700;line-height:21px;letter-spacing:normal}
 .sec.hsec span,.bn .bt u{font-size:15px}
+.bd0 b{color:var(--a)}.bd0 b.b2{color:var(--b)}
+.bd1{background:var(--g)}
+.bd2 u{color:var(--a)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 </head>
@@ -1841,15 +1844,15 @@ function typCv(t,o={}){const i=(t.ti||0)%6,T=o.title||t.t1||"",Y=String(o.date||
  `<b>ВЫП<br>УСК<br>${Y.slice(0,3)}<u>${Y.slice(3)}</u></b><small>${T}</small>`,
  `<b>${y2}<br>${y3}</b><em>выпуск</em>${ph}<small>${T}</small>`][i];
  return `<div class="cv cv-typ ty${i}"><div class="in">${H}</div>${typeof ftxH==="function"?ftxH(o.ct):""}</div>`}
-function bdCv(t,o={}){const i=(t.ti||0)%6,T=o.title||t.t1||"",Y=String(o.date||t.y||t.date||"").slice(-4)||"2026",f=o.photo||IMG(t.photo),ph=`<i class="p" style="background-image:url(${f})"></i>`,TU=String(T).toUpperCase();
+function bdCv(t,o={}){const i=({bd:0,bd1:1,bd2:2})[t.style]||0,ci=(t.ti||0)%6,BA=["#E07A1F","#3F58B8","#D94F8A","#2E8B57","#C4302B","#7A5AC8"][ci],BB=["#C4302B","#1F2E6B","#8E1F4F","#14532D","#111111","#3B2A7A"][ci],BG=["#E9D5D0","#D6DEE9","#EBD9E6","#D9E6D8","#E4E0CF","#E3DDEE"][ci],T=o.title||t.t1||"",Y=String(o.date||t.y||t.date||"").slice(-4)||"2026",f=o.photo||IMG(t.photo),ph=`<i class="p" style="background-image:url(${f})"></i>`,TU=String(T).toUpperCase();
  const H=[`<b>happy</b><em>с днём рождения</em>${ph}<b class="b2">birthday</b><em class="e2">${T}</em>`,
  `<b style="background-image:url(${f})">С ДНЁМ<br>РОЖ<br>ДЕНИЯ<br>${TU}</b><small>${Y}</small>`,
  `<b>С ДНЁМ<br>РОЖДЕНИЯ</b><small>${T} · ${Y}</small>${ph}<u>★</u><u class="u2">★</u><u class="u3">♡</u>`,
  `${ph}<b>С ДНЁМ</b><b class="b2">РОЖДЕНИЯ</b><small>${T} · ${Y}</small>`,
  `<b>${T}</b><em>с днём рождения</em>${ph}<small>выпуск ${Y}</small>`,
  `<b>ХОРОШО,<br>ЧТО ТЫ<br>ТАКАЯ!</b>${ph}<small>${T} · ${Y}</small>`][i];
- return `<div class="cv cv-bd bd${i}"><div class="in">${H}</div>${typeof ftxH==="function"?ftxH(o.ct):""}</div>`}
-function cv(t,o={}){if(t.style==="typ")return typCv(t,o);if(t.style==="bd")return bdCv(t,o);const s=t.style,u=!!o.title,T=o.title||t.t1,D=o.date||t.date||t.y||"",t2=u?"":(t.t2||""),b=u?(o.date||""):(t.b||"");
+ return `<div class="cv cv-bd bd${i}" style="--a:${BA};--b:${BB};--g:${BG}"><div class="in">${H}</div>${typeof ftxH==="function"?ftxH(o.ct):""}</div>`}
+function cv(t,o={}){if(t.style==="typ")return typCv(t,o);if(/^bd/.test(t.style||""))return bdCv(t,o);const s=t.style,u=!!o.title,T=o.title||t.t1,D=o.date||t.date||t.y||"",t2=u?"":(t.t2||""),b=u?(o.date||""):(t.b||"");
  const ts=` data-o="t"${o.tx?txStyle(o.tx):""}`;const P=`<div class="ph ${t.bw?"bw":""}" style="background-image:url(${o.photo||IMG(t.photo)})${pfs(o.photo||"")}${o.cp?`;translate:${o.cp.dx}cqw ${o.cp.dy}cqw`:""}"></div>`;let h="";
  if(s==="classic")h=`<div class="t"${ts}>${T}</div>${t2?`<div class="mono">${t2}</div>`:""}${P}<div class="mono">${D}</div>`;
  if(s==="day")h=`<div class="t"${ts}>${T}</div>${P}<div class="d">${D}</div>`;
@@ -1913,14 +1916,14 @@ function drawHome(){
 let filt="all";
 $("seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;[...$("seg").children].forEach(x=>x.classList.toggle("on",x===b));drawAlbums()};
 const SPAL=[["#CFE3EE","#D6402B"],["#A9CFA0","#F6F2DF"],["#F2D25C","#D8337A"],["#EBC1CC","#B5342E"],["#B43A32","#FFFFFF"],["#CFE07A","#56752A"],["#F3D9A4","#1D1D1B"],["#9DB7E8","#FFFFFF"]],MPAL=["#F4F0C6","#F7B9CC","#FFFFFF","#BFE3F2","#F5C97A","#D8F0B0"],BPAL=["#1D3B5E","#7A1F1F","#1F4D3A","#111111","#5B2A6E","#8A5A12"],ARTC=["#56752A","#B5342E","#C8452F","#F6F2DF","#1D3B5E","#FFFFFF"],
- STN={art:"Рисунок",ser:"4 фото",ser2:"1 фото",mag:"Глянец",biz:"Деловой",typ:"Плакат",bd:"Открытка"},STT={bd:"m1",art:"z3",ser:"z1",ser2:"z2",mag:"m1",biz:"m2",typ:"m1"},
- SERDEF={"Праздники":{s:"Журнал на каждый праздник.",d:"Журнал на каждый день рождения и Новый год: выпуск за выпуском.",st:["bd","mag","biz","ser2"],fan:["bd","bd","bd"],ph:"Маша",th:2,bg:"#F1E4E8",x:{hl:"С днём рождения",sb:"история года в сорока страницах",l:["Лучшие кадры года","Что говорят подруги"]},ex:[["Маша","2026","grad-girl"],["Аня","2025","couple"],["Мама","2026","dacha"],["Матвей","2026","baby"],["Наши","2025","newyear"],["Оля","2024","peonies"]]},
+ STN={art:"Рисунок",ser:"4 фото",ser2:"1 фото",mag:"Глянец",biz:"Деловой",typ:"Плакат",bd:"Открытка",bd1:"Буквы",bd2:"Звёзды"},STT={bd:"m1",bd1:"m1",bd2:"m1",art:"z3",ser:"z1",ser2:"z2",mag:"m1",biz:"m2",typ:"m1"},
+ SERDEF={"Праздники":{s:"Журнал на каждый праздник.",d:"Журнал на каждый день рождения и Новый год: выпуск за выпуском.",st:["bd","bd1","bd2","mag","biz","ser2"],fan:["bd","bd","bd"],ph:"Маша",th:2,bg:"#F1E4E8",x:{hl:"С днём рождения",sb:"история года в сорока страницах",l:["Лучшие кадры года","Что говорят подруги"]},ex:[["Маша","2026","grad-girl"],["Аня","2025","couple"],["Мама","2026","dacha"],["Матвей","2026","baby"],["Наши","2025","newyear"],["Оля","2024","peonies"]]},
  "Путешествия":{s:"Все поездки в одном стиле.",d:"Поездка за поездкой на одной полке.",st:["art","ser","ser2"],ph:"Италия",th:3,bg:"#E3ECF1",ex:[["Италия","2026","img/tr-0-0.webp"],["Япония","2025","img/tr-1-0.webp"],["Стамбул","2024","img/tr-2-0.webp"],["Грузия","2023","img/tr-3-0.webp"],["Байкал","2022","img/tr-4-0.webp"],["Париж","2021","img/tr-5-0.webp"]]},
  "Выпускные":{s:"Альбом на каждый выпуск.",d:"Альбом на каждый класс и каждый выпуск.",st:["typ","ser","mag"],ph:"11 «Б»",th:0,bg:"#ECEAE4",x:{hl:"Выпуск",sb:"наш класс, год за годом",l:["Лучшие кадры","Слова учителей"]},ex:[["11 «Б»","2026","grad-class"],["9 «Б»","2024","grad-prom"],["4 «Б»","2019","grad-girl"],["11 «А»","2026","grad-prom"],["Выпуск","2025","grad-class"],["Сад","2015","baby"]]},
  "Воспоминания":{s:"Год за годом в одном стиле.",d:"Год за годом: семья, дети, наш год.",st:["ser2","ser"],ph:"Наш год",th:2,bg:"#F3E6E2",ex:[["Наш год","2026","dacha"],["Наш год","2025","newyear"],["Наш год","2024","retro-family"],["Первый год","2023","baby"],["Лето","2022","sea"],["Дача","2021","dacha"]]},
  "Для компании":{s:"Журнал после каждого события.",d:"Журнал после каждого мероприятия: форум, корпоратив, итоги года.",st:["biz","ser"],ph:"Команда",th:0,bg:"#E2E8F0",x:{hl:"Итоги года",sb:"Проекты, люди и планы",k:"Корпоративный журнал"},ex:[["Команда","2026","img/co-2.webp"],["Форум","2026","img/co-0.webp"],["Итоги","2025","img/co-3.webp"],["Наши","2025","img/co-1.webp"],["Старт","2024","img/co-4.webp"],["Лето","2024","img/co-2.webp"]]}},
  SR={kind:"Путешествия",st:"art",ci:0,name:"",y:String(new Date().getFullYear())};
-const pal=(st,i)=>st==="mag"?{c:"#111",c2:MPAL[i%6]}:st==="biz"?{c:BPAL[i%6],c2:"#8CC8F0"}:st==="art"?{c:"#EEE",c2:ARTC[i%6],art:`img/art-${i%6}.webp`}:st==="typ"||st==="bd"?{c:"#fff",ti:i%6}:{c:SPAL[i%8][0],c2:SPAL[i%8][1]},palN=st=>st==="ser"||st==="ser2"?8:6;
+const pal=(st,i)=>st==="mag"?{c:"#111",c2:MPAL[i%6]}:st==="biz"?{c:BPAL[i%6],c2:"#8CC8F0"}:st==="art"?{c:"#EEE",c2:ARTC[i%6],art:`img/art-${i%6}.webp`}:st==="typ"||/^bd/.test(st)?{c:"#fff",ti:i%6}:{c:SPAL[i%8][0],c2:SPAL[i%8][1]},palN=st=>st==="ser"||st==="ser2"?8:6;
 const sdot=(k,x)=>{const e=SERDEF[k].ex[0];return `<i class="sdot">${serCv(k,x,0,e[0],e[1],e[2])}</i>`};
 const serCv=(k,st,i,t,y,p)=>{if(k==="Выпускные"&&st==="mag")p=`img/gr-${[0,1,7,3,6,5][i%6]}.webp`;const D=SERDEF[k],m=/^img\/tr-(\d)-/.exec(p),G=m?[1,2,3,4].map(n=>`img/tr-${m[1]}-${n}.webp`):[...new Set(D.ex.map(e=>e[2]))].filter(x=>x!==p);return cv({...TPL.find(x=>x.id===STT[st]),style:st,...(D.x||{}),...pal(st,i),t1:t,y,date:y,photo:p,grid:G})};
 const serOf=k=>ALBUMS.filter(a=>a.ser===k),kst=k=>{const l=serOf(k),D=SERDEF[k];return l.length?l[0].cvs:D.st.includes(SR.st)?SR.st:D.st[0]},plA=n=>`${n} ${n===1?"альбом":n<5?"альбома":"альбомов"}`;
