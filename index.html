@@ -1459,6 +1459,10 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .sgg{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}.sgg>div{min-width:0;aspect-ratio:2/1.3;overflow:hidden;cursor:pointer;border-radius:2px}
 .sgg>div>.spread{width:330px;margin:0!important;zoom:var(--z,.5);border-radius:3px;box-shadow:none;animation:none!important}
 .sgp{margin-bottom:96px}
+#dscroll.sib .hsw .hs.ov{align-self:stretch;background:#111317;place-items:center;padding:0 14px}
+.hs.ov .sgg{grid-template-columns:repeat(3,1fr);gap:9px 8px;width:100%}
+.hs.ov .sgg>div{cursor:default}
+#dscroll.sib .hsw .hs.ov .sgg>div>.spread{width:330px}#dscroll.sib .hdots i{background:rgba(140,144,152,.45)}#dscroll.sib .hdots i.on{background:#8C9098}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 </head>
@@ -1895,10 +1899,11 @@ function openSerItem(k,i){const D=SERDEF[k],st=SR.st,[t,y,p]=D.ex[i],tr=k==="П�
  `<div class="spread gr">${grid(4,"")}${grid(0,"")}</div>`,
  `<div class="spread gr"><div class="gp gph" style="background-image:url(${IMG("grad-prom")})"></div><div class="gp gtx"><b>Выпускной бал</b><p>Место для слов классного руководителя и учителей. Текст можно написать самим или собрать от всего класса.</p><small>${t} · ${y}</small></div></div>`,
  `<div class="spread gr">${big(6,"alt")}${big(7,"")}</div>`)}
- $("dscroll").innerHTML=`<div class="thero hsw spx" id="hsw" style="--pc:${C}"><div class="hs">${serCv(k,st,i,t,y,p)}</div>${SP.map(x=>`<div class="hs">${x}</div>`).join("")}</div><div class="hdots" id="hdots">${[0,...SP].map((_,j)=>`<i class="${j?"":"on"}"></i>`).join("")}</div>
+ $("dscroll").innerHTML=`<div class="thero hsw spx" id="hsw" style="--pc:${C}"><div class="hs">${serCv(k,st,i,t,y,p)}</div><div class="hs ov"><div class="sgg" id="sgg">${SP.map(x=>`<div>${x}</div>`).join("")}</div></div></div><div class="hdots" id="hdots"><i class="on"></i><i></i></div>
  <div class="dtop"><button class="cbtn" onclick="openSerPage('${k}')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>${HRT(`ser|${k}|${st}|${i}`)}</div>
  <h1 style="margin-top:22px">${t} ${y}</h1><div class="sub" style="margin-top:8px">Коллекция «${k}» · обложка «${STN[st]}»</div>
- <div class="sgp"><div class="sgh"><b>Внутри</b><span>${SP.length} разворотов для примера</span></div><div class="sgg spx" style="--pc:${C}">${SP.map((x,j)=>`<div onclick="const h=$('hsw');h.scrollTo({left:h.clientWidth*${j+1},behavior:'smooth'});$('dscroll').scrollTo({top:0,behavior:'smooth'})">${x}</div>`).join("")}</div></div>
+ <div class="sec"><b>Внутри</b><span>${SP.length} разворотов для примера</span></div>
+ <div class="spx" style="--pc:${C}">${SP.join("")}</div>
  <div class="serbar glass"><button class="pill" onclick="closeSheet('detail');setTimeout(()=>{openSeries('${k}');SR.ci=${i}%palN(SR.st);SR.name='${t.replace(/['"]/g,"")}';drawSerSheet()},350)">Собрать такой же</button></div>`;$("dscroll").scrollTop=0;
  {const G=document.querySelector("#dscroll .sgg"),fit=()=>{const c=G.firstElementChild;if(!c||!c.clientWidth)return;G.style.setProperty("--z",(c.clientWidth/330).toFixed(4))};fit();requestAnimationFrame(fit);setTimeout(fit,400)}
  const H=$("hsw");H.onscroll=()=>{const n=Math.round(H.scrollLeft/Math.max(1,H.scrollWidth-H.clientWidth)*(H.children.length-1));const q=$("hdots");q&&q.querySelectorAll("i").forEach((d,j)=>d.classList.toggle("on",j===n))}}
@@ -2462,7 +2467,7 @@ drawAlbums=function(){const G={act:"Ждут вас",work:"В работе",done
  else{const l=ALBUMS.filter(a=>AST(a).g===filt);g.innerHTML=l.length?`<div class="agrid" style="margin-top:18px">${l.map(card).join("")}</div>`:`<div class="tempty"><b>Здесь пока пусто</b><p>${filt==="work"?"Заказанные альбомы появятся здесь, пока мы их печатаем и везём.":filt==="done"?"Полученные альбомы останутся здесь, их можно заказать ещё раз.":"Черновиков и альбомов, которые ждут вас, нет."}</p><button class="pill" onclick="openFlow()">Собрать альбом</button></div>`}};
 {const _o=openAlbum;openAlbum=function(id){_o(id);const a=ALBUMS.find(x=>x.id===id),T=document.querySelector("#dscroll .dtitle");if(!T)return;let h="";
  {const H=document.querySelector("#dscroll .dhero"),st=AST(a),CV=cv({style:a.cvs||"day",c:a.c,c2:a.c2,y:a.y,grid:a.grid,hl:a.hl,sb:a.sb,l:a.l,k:a.k,art:a.art,bw:a.bw},{title:a.title,photo:AIM(a.cov||a.photos[0]),date:a.date||""});
- if(H){H.outerHTML=`<div class="ahero"><button class="anot" onclick="closeSheet('detail')" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>${CV}</div><div class="arow"><u class="k${st.k}">${st.t}</u><span>${a.no?"заказ № "+a.no:a.book}</span></div>`;
+ if(0&&H){H.outerHTML=`<div class="ahero"><button class="anot" onclick="closeSheet('detail')" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>${CV}</div><div class="arow"><u class="k${st.k}">${st.t}</u><span>${a.no?"заказ № "+a.no:a.book}</span></div>`;
  const D=document.querySelector("#dscroll .dtop");D&&D.classList.add("adt");T.classList.add("adtl");T.querySelector("h1").textContent=a.title;T.querySelector(".meta").textContent=`${a.book} · ${a.when}`;document.querySelector("#dscroll .arow span").outerHTML=`<button class="ash" onclick="share()">Поделиться</button>`;$("dscroll").classList.add("abg")}}
  const B=(t,d,btn,fn)=>`<div class="abn"><b>${t}</b><p>${d}</p>${btn?`<button class="pill" onclick="${fn}">${btn}</button>`:""}</div>`;
  if(a.status==="cancel"){document.querySelectorAll("#dscroll .track,#dscroll .track~.pill,#dscroll .track~.lnk").forEach(e=>e.remove());h=B("Заказ отменён",`Деньги вернули на карту 3 ноября. Макет сохранён, его можно заказать снова.`,"Заказать снова",`repeatOrder(${a.id})`)}
