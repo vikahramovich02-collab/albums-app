@@ -1313,6 +1313,17 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .mava{box-shadow:0 0 0 4px #fff,0 14px 34px rgba(18,21,27,.18)}
 .mtags span{background:rgba(255,255,255,.8);color:var(--ink)}.mst span{color:var(--mut)}
 .mcard{background:#fff;box-shadow:0 1px 2px rgba(18,21,27,.05),0 10px 30px rgba(18,21,27,.06)}.mcard p{color:var(--mut)}
+.harc{position:relative;height:262px;margin:6px -20px 0;overflow:hidden}
+.harc u{position:absolute;left:50%;top:34px;width:112px;margin-left:-56px;text-decoration:none;cursor:pointer;transform-origin:50% 330%;transform:rotate(var(--a));animation:harcin 1s var(--d) cubic-bezier(.2,.9,.25,1.02) both}
+.harc u .cv{width:112px;pointer-events:none;box-shadow:0 12px 26px rgba(0,0,0,.2)}
+@keyframes harcin{from{transform:rotate(calc(var(--a) - 40deg));opacity:0}to{transform:rotate(var(--a));opacity:1}}
+.sec.hsec{margin-top:-98px;position:relative;z-index:2;align-items:center}
+.sec.hsec b,.sec.hsec span{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);font-size:15px}
+#kinds{position:relative;z-index:2}
+#kinds .scard{background:rgba(244,244,243,.58)!important;-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.7)}
+.harc{height:250px}.harc u{top:22px;width:98px;margin-left:-49px;transform-origin:50% 300%}.harc u .cv{width:98px}
+.sec.hsec{margin-top:-116px;margin-bottom:8px}
+.harc{overflow:visible;height:236px}
 </style>
 </head>
 <body>
@@ -1333,7 +1344,8 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
    <div class="hrow h3"><button class="hbtn hava" onclick="tab('me')" aria-label="Профиль"></button><div class="logo">pic<span class="it">Pac</span></div><button class="hbtn r" id="bell" onclick="openInbox()" aria-label="Уведомления"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 16.200V10.500a6.500 6.500 0 0 1 13 0v5.700l1.800 2.300H3.700z"/><path d="M9.800 21a2.400 2.400 0 0 0 4.400 0"/></svg><u></u></button></div>
    <div id="nowBox"></div>
    <form class="ask" id="askF"><button type="button" onclick="openFlow()" aria-label="Новый альбом"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><input id="askIn" placeholder="Какой альбом соберём?" maxlength="40" autocomplete="off" enterkeyhint="go"><button type="submit" class="go" aria-label="Собрать"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
-   <div class="sec" style="margin-top:20px"><b>Коллекции альбомов</b><span onclick="tab('tpl');$('tseg').querySelector('[data-c=ser]').click()">Все ›</span></div>
+   <div class="harc" id="harc"></div>
+   <div class="sec hsec"><b>Коллекции альбомов</b><span onclick="tab('tpl');$('tseg').querySelector('[data-c=ser]').click()">Все ›</span></div>
    <div class="sers" id="kinds"></div>
    <div class="sec" style="margin-top:20px"><b>По событиям</b></div>
    <div class="hs" id="stories"></div>
@@ -2247,6 +2259,8 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-fav]"))setTimeo
 document.querySelector('#nav [data-t="me"]').addEventListener("click",drawMe);setTimeout(drawMe,0);
 (function(){const sp=$("splash");if(!sp)return;try{$("spFan").innerHTML=[3,1,0,2,4].map((q,j)=>{const e=SERDEF["Путешествия"].ex[q];return `<u style="--a:${(j-2)*19}deg;--d:${j*70}ms">${serCv("Путешествия","art",q,e[0],e[1],e[2])}</u>`}).join("")}catch(e){}
  setTimeout(()=>sp.classList.add("out"),2700);setTimeout(()=>sp.remove(),3300);sp.onclick=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),500)}})();
+(function(){try{const L=[["Путешествия","art",3],["Праздники","mag",1],["Путешествия","art",1],["Путешествия","art",0],["Путешествия","art",2],["Для компании","biz",0],["Путешествия","art",4]];
+ $("harc").innerHTML=L.map(([k,st,q],j)=>{const e=SERDEF[k].ex[q];return `<u style="--a:${(j-3)*14}deg;--d:${j*60}ms" onclick="openSerPage('${k}')">${serCv(k,st,q,e[0],e[1],e[2])}</u>`}).join("")}catch(e){}})();
 </script>
 </body>
 </html>
