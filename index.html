@@ -1390,6 +1390,8 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .tblk .trow{margin-top:14px}.tblk .trow .bx{background:#fff}
 .tkinds{zoom:.64}.tblk>.sec{margin-top:0!important}.tblk{margin-top:20px}
 .tkinds{margin-left:-31px!important;margin-right:-31px!important;padding-left:31px!important;scroll-padding-left:31px;padding-right:31px!important}
+.tblk>.sec~.sec{margin-top:26px!important}.tblk .trow{margin-top:0}
+.tov .sec>span{display:none}
 </style>
 </head>
 <body>
@@ -1725,7 +1727,7 @@ function drawTpl(){document.querySelector('.tab[data-t="tpl"]').classList.toggle
  window.TC=window.TC||CT[0];const row=c=>TPL.filter(t=>t.cat===c).map(t=>`<div onclick="openTpl('${t.id}')"><div class="bx">${cv(t)}${HRT(t.id)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${STYN[t.style]}</span></div>`).join("");
  window.tcSel=(c,b)=>{TC=c;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});const r=$("tprow");r.innerHTML=row(c);r.scrollLeft=0};
  $("tbody").innerHTML=`<div class="tov"><div class="sec"><b>Коллекции</b><span onclick="${go("ser")}">Все ›</span></div><div class="sers tkinds">${kindsHTML()}</div>
- <div class="tblk"><div class="sec"><b>Шаблоны</b><span onclick="$('tseg').querySelector('[data-c=&quot;'+TC+'&quot;]').click()">Все ›</span></div><div class="sch tpl2">${CT.map(c=>`<button class="${c===TC?"on":""}" onclick="tcSel('${c}',this)"><span class="sdot">${cv(TPL.find(t=>t.cat===c))}</span>${nm(c)}</button>`).join("")}</div><div class="trow" id="tprow">${row(TC)}</div></div></div>`;return}
+ <div class="tblk">${CT.map(c=>`<div class="sec"><b>${nm(c)}</b><span onclick="${go(c)}">Все ›</span></div><div class="trow">${row(c)}</div>`).join("")}</div></div>`;return}
  const A=tcat==="all"||tcat==="fav",l=TPL.filter(t=>(tcat==="fav"?FAV.has(t.id):A||t.cat===tcat)&&tq(t)),R=["3/4","1/1","4/5","3/4","5/6","1/1"];
  $("phero").style.backgroundImage=`url(${IMG(A?"sea":CATPH[tcat][0])})`;$("pht").textContent=tcat==="fav"?"Избранное":A?"Все идеи":tcat;
  if(!l.length){$("tbody").innerHTML=`<div class="tempty"><span class="hrt on" style="position:static">${HRT("x").match(/<svg.*<\/svg>/)[0]}</span><b>${tcat==="fav"&&!TQ?"В избранном пока пусто":"Ничего не нашли"}</b><p>${tcat==="fav"&&!TQ?"Отмечайте шаблоны сердечком, и они соберутся здесь.":"Попробуйте другое слово."}</p><button class="pill" onclick="$('tqIn').value='';TQ='';$('tseg').querySelector('[data-c=all]').click()">Смотреть все шаблоны</button></div>`;return}
