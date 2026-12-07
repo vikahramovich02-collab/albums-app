@@ -1554,6 +1554,9 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .pk2 .avs .pl{background:#fff;display:grid;place-items:center;font-size:17px;line-height:1;color:var(--ink);font-weight:500}
 .pk2 .ft{flex:1;font-size:14px;font-weight:500;color:var(--ink)}
 .pk2 .fr u{text-decoration:none;font-size:13px;font-weight:600;background:var(--ink);color:#fff;border-radius:999px;padding:6px 11px}
+#homeTpl{zoom:1;margin-left:-20px!important;margin-right:-20px!important;padding-left:20px!important;padding-right:20px!important;scroll-padding-left:20px}
+.hseg{margin-bottom:14px}
+.hseg{width:auto;margin:0 -20px 14px;padding:0 20px;overflow-x:auto;scrollbar-width:none;background:none;gap:8px}.hseg::-webkit-scrollbar{display:none}.hseg button{flex:none;white-space:nowrap}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 </head>
@@ -1579,7 +1582,8 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
    <div class="sec hsec"><b>Коллекции альбомов</b><span onclick="tab('tpl');$('tseg').querySelector('[data-c=ser]').click()">Все ›</span></div>
    <div class="sers" id="kinds"></div>
    <div class="sec" style="margin-top:20px"><b>Шаблоны</b><span onclick="tab('tpl')">Все ›</span></div>
-   <div class="sers" id="homeTpl"></div>
+   <div class="seg hseg" id="homeTseg"></div>
+   <div class="hs" id="homeTpl"></div>
    <div class="sec" style="margin-top:20px"><b>По событиям</b></div>
    <div class="hs" id="stories"></div>
    <div class="bns" id="bns">
@@ -1937,7 +1941,7 @@ function drawHome(){
  document.querySelectorAll("#myAlbums .acard").forEach(c=>{const g=c.querySelector(".pgs"),n=+c.dataset.n,[p,x]=c.querySelectorAll("button"),lab=c.querySelector(".pn"),base=lab.textContent;
   const upd=()=>{const i=Math.round(g.scrollLeft/g.clientWidth);lab.textContent=i?`Разворот ${i} из ${n-1}`:base;[...c.querySelectorAll(".ad i")].forEach((d,j)=>d.classList.toggle("on",j===i));p.disabled=i<=0;x.disabled=i>=n-1};
   g.onscroll=upd;upd();p.onclick=()=>g.scrollBy({left:-g.clientWidth,behavior:"smooth"});x.onclick=()=>g.scrollBy({left:g.clientWidth,behavior:"smooth"})});
- $("homeTpl").innerHTML=[["Свадебные","Свадьба"],["Школьные","Выпускной"],["Семейные","Семья"],["Путешествия","Путешествия"],["Журналы","Журналы"],["Корпоративные","Для компании"]].map(([c,n])=>{const L=TPL.filter(x=>x.cat===c);if(!L.length)return"";return `<div class="scard tcard" onclick="tab('tpl');$('tseg').querySelector('[data-c=&quot;${c}&quot;]').click()"><div class="wall kwall">${[...Array(8)].map((_,i)=>cv(L[(i*3+Math.floor(i/4))%L.length])).join("")}</div><b>${n}</b></div>`}).join("");
+ window.HTC="all";window.drawHomeTpl=function(c){if(c)HTC=c;const CS=[["all","Все"],["Свадебные","Свадьба"],["Школьные","Выпускной"],["Семейные","Семья"],["Путешествия","Путешествия"],["Журналы","Журналы"],["Корпоративные","Для компании"]];$("homeTseg").innerHTML=CS.map(([k,n])=>`<button class="${HTC===k?"on":""}" onclick="drawHomeTpl('${k}')">${n}</button>`).join("");const L=HTC==="all"?["w1","s1","w2","f2","s3","t1"].map(id=>TPL.find(x=>x.id===id)):TPL.filter(x=>x.cat===HTC);$("homeTpl").innerHTML=L.map(t=>`<div class="tile" onclick="openTpl('${t.id}')"><div class="bx">${cv(t)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${t.cat}</span></div>`).join("");$("homeTpl").scrollLeft=0};drawHomeTpl();
  drawTpl();
  drawAlbums()}
 let filt="all";
