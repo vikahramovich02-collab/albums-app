@@ -1275,6 +1275,27 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .mbig .bx .cv{width:190px;position:relative;z-index:1;transform:translateX(-22px);pointer-events:none}
 .mbig .bx em{position:absolute;right:38px;top:50%;width:190px;height:190px;border-radius:50%;transform:translateY(-50%);background:var(--ink);opacity:.9}
 .mbig>b{display:block;font-size:16px;font-weight:600;margin-top:12px}.mbig>span{font-size:13px;color:var(--mut)}
+.spread.co .pp.cp{justify-content:flex-start;padding:8% 9%;gap:4px;background:#fff}
+.spread.co .lg{display:flex;align-items:center;gap:4px;font-size:8px;font-weight:700;color:#111;margin-bottom:8px}.spread.co .lg s{width:8px;height:8px;border-radius:2px;background:#111;display:block}
+.spread.co h4{font:400 17px/1.05 Georgia,'Times New Roman',serif;color:#111;letter-spacing:-.02em;margin-bottom:4px}.spread.co h5{font:400 11px/1.1 Georgia,serif;color:#111;margin-top:4px}
+.spread.co .pp.cp p{font-size:7px;line-height:1.4;color:#555}
+.spread.co .ph{flex:1;width:100%;aspect-ratio:auto;margin-top:6px;min-height:0}
+.spread.co .brs{display:flex;align-items:flex-end;gap:4px;flex:1;min-height:46px;margin-top:6px}.spread.co .brs div{flex:1;background:#DDF45B;padding:4px;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+.spread.co .brs small{font-size:5.5px;font-weight:600;color:#111}.spread.co .brs b{font-size:15px;font-weight:500;line-height:1;color:#111;letter-spacing:-.03em}
+.spread.co .big{font-size:54px;font-weight:500;line-height:.9;letter-spacing:-.04em;color:#111;margin-top:auto}
+.spread.co .pp.lime{background:#DDF45B;justify-content:center}
+.spx .spread{grid-template-rows:minmax(0,1fr)}.spx .pp.one.big i{margin:0;min-height:0}
+.spx .pp.one.big{align-self:stretch;height:auto;min-height:100%;box-sizing:border-box}
+#splash{position:absolute;inset:0;z-index:300;background:#ECEDEF;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .5s,transform .5s}
+#splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#splash .spt{font-size:44px;font-weight:600;letter-spacing:-.02em;color:var(--ink);animation:spin0 .7s .15s both}
+#splash .spb{font-size:15px;color:var(--mut);margin-top:64px;position:relative;animation:spin0 .7s .5s both}
+#splash .fan{position:relative;width:100%;height:250px;margin-top:34px;animation:fanrot 2.6s cubic-bezier(.3,.6,.3,1) both}
+#splash .fan u{position:absolute;left:50%;bottom:6px;width:104px;margin-left:-52px;text-decoration:none;transform-origin:50% 190%;transform:rotate(var(--a));animation:fanin .9s var(--d) cubic-bezier(.2,.9,.25,1.05) both}
+#splash .fan u .cv{width:104px;box-shadow:0 14px 30px rgba(0,0,0,.22)}
+@keyframes fanin{from{transform:rotate(calc(var(--a) - 70deg)) scale(.7);opacity:0}to{transform:rotate(var(--a)) scale(1);opacity:1}}
+@keyframes fanrot{from{transform:rotate(-9deg)}to{transform:rotate(7deg)}}
+@keyframes spin0{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -1367,6 +1388,7 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
    <div class="pad"></div></div>
   </div>
 
+  <div id="splash"><div class="spt">pic<span class="it">Pac</span></div><div class="fan" id="spFan"></div><div class="spb">Альбомы из ваших фото</div></div>
   <div class="dock">
    <nav id="nav">
     <button class="on" data-t="home" aria-label="Главная"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.3 3.3a1 1 0 0 1 1.4 0l7.5 7A2 2 0 0 1 21 11.8V19a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2v-7.2a2 2 0 0 1 .8-1.5z"/></svg></button>
@@ -1642,7 +1664,7 @@ const SPAL=[["#CFE3EE","#D6402B"],["#A9CFA0","#F6F2DF"],["#F2D25C","#D8337A"],["
  "Путешествия":{s:"Все поездки в одном стиле.",d:"Поездка за поездкой на одной полке.",st:["art","ser","ser2"],ph:"Италия",th:3,bg:"#E3ECF1",ex:[["Италия","2026","img/tr-0-0.webp"],["Япония","2025","img/tr-1-0.webp"],["Стамбул","2024","img/tr-2-0.webp"],["Грузия","2023","img/tr-3-0.webp"],["Байкал","2022","img/tr-4-0.webp"],["Париж","2021","img/tr-5-0.webp"]]},
  "Выпускные":{s:"Альбом на каждый выпуск.",d:"Альбом на каждый класс и каждый выпуск.",st:["ser","mag"],ph:"11 «Б»",th:0,bg:"#ECEAE4",x:{hl:"Выпуск",sb:"наш класс, год за годом",l:["Лучшие кадры","Слова учителей"]},ex:[["11 «Б»","2026","grad-class"],["9 «Б»","2024","grad-prom"],["4 «Б»","2019","grad-girl"],["11 «А»","2026","grad-prom"],["Выпуск","2025","grad-class"],["Сад","2015","baby"]]},
  "Воспоминания":{s:"Год за годом в одном стиле.",d:"Год за годом: семья, дети, наш год.",st:["ser2","ser"],ph:"Наш год",th:2,bg:"#F3E6E2",ex:[["Наш год","2026","dacha"],["Наш год","2025","newyear"],["Наш год","2024","retro-family"],["Первый год","2023","baby"],["Лето","2022","sea"],["Дача","2021","dacha"]]},
- "Для компании":{s:"Журнал после каждого события.",d:"Журнал после каждого мероприятия: форум, корпоратив, итоги года.",st:["biz","ser"],ph:"Команда",th:0,bg:"#E2E8F0",x:{hl:"Итоги года",sb:"Проекты, люди и планы",k:"Корпоративный журнал"},ex:[["Команда","2026","grad-class"],["Форум","2026","grad-prom"],["Итоги","2025","grad-class"],["Наши","2025","grad-prom"],["Старт","2024","grad-girl"],["Лето","2024","grad-class"]]}},
+ "Для компании":{s:"Журнал после каждого события.",d:"Журнал после каждого мероприятия: форум, корпоратив, итоги года.",st:["biz","ser"],ph:"Команда",th:0,bg:"#E2E8F0",x:{hl:"Итоги года",sb:"Проекты, люди и планы",k:"Корпоративный журнал"},ex:[["Команда","2026","img/co-2.webp"],["Форум","2026","img/co-0.webp"],["Итоги","2025","img/co-3.webp"],["Наши","2025","img/co-1.webp"],["Старт","2024","img/co-4.webp"],["Лето","2024","img/co-2.webp"]]}},
  SR={kind:"Путешествия",st:"art",ci:0,name:"",y:String(new Date().getFullYear())};
 const pal=(st,i)=>st==="mag"?{c:"#111",c2:MPAL[i%6]}:st==="biz"?{c:BPAL[i%6],c2:"#8CC8F0"}:st==="art"?{c:"#EEE",c2:ARTC[i%6],art:`img/art-${i%6}.webp`}:{c:SPAL[i%8][0],c2:SPAL[i%8][1]},palN=st=>st==="ser"||st==="ser2"?8:6;
 const sdot=(k,x)=>{const e=SERDEF[k].ex[0];return `<i class="sdot">${serCv(k,x,0,e[0],e[1],e[2])}</i>`};
@@ -1659,7 +1681,7 @@ function openSerPage(k){k=SERDEF[k]?k:"Путешествия";SR.kind=k;const D
  <div class="serbar"><button class="pill" onclick="closeSheet('detail');setTimeout(()=>openSeries('${k}'),350)">${l.length?"Собрать следующий альбом":"Собрать альбом серии"}</button></div></div>`;
  $("dscroll").scrollTop=0;$("detail").classList.add("open")}
 const TRC=["#CFE07A","#EBC1CC","#CFE3EE","#A9CFA0","#F2D25C","#E9B7AE"],TRN=[["Побережье","Лимоны, море и лестницы к пляжу."],["Токио и Киото","Сакура, рамен и поезда."],["Босфор","Паромы, чайки и чай в стаканчиках."],["Горы","Башни, хинкали и тропы."],["Берег","Костёр, туман и холодная вода."],["Прогулки","Кофе, крыши и набережная."]];
-function openSerItem(k,i){const D=SERDEF[k],st=SR.st,[t,y,p]=D.ex[i],tr=k==="Путешествия",U=[...new Set([p,...D.ex.map(e=>e[2])])],P=n=>tr?`img/tr-${i}-${n%5}.webp`:IMG(U[n%U.length]),q=pal(st,i),C=tr?TRC[i]:(st==="mag"?q.c2:q.c),N=tr?TRN[i]:["Начало","Подписи к фото добавляются одной строкой."],
+function openSerItem(k,i){const D=SERDEF[k],st=SR.st,[t,y,p]=D.ex[i],tr=k==="Путешествия",U=[...new Set([p,...D.ex.map(e=>e[2])])],co=k==="Для компании",P=n=>tr?`img/tr-${i}-${n%5}.webp`:co?`img/co-${(n+[2,0,3,1,4,2][i])%5}.webp`:IMG(U[n%U.length]),q=pal(st,i),C=tr?TRC[i]:(st==="mag"?q.c2:q.c),N=tr?TRN[i]:["Начало","Подписи к фото добавляются одной строкой."],
  F=n=>`<div class="pp f" style="background-image:url(${P(n)})"></div>`,I=n=>`<i style="background-image:url(${P(n)})"></i>`;
  const SP=[`<div class="spread"><div class="pp c tt"><b class="it">${t}</b><em>${y}</em><p>${N[1]}</p></div>${F(0)}</div>`,
  `<div class="spread"><div class="pp one">${I(1)}</div><div class="pp"><div class="two">${I(2)}${I(3)}</div><p><b class="it">${N[0]}</b>Подпись к фото в одну строку.</p></div></div>`,
@@ -1667,10 +1689,18 @@ function openSerItem(k,i){const D=SERDEF[k],st=SR.st,[t,y,p]=D.ex[i],tr=k==="П�
  `<div class="spread"><div class="pp"><div class="two g4">${I(0)}${I(1)}${I(3)}${I(4)}</div></div><div class="pp tx"><b class="it">Лучшее</b><p>Короткий текст о поездке: где были, что ели, что запомнилось. Его можно написать самим или оставить пустым.</p></div></div>`,
  `<div class="spread">${F(3)}${F(1)}</div>`,
  `<div class="spread"><div class="pp c sm top">${I(4)}<u>10</u></div><div class="pp one big">${I(0)}</div></div>`];
+ if(co){const LG=`<div class="lg"><s></s>${t}</div>`,BR=`<div class="brs"><div style="height:62%"><small>гостей</small><b>120</b></div><div style="height:100%"><small>докладов</small><b>14</b></div><div style="height:44%"><small>дня</small><b>3</b></div></div>`;
+ SP.splice(0,6,
+ `<div class="spread co"><div class="pp cp">${LG}<h4>${D.x.hl}<br>${y}</h4><p>Короткое вступление: чем жил год, что запустили и кого поблагодарить.</p><i class="ph" style="background-image:url(${P(0)})"></i></div><div class="pp cp">${LG}<h5>Люди</h5><p>Кто пришёл в команду и кто вырос.</p><h5>Проекты</h5><p>Что запустили и чем гордимся.</p><h5>Планы</h5><p>Куда идём в следующем году.</p>${BR}</div></div>`,
+ `<div class="spread co">${F(1)}<div class="pp cp"><b class="big">120</b><h5>человек на событии</h5><p>Цифры подставляются ваши: гости, доклады, города, проекты.</p></div></div>`,
+ `<div class="spread co"><div class="pp"><div class="two">${I(2)}${I(4)}</div></div><div class="pp cp lime"><h4>Год, которым гордимся</h4><p>Цитата руководителя или слова команды.</p></div></div>`,
+ `<div class="spread co">${F(2)}<div class="pp cp">${LG}<h4>Команда</h4><h5>Разработка</h5><p>Имена и роли.</p><h5>Продажи</h5><p>Имена и роли.</p><h5>Поддержка</h5><p>Имена и роли.</p></div></div>`,
+ `<div class="spread co"><div class="pp cp">${LG}<h4>В цифрах</h4>${BR}</div>${F(3)}</div>`,
+ `<div class="spread co"><div class="pp one big">${I(4)}</div><div class="pp cp">${LG}<h4>Планы на ${+y+1}</h4><p>Три главные цели и даты. Журнал можно напечатать на всю команду.</p></div></div>`)}
  $("dscroll").innerHTML=`<div class="thero hsw spx" id="hsw" style="--pc:${C}"><div class="hs">${serCv(k,st,i,t,y,p)}</div>${SP.map(x=>`<div class="hs">${x}</div>`).join("")}</div><div class="hdots" id="hdots">${[0,...SP].map((_,j)=>`<i class="${j?"":"on"}"></i>`).join("")}</div>
  <div class="dtop"><button class="cbtn" onclick="openSerPage('${k}')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button></div>
  <h1 style="margin-top:22px">${t} ${y}</h1><div class="sub" style="margin-top:8px">Серия «${k}» · обложка «${STN[st]}»</div>
- <div class="sec"><b>Внутри</b><span>6 разворотов для примера</span></div>
+ <div class="sec"><b>Внутри</b><span>${co?"пример отчёта":"6 разворотов для примера"}</span></div>
  <div class="spx" style="--pc:${C}">${SP.join("")}</div>
  <div class="serbar glass"><button class="pill" onclick="closeSheet('detail');setTimeout(()=>{openSeries('${k}');SR.ci=${i}%palN(SR.st);SR.name='${t.replace(/['"]/g,"")}';drawSerSheet()},350)">Собрать такой же</button></div>`;$("dscroll").scrollTop=0;
  const H=$("hsw");H.onscroll=()=>{const n=Math.round(H.scrollLeft/Math.max(1,H.scrollWidth-H.clientWidth)*(H.children.length-1));$("hdots").querySelectorAll("i").forEach((d,j)=>d.classList.toggle("on",j===n))}}
@@ -2195,6 +2225,8 @@ function drawMe(){const a=typeof ALBUMS!=="undefined"?ALBUMS:[];$("meA").textCon
  $("meTiles").innerHTML=`<div onclick="tab('albums')">${st(a.map(acv))}<div><b>Мои альбомы</b><span>${n(a.length,["альбом","альбома","альбомов"])}</span></div></div><div onclick="tab('tpl')">${st((f.length?f:TPL.slice(0,2)).map(t=>cv(t)))}<div><b>Избранное</b><span>${f.length?n(f.length,["шаблон","шаблона","шаблонов"]):"пока пусто"}</span></div></div>`;
  const L=a[0];$("meBig").innerHTML=L?`<div class="mbig" onclick="openAlbum(${L.id})"><div class="bx">${acv(L)}<em></em></div><b>${L.title}</b><span>Последний альбом</span></div>`:""}
 document.querySelector('#nav [data-t="me"]').addEventListener("click",drawMe);setTimeout(drawMe,0);
+(function(){const sp=$("splash");if(!sp)return;try{$("spFan").innerHTML=[3,1,0,2,4].map((q,j)=>{const e=SERDEF["Путешествия"].ex[q];return `<u style="--a:${(j-2)*19}deg;--d:${j*70}ms">${serCv("Путешествия","art",q,e[0],e[1],e[2])}</u>`}).join("")}catch(e){}
+ setTimeout(()=>sp.classList.add("out"),2700);setTimeout(()=>sp.remove(),3300);sp.onclick=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),500)}})();
 </script>
 </body>
 </html>
