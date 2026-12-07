@@ -1230,6 +1230,14 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .scard .mini{display:none}.scard{padding-bottom:20px}
 .shero .pb button{display:none}
 .tb2 .stt{padding:12px 8px 0}.tb2 .stt+.sub{margin-top:12px}
+.spx .spread{margin-top:14px}.spx .pp{position:relative}.spx .pp.c{background:var(--pc)}
+.spx .pp.tt{justify-content:flex-end;gap:2px}.spx .pp.tt b{font-size:26px;line-height:1;color:#111}.spx .pp.tt em{font-style:normal;font-size:11px;font-weight:600;color:#111;opacity:.7}.spx .pp.tt p{color:#111;opacity:.65;margin-top:6px}
+.spx .pp.sm{justify-content:flex-end}.spx .pp.sm.top{justify-content:flex-start}.spx .pp.sm i{width:58%;border:4px solid #fff;box-sizing:border-box;aspect-ratio:1}
+.spx .pp u{position:absolute;right:10%;bottom:7%;font:400 13px Georgia,serif;text-decoration:none;color:#111;opacity:.7}.spx .pp.sm.top u{right:auto;left:10%}
+.spx .pp .g4{gap:4px}.spx .pp .g4 i{aspect-ratio:1}.spx .pp.tx b{font-size:16px;color:#111}.spx .pp.tx p{font-size:8.5px;line-height:1.5}
+.spx .pp.one.big{padding:9%}.spx .pp.one.big i{width:100%;aspect-ratio:auto;flex:1}
+.serbar.glass{background:none;margin-top:8px}
+.serbar.glass .pill{background:rgba(24,25,29,.46);color:#fff;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 8px 24px rgba(0,0,0,.14)}
 </style>
 </head>
 <body>
@@ -1588,14 +1596,14 @@ $("seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;filt=b.data
 const SPAL=[["#CFE3EE","#D6402B"],["#A9CFA0","#F6F2DF"],["#F2D25C","#D8337A"],["#EBC1CC","#B5342E"],["#B43A32","#FFFFFF"],["#CFE07A","#56752A"],["#F3D9A4","#1D1D1B"],["#9DB7E8","#FFFFFF"]],MPAL=["#F4F0C6","#F7B9CC","#FFFFFF","#BFE3F2","#F5C97A","#D8F0B0"],BPAL=["#1D3B5E","#7A1F1F","#1F4D3A","#111111","#5B2A6E","#8A5A12"],ARTC=["#56752A","#B5342E","#C8452F","#F6F2DF","#1D3B5E","#FFFFFF"],
  STN={art:"Арт",ser:"Коллаж",ser2:"Фото",mag:"Глянец",biz:"Деловой"},STT={art:"z3",ser:"z1",ser2:"z2",mag:"m1",biz:"m2"},
  SERDEF={"Праздники":{s:"Журнал на каждый праздник.",d:"Журнал на каждый день рождения и Новый год: выпуск за выпуском.",st:["mag","biz","ser2"],fan:["mag","biz","mag"],ph:"Маша",th:2,bg:"#F1E4E8",x:{hl:"С днём рождения",sb:"история года в сорока страницах",l:["Лучшие кадры года","Что говорят подруги"]},ex:[["Маша","2026","grad-girl"],["Аня","2025","couple"],["Мама","2026","dacha"],["Матвей","2026","baby"],["Наши","2025","newyear"],["Оля","2024","peonies"]]},
- "Путешествия":{s:"Все поездки в одном стиле.",d:"Поездка за поездкой на одной полке.",st:["art","ser","ser2"],ph:"Италия",th:3,bg:"#E3ECF1",ex:[["Италия","2026","sea"],["Япония","2025","mountains"],["Стамбул","2024","retro-family"],["Грузия","2023","mountains"],["Байкал","2022","dacha"],["Париж","2021","sea"]]},
+ "Путешествия":{s:"Все поездки в одном стиле.",d:"Поездка за поездкой на одной полке.",st:["art","ser","ser2"],ph:"Италия",th:3,bg:"#E3ECF1",ex:[["Италия","2026","img/tr-0-0.webp"],["Япония","2025","img/tr-1-0.webp"],["Стамбул","2024","img/tr-2-0.webp"],["Грузия","2023","img/tr-3-0.webp"],["Байкал","2022","img/tr-4-0.webp"],["Париж","2021","img/tr-5-0.webp"]]},
  "Выпускные":{s:"Альбом на каждый выпуск.",d:"Альбом на каждый класс и каждый выпуск.",st:["ser","mag"],ph:"11 «Б»",th:0,bg:"#ECEAE4",x:{hl:"Выпуск",sb:"наш класс, год за годом",l:["Лучшие кадры","Слова учителей"]},ex:[["11 «Б»","2026","grad-class"],["9 «Б»","2024","grad-prom"],["4 «Б»","2019","grad-girl"],["11 «А»","2026","grad-prom"],["Выпуск","2025","grad-class"],["Сад","2015","baby"]]},
  "Воспоминания":{s:"Год за годом в одном стиле.",d:"Год за годом: семья, дети, наш год.",st:["ser2","ser"],ph:"Наш год",th:2,bg:"#F3E6E2",ex:[["Наш год","2026","dacha"],["Наш год","2025","newyear"],["Наш год","2024","retro-family"],["Первый год","2023","baby"],["Лето","2022","sea"],["Дача","2021","dacha"]]},
  "Для компании":{s:"Журнал после каждого события.",d:"Журнал после каждого мероприятия: форум, корпоратив, итоги года.",st:["biz","ser"],ph:"Команда",th:0,bg:"#E2E8F0",x:{hl:"Итоги года",sb:"Проекты, люди и планы",k:"Корпоративный журнал"},ex:[["Команда","2026","grad-class"],["Форум","2026","grad-prom"],["Итоги","2025","grad-class"],["Наши","2025","grad-prom"],["Старт","2024","grad-girl"],["Лето","2024","grad-class"]]}},
  SR={kind:"Путешествия",st:"art",ci:0,name:"",y:String(new Date().getFullYear())};
 const pal=(st,i)=>st==="mag"?{c:"#111",c2:MPAL[i%6]}:st==="biz"?{c:BPAL[i%6],c2:"#8CC8F0"}:st==="art"?{c:"#EEE",c2:ARTC[i%6],art:`img/art-${i%6}.webp`}:{c:SPAL[i%8][0],c2:SPAL[i%8][1]},palN=st=>st==="ser"||st==="ser2"?8:6;
 const sdot=(k,x)=>{const e=SERDEF[k].ex[0];return `<i class="sdot">${serCv(k,x,0,e[0],e[1],e[2])}</i>`};
-const serCv=(k,st,i,t,y,p)=>{const D=SERDEF[k],G=[...new Set(D.ex.map(e=>e[2]))].filter(x=>x!==p);return cv({...TPL.find(x=>x.id===STT[st]),style:st,...(D.x||{}),...pal(st,i),t1:t,y,date:y,photo:p,grid:G})};
+const serCv=(k,st,i,t,y,p)=>{const D=SERDEF[k],m=/^img\/tr-(\d)-/.exec(p),G=m?[1,2,3,4].map(n=>`img/tr-${m[1]}-${n}.webp`):[...new Set(D.ex.map(e=>e[2]))].filter(x=>x!==p);return cv({...TPL.find(x=>x.id===STT[st]),style:st,...(D.x||{}),...pal(st,i),t1:t,y,date:y,photo:p,grid:G})};
 const serOf=k=>ALBUMS.filter(a=>a.ser===k),kst=k=>{const l=serOf(k),D=SERDEF[k];return l.length?l[0].cvs:D.st.includes(SR.st)?SR.st:D.st[0]},plA=n=>`${n} ${n===1?"альбом":n<5?"альбома":"альбомов"}`;
 const acv=a=>cv({style:a.cvs,c:a.c,c2:a.c2,y:a.y,date:a.y,grid:a.grid,hl:a.hl,sb:a.sb,l:a.l,k:a.k,art:a.art},{title:a.title,photo:IMG(a.cov||a.photos[0])});
 function drawSeries(){const ks=[...new Set(ALBUMS.map(a=>a.ser).filter(k=>k&&SERDEF[k]))];
@@ -1607,15 +1615,22 @@ function openSerPage(k){k=SERDEF[k]?k:"Путешествия";SR.kind=k;const D
  <div class="pins">${l.length?l.map((a,i)=>`<div class="pin" onclick="closeSheet('detail');setTimeout(()=>openAlbum(${a.id}),350)"><div class="pbx" style="aspect-ratio:${R[i%6]}">${acv(a)}</div><b>${a.title}</b><span>${a.y||""} · ${statusText(a)}</span></div>`).join(""):D.ex.map(([t,y,p],i)=>`<div class="pin" onclick="openSerItem('${k}',${i})"><div class="pbx" style="aspect-ratio:${R[i%6]}">${serCv(k,st,i,t,y,p)}</div><b>${t} ${y}</b></div>`).join("")}</div>
  <div class="serbar"><button class="pill" onclick="closeSheet('detail');setTimeout(()=>openSeries('${k}'),350)">${l.length?"Собрать следующий альбом":"Собрать альбом серии"}</button></div></div>`;
  $("dscroll").scrollTop=0;$("detail").classList.add("open")}
-function openSerItem(k,i){const D=SERDEF[k],st=SR.st,[t,y,p]=D.ex[i],ph=[p,...D.ex.map(e=>e[2]).filter(x=>x!==p)].slice(0,3).map(IMG);
+const TRC=["#CFE07A","#EBC1CC","#CFE3EE","#A9CFA0","#F2D25C","#E9B7AE"],TRN=[["Побережье","Лимоны, море и лестницы к пляжу."],["Токио и Киото","Сакура, рамен и поезда."],["Босфор","Паромы, чайки и чай в стаканчиках."],["Горы","Башни, хинкали и тропы."],["Берег","Костёр, туман и холодная вода."],["Прогулки","Кофе, крыши и набережная."]];
+function openSerItem(k,i){const D=SERDEF[k],st=SR.st,[t,y,p]=D.ex[i],tr=k==="Путешествия",U=[...new Set([p,...D.ex.map(e=>e[2])])],P=n=>tr?`img/tr-${i}-${n%5}.webp`:IMG(U[n%U.length]),q=pal(st,i),C=tr?TRC[i]:(st==="mag"?q.c2:q.c),N=tr?TRN[i]:["Начало","Подписи к фото добавляются одной строкой."],
+ F=n=>`<div class="pp f" style="background-image:url(${P(n)})"></div>`,I=n=>`<i style="background-image:url(${P(n)})"></i>`;
  $("dscroll").innerHTML=`<div class="thero">${serCv(k,st,i,t,y,p)}</div>
  <div class="dtop"><button class="cbtn" onclick="openSerPage('${k}')" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button></div>
  <h1 style="margin-top:22px">${t} ${y}</h1><div class="sub" style="margin-top:8px">Серия «${k}» · обложка «${STN[st]}»</div>
- <button class="pill" style="width:100%;margin-top:18px;height:54px" onclick="closeSheet('detail');setTimeout(()=>{openSeries('${k}');SR.ci=${i}%palN(SR.st);SR.name='${t.replace(/['"]/g,"")}';drawSerSheet()},350)">Собрать такой же</button>
- <div class="sec"><b>Внутри</b><span>пример разворотов</span></div>
- <div class="spread"><div class="pp"><div class="two"><i style="background-image:url(${ph[1]})"></i><i style="background-image:url(${ph[2]})"></i></div><p><b class="it">Первый день</b>Подписи к фото добавляются одной строкой.</p></div><div class="pp f" style="background-image:url(${ph[0]})"></div></div>
- <div class="spread"><div class="pp f" style="background-image:url(${ph[2]})"></div><div class="pp one"><i style="background-image:url(${ph[1]})"></i></div></div>
- <div style="height:60px"></div>`;$("dscroll").scrollTop=0}
+ <div class="sec"><b>Внутри</b><span>6 разворотов для примера</span></div>
+ <div class="spx" style="--pc:${C}">
+ <div class="spread"><div class="pp c tt"><b class="it">${t}</b><em>${y}</em><p>${N[1]}</p></div>${F(0)}</div>
+ <div class="spread"><div class="pp one">${I(1)}</div><div class="pp"><div class="two">${I(2)}${I(3)}</div><p><b class="it">${N[0]}</b>Подпись к фото в одну строку.</p></div></div>
+ <div class="spread">${F(4)}<div class="pp c sm">${I(2)}<u>5</u></div></div>
+ <div class="spread"><div class="pp"><div class="two g4">${I(0)}${I(1)}${I(3)}${I(4)}</div></div><div class="pp tx"><b class="it">Лучшее</b><p>Короткий текст о поездке: где были, что ели, что запомнилось. Его можно написать самим или оставить пустым.</p></div></div>
+ <div class="spread">${F(3)}${F(1)}</div>
+ <div class="spread"><div class="pp c sm top">${I(4)}<u>10</u></div><div class="pp one big">${I(0)}</div></div>
+ </div>
+ <div class="serbar glass"><button class="pill" onclick="closeSheet('detail');setTimeout(()=>{openSeries('${k}');SR.ci=${i}%palN(SR.st);SR.name='${t.replace(/['"]/g,"")}';drawSerSheet()},350)">Собрать такой же</button></div>`;$("dscroll").scrollTop=0}
 function openSeries(k){k=SERDEF[k]?k:SR.kind;SR.kind=k;SR.st=kst(k);SR.ci=serOf(k).length%palN(SR.st);SR.name="";drawSerSheet()}
 function serPrev(){const D=SERDEF[SR.kind];return serCv(SR.kind,SR.st,SR.ci,SR.name||D.ph,SR.y,D.ex[0][2])}
 function drawSerSheet(){const D=SERDEF[SR.kind],has=serOf(SR.kind).length,n=palN(SR.st);
