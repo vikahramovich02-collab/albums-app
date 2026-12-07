@@ -1250,6 +1250,24 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .thero.hsw{display:flex;place-items:initial;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.thero.hsw::-webkit-scrollbar{display:none}
 .hsw .hs{flex:0 0 100%;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always}.hsw .hs .spread{width:86%;margin:0}
 .hdots{display:flex;justify-content:center;gap:6px;margin:-22px 0 0;position:relative;height:22px}.hdots i{width:6px;height:6px;border-radius:50%;background:rgba(18,21,27,.2);transition:all .2s}.hdots i.on{background:var(--ink);width:16px;border-radius:3px}
+.tab[data-t="me"]{background:#0E0F11;color:#fff}
+.mhero{position:relative;margin:calc(-1 * (var(--st) + 12px)) -20px 0;padding:calc(var(--st) + 10px) 20px 26px;text-align:center;overflow:hidden}
+.mbg{position:absolute;inset:-30px;background:url(img/tr-4-0.webp) center/cover;filter:blur(14px) saturate(1.2) brightness(.55)}.mbg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,15,17,.15),rgba(14,15,17,.2) 50%,#0E0F11 96%)}
+.mhero>*:not(.mbg){position:relative}
+.mtop{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}.mtop b{font-size:16px;font-weight:600;opacity:.9}
+.mtop button{width:44px;height:44px;border-radius:50%;border:0;color:#fff;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);display:grid;place-items:center;cursor:pointer}
+.mava{width:108px;height:108px;margin:34px auto 0;border-radius:50%;background:linear-gradient(140deg,#F2D25C,#EBC1CC 55%,#9DB7E8);display:grid;place-items:center;box-shadow:0 0 0 4px rgba(255,255,255,.16),0 18px 40px rgba(0,0,0,.4)}
+.mava span{font-size:46px;font-weight:700;color:#111}.mava>.coin{position:absolute;right:-4px;bottom:0;transform:scale(.9)}
+.mhero h2{font-size:28px;font-weight:700;margin-top:16px;letter-spacing:-.01em}
+.mtags{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}.mtags span{font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.mst{display:flex;justify-content:center;gap:34px;margin-top:22px}.mst b{display:block;font-size:26px;font-weight:700;line-height:1.1}.mst span{font-size:13px;color:rgba(255,255,255,.55)}
+.mcard{border-radius:24px;padding:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);cursor:pointer}
+.mcard .r{display:flex;justify-content:space-between;align-items:center}.mcard .r b{font-size:17px;font-weight:600}
+.mbar{height:8px;border-radius:999px;background:rgba(255,255,255,.1);margin-top:14px;overflow:hidden}.mbar i{display:block;height:100%;width:35%;border-radius:999px;background:#5BD08A}
+.mcard p{font-size:13px;color:rgba(255,255,255,.55);margin-top:12px}
+.tab[data-t="me"] .sec b{color:#fff}.tab[data-t="me"] .list{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.tab[data-t="me"] .li{border-color:rgba(255,255,255,.08)}.tab[data-t="me"] .li .t b{color:#fff}.tab[data-t="me"] .li .t span,.tab[data-t="me"] .li .ch{color:rgba(255,255,255,.5)}
+.tab[data-t="me"] .li .ic{background:rgba(255,255,255,.1);color:#fff}.tab[data-t="me"] .demo{color:rgba(255,255,255,.6)}
 </style>
 </head>
 <body>
@@ -1316,10 +1334,15 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 
   <!-- ===== ПРОФИЛЬ ===== -->
   <div class="tab scroll" data-t="me">
-   <div class="hrow"><div class="logo">pic<span class="it">Pac</span></div><button class="cbtn" onclick="openSett('set')" aria-label="Настройки"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
-   <div class="who"><div class="ava">И</div><div><b>Ирина</b><span>+375 29 ••• •• 67</span></div></div>
-   <div class="pkbig"><div class="n"><span class="coin big"><i>P</i></span><div><b class="pkn">350</b><span>пиков ≈ <span id="pkByn">35,00</span> BYN</span></div></div>
-    <p>Пики — бонусные баллы picPac. Спишем до 30% стоимости альбома при оплате.</p></div>
+   <div class="mhero"><div class="mbg"></div>
+    <div class="mtop"><span></span><b>picPac</b><button onclick="openSett('set')" aria-label="Настройки"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
+    <div class="mava"><span>И</span><i class="coin"><i>P</i></i></div>
+    <h2>Ирина</h2>
+    <div class="mtags"><span>+375 29 ••• •• 67</span><span id="meTag">Семейный архив</span></div>
+    <div class="mst"><div><b id="meA">0</b><span>альбомов</span></div><div><b id="meS">0</b><span>серий</span></div><div><b class="pkn">350</b><span>пиков</span></div></div>
+   </div>
+   <div class="mcard" onclick="share()"><div class="r"><b><span class="pkn">350</span> пиков ≈ <span id="pkByn">35,00</span> BYN</b><span class="coin"><i>P</i></span></div>
+    <p>Спишем до 30% стоимости альбома при оплате.</p></div>
    <div class="sec"><b>Как получить пики</b></div>
    <div class="list">
     <div class="li" onclick="share()"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M19 8v6M16 11h6"/></svg></span><div class="t"><b>Пригласить друга</b><span>когда друг закажет книгу</span></div><span class="ch">›</span></div>
@@ -2158,6 +2181,8 @@ $("itabs").onclick=e=>{const b=e.target.closest("button");if(b)inTab(b.dataset.p
 $("kinds").innerHTML=["Путешествия","Праздники","Выпускные","Воспоминания","Для компании"].map(k=>{const D=SERDEF[k],C=j=>serCv(k,(D.fan||[])[j]||D.st[0],j,D.ex[j][0],D.ex[j][1],D.ex[j][2]),J=[0,1,2,3,4];const C3=[0,1,2].map(j=>C(j).replace('class="cv','class="cv c'+(j+1))).join(""),P=[2,1,3,0,4];return `<div class="scard" style="background:${D.bg}" onclick="openSerPage('${k}')"><div class="scol">${C3}</div><div class="splus">+</div><b>${k}</b><div class="casc">${J.map(j=>`<u class="${j?"":"on"}" style="--j:${j};--p:${P[j]}">${C(j)}</u>`).join("")}</div><div class="mini">${J.map(j=>`<button class="${j?"":"on"}" data-j="${j}" aria-label="Обложка ${j+1}">${C(j)}</button>`).join("")}</div></div>`}).join("");
 $("kinds").addEventListener("click",e=>{const m=e.target.closest(".mini");if(!m)return;e.stopPropagation();const b=e.target.closest("button");if(!b)return;const c=b.closest(".scard");c.querySelectorAll(".mini button,.casc u").forEach(x=>x.classList.remove("on"));b.classList.add("on");c.querySelectorAll(".casc u")[+b.dataset.j].classList.add("on")},true);
 drawHome();sync();
+function drawMe(){const a=typeof ALBUMS!=="undefined"?ALBUMS:[];$("meA").textContent=a.length;$("meS").textContent=new Set(a.filter(x=>x.ser).map(x=>x.ser)).size}
+document.querySelector('#nav [data-t="me"]').addEventListener("click",drawMe);setTimeout(drawMe,0);
 </script>
 </body>
 </html>
