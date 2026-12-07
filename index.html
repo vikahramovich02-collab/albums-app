@@ -1482,6 +1482,15 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 #dscroll.sib .hsw .hs.ov{padding:calc(var(--st) + 56px) 16px 30px}
 #dscroll.sib .hsw .hs>.cv{width:200px}
 #kinds{zoom:.6;margin-left:-33px!important;margin-right:-33px!important;padding-left:33px!important;padding-right:33px!important;scroll-padding-left:33px}#kinds .scard>b::before{display:none}
+#splash .spb{display:none}
+#splash .fan .whr u{animation:none;opacity:1}
+#splash .whl{animation:whin 1.9s cubic-bezier(.16,.84,.3,1) both,whfade .45s ease-out both}
+@keyframes whfade{from{opacity:0}to{opacity:1}}
+.cv-mag:has(>.ph[style*="img/gr-"]) .in{background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.12) 34%,transparent 52%,rgba(0,0,0,.78))}
+.cv-mag>.ph[style*="img/gr-"]{background-position:50% 12%!important;background-size:cover}
+.cv-mag>.ph[style*="img/gr-"]{background-position:50% 20cqw!important;background-size:100% auto!important;background-repeat:no-repeat;background-color:#D9D9D9}
+.cv-mag:has(>.ph[style*="img/gr-"]) .ln{display:none}
+.cv-mag:has(>.ph[style*="img/gr-"]) .in{background:linear-gradient(180deg,#1b1c20 0,#1b1c20 17%,rgba(27,28,32,0) 30%,transparent 56%,rgba(0,0,0,.8))}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 </head>
@@ -1873,7 +1882,7 @@ const SPAL=[["#CFE3EE","#D6402B"],["#A9CFA0","#F6F2DF"],["#F2D25C","#D8337A"],["
  SR={kind:"Путешествия",st:"art",ci:0,name:"",y:String(new Date().getFullYear())};
 const pal=(st,i)=>st==="mag"?{c:"#111",c2:MPAL[i%6]}:st==="biz"?{c:BPAL[i%6],c2:"#8CC8F0"}:st==="art"?{c:"#EEE",c2:ARTC[i%6],art:`img/art-${i%6}.webp`}:st==="typ"?{c:"#fff",ti:i%6}:{c:SPAL[i%8][0],c2:SPAL[i%8][1]},palN=st=>st==="ser"||st==="ser2"?8:6;
 const sdot=(k,x)=>{const e=SERDEF[k].ex[0];return `<i class="sdot">${serCv(k,x,0,e[0],e[1],e[2])}</i>`};
-const serCv=(k,st,i,t,y,p)=>{const D=SERDEF[k],m=/^img\/tr-(\d)-/.exec(p),G=m?[1,2,3,4].map(n=>`img/tr-${m[1]}-${n}.webp`):[...new Set(D.ex.map(e=>e[2]))].filter(x=>x!==p);return cv({...TPL.find(x=>x.id===STT[st]),style:st,...(D.x||{}),...pal(st,i),t1:t,y,date:y,photo:p,grid:G})};
+const serCv=(k,st,i,t,y,p)=>{if(k==="Выпускные"&&st==="mag")p=`img/gr-${[0,1,7,3,6,5][i%6]}.webp`;const D=SERDEF[k],m=/^img\/tr-(\d)-/.exec(p),G=m?[1,2,3,4].map(n=>`img/tr-${m[1]}-${n}.webp`):[...new Set(D.ex.map(e=>e[2]))].filter(x=>x!==p);return cv({...TPL.find(x=>x.id===STT[st]),style:st,...(D.x||{}),...pal(st,i),t1:t,y,date:y,photo:p,grid:G})};
 const serOf=k=>ALBUMS.filter(a=>a.ser===k),kst=k=>{const l=serOf(k),D=SERDEF[k];return l.length?l[0].cvs:D.st.includes(SR.st)?SR.st:D.st[0]},plA=n=>`${n} ${n===1?"альбом":n<5?"альбома":"альбомов"}`;
 const acv=a=>cv({style:a.cvs,c:a.c,c2:a.c2,y:a.y,date:a.y,grid:a.grid,hl:a.hl,sb:a.sb,l:a.l,k:a.k,art:a.art},{title:a.title,photo:IMG(a.cov||a.photos[0])});
 function drawSeries(){const ks=[...new Set(ALBUMS.map(a=>a.ser).filter(k=>k&&SERDEF[k]))];
