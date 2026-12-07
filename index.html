@@ -1117,6 +1117,13 @@ h1{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.02em;line
 form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;color:var(--ink);cursor:pointer;padding:0}
 .ask button.go{background:var(--ink);color:#fff}.ask input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:0}.ask input::placeholder{color:var(--mut)}
 #heroCv{touch-action:pan-y;cursor:grab}
+#tools button{flex:1 0 64px}
+#msh .hn{font-size:13px;color:var(--mut);margin:8px 2px 0;line-height:1.35}
+.f0{margin:14px 0 4px}.f0>b{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:8px}
+#fmt0{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}#fmt0::-webkit-scrollbar{display:none}
+#fmt0 button{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 12px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--soft2);font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+#fmt0 button.sel{box-shadow:inset 0 0 0 2px var(--ink)}#fmt0 i{display:block;border:1.500px solid currentColor;border-left-width:3px;border-radius:2px;opacity:.5}#fmt0 .sel i{opacity:1}
+.tar.off{opacity:.45}
 </style>
 </head>
 <body>
@@ -1245,6 +1252,7 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
      <div class="kick rv">Шаг 1 из 4</div>
      <h1 class="rv">Выберите шаблон</h1>
      <div class="sub rv">Соберём его на ваших фото. Потом любую страницу можно поправить.</div>
+     <div class="f0 rv"><b>Формат, см</b><div id="fmt0"></div></div>
      <input class="tsearch rv" id="fq" type="search" placeholder="Найти шаблон" autocomplete="off">
      <div class="fch rv" id="fcat"><button data-c="all">Все</button><button data-c="Свадебные">Свадебные</button><button data-c="Школьные">Школьные</button><button data-c="Семейные">Семейные</button><button data-c="Путешествия">Путешествия</button><button data-c="fav">Избранное</button></div>
      <button class="aigo rv" id="aiGo"><u><i style="background-image:url(img/bn-1.webp)"></i><i style="background-image:url(img/bn-3.webp)"></i><i style="background-image:url(img/bn-2.webp)"></i></u><div><b>Собрать с ИИ</b><span>Загрузите фото, разложим за пару минут</span></div><em><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></button>
@@ -1255,7 +1263,6 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
     <section class="scr" data-s="1">
      <div class="kick rv">Шаг 2 из 4</div>
      <h1 class="rv">Добавьте <span class="it">фото</span></h1>
-     <div class="sub rv">Хватит и 20. Порядок и раскладку сделаем сами, поправить можно потом.</div>
      <label class="drop rv"><input type="file" id="file" accept="image/*" multiple hidden>
       <div class="stack" id="stack"></div>
       <span class="pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Выбрать из галереи</span>
@@ -1263,7 +1270,6 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
      <div class="rv" style="text-align:center"><button class="demo" id="demo">Взять 12 фото для примера</button></div>
      <div class="qrow rv" style="margin:18px 0 4px"><b>Разворотов<small id="spnNote"></small></b><div class="qty" id="spnQ"><button data-d="-1" aria-label="Меньше разворотов">−</button><b id="spnN">0</b><button data-d="1" aria-label="Больше разворотов">+</button></div></div>
      <div class="rv" style="text-align:center;margin-top:10px"><button class="demo" id="together">Собрать вместе с друзьями</button></div>
-     <div class="skipn rv">Фото можно не загружать сейчас. Соберём шаблон с пустыми местами, а фото добавите в редакторе.</div>
      <div class="sec" id="count" style="display:none"><b>Ваши фото</b><span id="cnt">0</span></div>
      <div id="selHint" style="display:none">Отметьте фото, которые хотите удалить</div>
      <div class="check" id="check"></div>
@@ -1307,8 +1313,6 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
      <div class="check" id="fit"></div>
      <div class="pre rv" id="pre"></div>
      <div class="tariffs rv" id="tariffs"></div>
-     <div class="sec rv"><b>Формат, см</b></div>
-     <div class="chips rv" id="formats"></div>
      <div id="lamBox"><div class="sec rv"><b>Ламинация страниц</b></div><div class="chips rv" id="lams"></div></div>
      <div class="qrow rv"><b>Разворотов<small id="spNote"></small></b><div class="qty" id="spq"><button data-d="-1" aria-label="Меньше разворотов">−</button><b id="spN">0</b><button data-d="1" aria-label="Больше разворотов">+</button></div></div>
      <div class="qrow rv"><b>Количество</b><div class="qty" id="qty"><button data-d="-1" aria-label="Меньше">−</button><b id="qtyN">1</b><button data-d="1" aria-label="Больше">+</button></div></div>
@@ -1486,7 +1490,7 @@ $("themes").onclick=e=>{const b=e.target.closest(".theme");if(b)pickTheme(+b.dat
 $("title").oninput=sync;$("title").onkeydown=e=>{if(e.key==="Enter"&&canNext())next()};$("go1").onclick=()=>canNext()&&next();
 function resetFlow(){S.askT="";S.split=0;TQ="";$("fq").value="";S.spn=null;S.ai=false;S.cp=null;S.ex={};S.promo="";S.acc={};S.fewOk=false;$("promoIn").value="";Object.assign(S,{step:0,title:"",theme:null,photos:[],book:"classic",fmt:"20×20",deliv:0,usePk:true,draft:null,tpl:null,style:null,cov:null,sp:null,spSig:"",lay:"air",rt:true,bw:false});$("done").classList.remove("on");PAN=null;EK=null;OBT=null;FID=null;S.tx=null;S.ct=null;S.bk=null;S.qty=1;S.lam=0;S.appr=false;$("appr").classList.remove("on");for(const k in PF)delete PF[k];$("fin").classList.remove("open");$("title").value="";document.querySelectorAll("#themes .theme").forEach(t=>t.classList.remove("sel"));drawPhotos();document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on","left"));document.querySelector('.scr[data-s="0"]').classList.add("on");sync()}
 let fcat="all";
-function drawFtpl(){[...$("fcat").children].forEach(b=>b.classList.toggle("on",b.dataset.c===fcat));const R=["3/4","1/1","4/5","3/4","5/6","1/1"];
+function drawFtpl(){drawFmt0();[...$("fcat").children].forEach(b=>b.classList.toggle("on",b.dataset.c===fcat));const R=["3/4","1/1","4/5","3/4","5/6","1/1"];
  $("ftpl").innerHTML=TPL.filter(t=>(fcat==="fav"?FAV.has(t.id):fcat==="all"||t.cat===fcat)&&tq(t)).map((t,i)=>`<div class="pin ${S.tpl===t.id?"sel":""}" data-id="${t.id}"><div class="pbx" style="aspect-ratio:${R[i%6]}">${cv(t)}${HRT(t.id)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${STYN[t.style]}</span>${t.dz?'<em class="dzb" style="font-style:normal">оформлены развороты</em>':""}</div>`).join("")}
 function pickTpl(id){const t=TPL.find(x=>x.id===id);S.tpl=id;S.style=null;S.bw=!!t.bw;S.theme=CATI[t.cat];$("title").value=S.askT||t.t1.replace(/,$/,"");document.querySelectorAll("#ftpl .pin").forEach(p=>p.classList.toggle("sel",p.dataset.id===id));sync()}
 $("fcat").onclick=e=>{const b=e.target.closest("button");if(!b)return;fcat=b.dataset.c;drawFtpl()};
@@ -1536,10 +1540,8 @@ function bookPrice(b){const p=pages(b);return b.price+Math.max(0,(p-b.base)/2)*b
 function drawBooks(){const B=BOOKS.find(b=>b.id===S.book);
  const T=curTpl(),o=cvOpts();$("heroCv").innerHTML=cv(T,o);
  $("pg").textContent=`${pages(B)} стр. · ${S.photos.length} фото`;
- $("tariffs").innerHTML=BOOKS.map(b=>`<div class="tar ${S.book===b.id?"sel":""}" data-id="${b.id}"><div class="nm"><b>${b.name}</b>${sale(b)?`<em class="tag sale">−${SALE.by[b.id]}% по ${SALE.till}</em>`:b.hit?'<em class="tag">чаще берут</em>':""}<span>${b.note}</span></div><div class="pr">${sale(b)?`<s>${byn(bookPrice(b))}</s>`:""}${byn(bookPrice(b)*(1-sale(b)))}<small>${pages(b)} стр.</small></div></div>`).join("");
+ $("tariffs").innerHTML=BOOKS.map(b=>`<div class="tar ${S.book===b.id?"sel":""} ${b.fmts.includes(S.fmt)?"":"off"}" data-id="${b.id}"><div class="nm"><b>${b.name}</b>${sale(b)?`<em class="tag sale">−${SALE.by[b.id]}% по ${SALE.till}</em>`:b.hit?'<em class="tag">чаще берут</em>':""}<span>${b.fmts.includes(S.fmt)?b.note:"нет формата "+S.fmt}</span></div><div class="pr">${sale(b)?`<s>${byn(bookPrice(b))}</s>`:""}${byn(bookPrice(b)*(1-sale(b)))}<small>${pages(b)} стр.</small></div></div>`).join("");
  {const f=fillInfo(B);$("fit").innerHTML=f.empty?`<div class="w"><i>!</i><span>В макете ${f.have} стр., а в ${B.name} минимум ${f.need}. ${f.empty} стр. пока пустые.<br><button class="lnk" data-a="st">Растянуть макет на ${f.need} стр.</button> · <button class="lnk" data-a="add">Добавить фото</button></span></div>`:`<div><i>✓</i><span>Макет заполнен: ${f.need} стр. и обложка</span></div>`}
- if(!B.fmts.includes(S.fmt))S.fmt=B.fmts[0];
- $("formats").innerHTML=B.fmts.map(f=>{const [w,h]=f.split("×").map(Number),k=36/Math.max(w,h);return `<button class="chip ${f===S.fmt?"sel":""}" data-f="${f}"><i style="width:${Math.round(w*k)}px;height:${Math.round(h*k)}px"></i>${f}</button>`}).join("");
  if(S.sp){$("spN").textContent=S.sp.length;$("spNote").textContent=`${S.sp.length*2} стр. · в ${B.name} от ${B.min/2} до ${B.max/2}`}
  $("lamBox").style.display=B.id==="classic"?"":"none";$("lams").innerHTML=LAMS.map((n,i)=>`<button class="chip ${i===S.lam?"sel":""}" data-i="${i}">${n}</button>`).join("");
  drawPre();if(S.photos.some(p=>p&&!PI[p]))scan().then(()=>{if(S.step===3)drawPre()});$("qtyN").textContent=S.qty;$("qty").querySelector('[data-d="-1"]').disabled=S.qty<2;drawDeliv()}
@@ -1549,8 +1551,11 @@ $("spq").onclick=e=>{const b=e.target.closest("button");if(!b||!S.sp)return;cons
  else{if(n<2||n*2<=B.min){toast(`В ${B.name} минимум ${B.min/2} разворотов`);return}if(S.sp[n-1].ph.some(Boolean)){toast("На последнем развороте есть фото. Уберите его в редакторе");return}S.sp.pop()}
  S.spSig=sig();drawBooks();sync()};
 $("qty").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;S.qty=Math.max(1,Math.min(20,S.qty+ +b.dataset.d));drawBooks();sync()};
-$("tariffs").onclick=e=>{const t=e.target.closest(".tar");if(!t)return;S.book=t.dataset.id;drawBooks();sync()};
-$("formats").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;S.fmt=c.dataset.f;drawBooks();sync()};
+$("tariffs").onclick=e=>{const t=e.target.closest(".tar");if(!t)return;if(t.classList.contains("off")){toast("В этом тарифе нет формата "+S.fmt);return}S.book=t.dataset.id;drawBooks();sync()};
+const FMTS=["20×20","21×30","25×25","26×26","30×20","30×30"];
+function drawFmt0(){$("fmt0").innerHTML=FMTS.map(f=>{const [w,h]=f.split("×").map(Number),k=30/Math.max(w,h);return `<button class="${f===S.fmt?"sel":""}" data-f="${f}"><i style="width:${Math.round(w*k)}px;height:${Math.round(h*k)}px"></i>${f}</button>`}).join("")}
+$("fmt0").onclick=e=>{const c=e.target.closest("button");if(!c)return;S.fmt=c.dataset.f;fitBook();drawFmt0()};
+function fitBook(){if(!BOOKS.find(b=>b.id===S.book).fmts.includes(S.fmt))S.book=(BOOKS.find(b=>b.hit&&b.fmts.includes(S.fmt))||BOOKS.find(b=>b.fmts.includes(S.fmt))).id}
 const PROMO={PICPAC10:.10},EXTRA={gift:["Подарочная упаковка",4.90],rush:["Срочное изготовление","за 1 день вместо 3",12]};
 function calc(){const B=BOOKS.find(b=>b.id===S.book),full=bookPrice(B)*S.qty,g0=full*(1-sale(B)),X=S.ex||{},pr=S.promo?g0*PROMO[S.promo]:0,goods=g0-pr,d=DELIV[S.deliv];const ship=d[3]&&goods>=d[3]?0:d[2],ex=(X.gift?4.90:0)+(X.rush?12:0);
  const pkMoney=S.usePk?Math.min(PIK*PIK_VALUE,goods*PIK_SHARE):0;const pkUsed=Math.round(pkMoney/PIK_VALUE);return{B,full,g0,pr,ex,goods,ship,pkMoney,pkUsed,total:goods+ship-pkMoney+ex}}
@@ -1903,8 +1908,8 @@ const AIOV=$("flow").appendChild(Object.assign(document.createElement("div"),{id
 $("aiGo").onclick=()=>{setTimeout(drawSpn,0);const m={"Свадебные":"w0","Школьные":"s0","Семейные":"f0","Путешествия":"t0"};pickTpl(m[fcat]||"w0");S.ai=true;go(1)};
 const MSH=$("flow").parentNode.appendChild(Object.assign(document.createElement("div"),{id:"msh"}));
 function msh(h,full){MSH.innerHTML=`<div class="bx ${full?"full":""}">${h}</div>`;MSH.classList.add("on")}const mshX=()=>MSH.classList.remove("on");
-const AQ={ph:"best",size:"auto",dec:1},AQQ=[["ph","Какие фото взять",[["best","Лучшие"],["all","Все"]]],["size","Размер фото",[["auto","Как в шаблоне"],["air","Крупно"],["col","Много мелких"]]],["dec","Украшения",[[1,"Как в шаблоне"],[0,"Без украшений"]]]];
-function aiAsk(){msh(`<div class="hd"><b>Какой будет альбом</b><button data-x aria-label="Закрыть">×</button></div><p class="sb">${S.photos.length} фото · всё можно поменять потом</p>${AQQ.map(([k,n,o])=>`<small>${n}</small><div class="ch" data-q="${k}">${o.map(([v,t])=>`<button data-v="${v}" class="${String(AQ[k])===String(v)?"on":""}">${t}</button>`).join("")}</div>`).join("")}<button class="pill big" data-a="aigo">Собрать альбом</button><button class="lnk mid" data-a="aiauto">Пусть решит ИИ</button>`)}
+const AQ={ph:"best",size:"auto",dec:1},AQQ=[["ph","Какие фото взять",[["best","Лучшие","Тёмные, размытые и дубли отложим. Покажем их, сможете вернуть"],["all","Все","Возьмём все фото, ничего не откладываем"]]],["size","Фото на странице",[["auto","Вперемешку","Крупные и мелкие фото чередуются"],["air","Крупно","По одному фото на страницу"],["col","Коллажи","По несколько фото на страницу"]]],["dec","Оформление",[[1,"С украшениями","Фоны, рамки и надписи на страницах"],[0,"Только фото","Чистые страницы без украшений"]]]];
+function aiAsk(){msh(`<div class="hd"><b>Как собрать альбом</b><button data-x aria-label="Закрыть">×</button></div><p class="sb">${S.photos.length} фото · три вопроса, потом всё можно поменять в редакторе</p>${AQQ.map(([k,n,o])=>`<small>${n}</small><div class="ch" data-q="${k}">${o.map(([v,t])=>`<button data-v="${v}" class="${String(AQ[k])===String(v)?"on":""}">${t}</button>`).join("")}</div><p class="hn">${o.find(([v])=>String(AQ[k])===String(v))[2]}</p>`).join("")}<button class="pill big" data-a="aigo">Собрать альбом</button><button class="lnk mid" data-a="aiauto">Пусть решит ИИ</button>`)}
 function fewSheet(){const n=S.photos.length,e=Math.ceil(n/2),B=BOOKS.find(b=>b.id===S.book),P=BOOKS.find(b=>b.id==="premium");
  msh(`<div class="hd"><b>Фото маловато</b><button data-x aria-label="Закрыть">×</button></div><p class="sb">${n} фото хватит примерно на ${e} разворотов из ${spn()}. Остальные останутся с пустыми местами.</p><button class="opt" data-a="fadd"><b>Добавить ещё фото</b><span>Из галереи</span></button><button class="opt" data-a="fgo"><b>Собрать как есть</b><span>Пустые места заполните позже в редакторе</span></button>${B.id!=="premium"&&e*2>=P.min?`<button class="opt" data-a="fprem"><b>Взять Premium</b><span>В нём от ${P.min/2} разворотов · от ${byn(P.price*(1-sale(P)))}</span></button>`:""}`)}
 let REJ={};
