@@ -1536,6 +1536,10 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .scard .kwall{grid-template-columns:repeat(5,1fr);gap:5px;left:-8%;width:116%;top:-70px;transform:rotate(-4deg)}
 .scard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.72));pointer-events:none}
 .scard>b{position:relative;z-index:3;width:auto;color:#fff;font-size:34px;font-weight:700;padding:0 0 22px 28px;letter-spacing:-.02em}
+#splash{justify-content:flex-start;padding-top:calc(var(--st,47px) + 34px)}
+#splash .spt{font-size:26px}
+#splash .sph{font-size:27px;padding:0 20px;line-height:1.12;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-align:center;margin-top:44px;animation:spin0 .7s .3s both}
+#splash .fan{margin-top:54px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 </head>
@@ -1633,7 +1637,7 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
    <div class="pad"></div></div>
   </div>
 
-  <div id="splash"><div class="spt">pic<span class="it">Pac</span></div><div class="fan" id="spFan"></div><div class="spb">Альбомы из ваших фото</div></div>
+  <div id="splash"><div class="spt">pic<span class="it">Pac</span></div><div class="sph">Соберите свой журнал<br>в 2 клика</div><div class="fan" id="spFan"></div><div class="spb">Альбомы из ваших фото</div></div>
   <div class="dock">
    <nav id="nav">
     <button class="on" data-t="home" aria-label="Главная"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.3 3.3a1 1 0 0 1 1.4 0l7.5 7A2 2 0 0 1 21 11.8V19a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2v-7.2a2 2 0 0 1 .8-1.5z"/></svg></button>
