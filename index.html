@@ -1265,9 +1265,16 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .mcard .r{display:flex;justify-content:space-between;align-items:center}.mcard .r b{font-size:17px;font-weight:600}
 .mbar{height:8px;border-radius:999px;background:rgba(255,255,255,.1);margin-top:14px;overflow:hidden}.mbar i{display:block;height:100%;width:35%;border-radius:999px;background:#5BD08A}
 .mcard p{font-size:13px;color:rgba(255,255,255,.55);margin-top:12px}
-.tab[data-t="me"] .sec b{color:#fff}.tab[data-t="me"] .list{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.tab[data-t="me"] .li{border-color:rgba(255,255,255,.08)}.tab[data-t="me"] .li .t b{color:#fff}.tab[data-t="me"] .li .t span,.tab[data-t="me"] .li .ch{color:rgba(255,255,255,.5)}
-.tab[data-t="me"] .li .ic{background:rgba(255,255,255,.1);color:#fff}.tab[data-t="me"] .demo{color:rgba(255,255,255,.6)}
+.mcard{margin-bottom:22px}
+.msheet{background:#fff;color:var(--ink);margin:0 -20px;padding:10px 20px 0;border-radius:30px 30px 0 0;min-height:60%}
+.msheet .grab{display:block;width:40px;height:5px;border-radius:3px;background:rgba(18,21,27,.14);margin:0 auto 18px}
+.mtiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mtiles>div{display:flex;align-items:center;gap:12px;cursor:pointer;min-width:0}
+.mtiles b{display:block;font-size:15px;font-weight:600;white-space:nowrap}.mtiles span{font-size:13px;color:var(--mut)}
+.stk{position:relative;width:54px;height:58px;flex:none}.stk i{position:absolute;left:0;bottom:0;display:block}.stk i .cv{width:42px;pointer-events:none}.stk i:first-child:not(:last-child){left:12px;bottom:5px;opacity:.55}
+.mbig{margin-top:22px;cursor:pointer}.mbig .bx{position:relative;border-radius:22px;background:var(--soft);height:300px;display:grid;place-items:center;overflow:hidden}
+.mbig .bx .cv{width:190px;position:relative;z-index:1;transform:translateX(-22px);pointer-events:none}
+.mbig .bx em{position:absolute;right:38px;top:50%;width:190px;height:190px;border-radius:50%;transform:translateY(-50%);background:var(--ink);opacity:.9}
+.mbig>b{display:block;font-size:16px;font-weight:600;margin-top:12px}.mbig>span{font-size:13px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -1343,6 +1350,8 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
    </div>
    <div class="mcard" onclick="share()"><div class="r"><b><span class="pkn">350</span> пиков ≈ <span id="pkByn">35,00</span> BYN</b><span class="coin"><i>P</i></span></div>
     <p>Спишем до 30% стоимости альбома при оплате.</p></div>
+   <div class="msheet"><u class="grab"></u>
+    <div class="mtiles" id="meTiles"></div><div id="meBig"></div>
    <div class="sec"><b>Как получить пики</b></div>
    <div class="list">
     <div class="li" onclick="share()"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M19 8v6M16 11h6"/></svg></span><div class="t"><b>Пригласить друга</b><span>когда друг закажет книгу</span></div><span class="ch">›</span></div>
@@ -1355,7 +1364,7 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
     <div class="li" onclick="openInbox('chat')"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div class="t"><b>Поддержка</b><span>ответим в чате</span></div><span class="ch">›</span></div>
    </div>
    <div style="text-align:center;margin-top:8px"><button class="demo" onclick="showOnb()">Показать знакомство ещё раз</button></div>
-   <div class="pad"></div>
+   <div class="pad"></div></div>
   </div>
 
   <div class="dock">
@@ -2181,7 +2190,10 @@ $("itabs").onclick=e=>{const b=e.target.closest("button");if(b)inTab(b.dataset.p
 $("kinds").innerHTML=["Путешествия","Праздники","Выпускные","Воспоминания","Для компании"].map(k=>{const D=SERDEF[k],C=j=>serCv(k,(D.fan||[])[j]||D.st[0],j,D.ex[j][0],D.ex[j][1],D.ex[j][2]),J=[0,1,2,3,4];const C3=[0,1,2].map(j=>C(j).replace('class="cv','class="cv c'+(j+1))).join(""),P=[2,1,3,0,4];return `<div class="scard" style="background:${D.bg}" onclick="openSerPage('${k}')"><div class="scol">${C3}</div><div class="splus">+</div><b>${k}</b><div class="casc">${J.map(j=>`<u class="${j?"":"on"}" style="--j:${j};--p:${P[j]}">${C(j)}</u>`).join("")}</div><div class="mini">${J.map(j=>`<button class="${j?"":"on"}" data-j="${j}" aria-label="Обложка ${j+1}">${C(j)}</button>`).join("")}</div></div>`}).join("");
 $("kinds").addEventListener("click",e=>{const m=e.target.closest(".mini");if(!m)return;e.stopPropagation();const b=e.target.closest("button");if(!b)return;const c=b.closest(".scard");c.querySelectorAll(".mini button,.casc u").forEach(x=>x.classList.remove("on"));b.classList.add("on");c.querySelectorAll(".casc u")[+b.dataset.j].classList.add("on")},true);
 drawHome();sync();
-function drawMe(){const a=typeof ALBUMS!=="undefined"?ALBUMS:[];$("meA").textContent=a.length;$("meS").textContent=new Set(a.filter(x=>x.ser).map(x=>x.ser)).size}
+function drawMe(){const a=typeof ALBUMS!=="undefined"?ALBUMS:[];$("meA").textContent=a.length;$("meS").textContent=new Set(a.filter(x=>x.ser).map(x=>x.ser)).size;
+ const f=[...FAV].map(id=>TPL.find(t=>t.id===id)).filter(Boolean),st=l=>`<div class="stk">${l.slice(0,2).reverse().map(x=>`<i>${x}</i>`).join("")}</div>`,n=(k,w)=>k+" "+w[k%10===1&&k%100!==11?0:k%10>1&&k%10<5&&(k%100<12||k%100>14)?1:2];
+ $("meTiles").innerHTML=`<div onclick="tab('albums')">${st(a.map(acv))}<div><b>Мои альбомы</b><span>${n(a.length,["альбом","альбома","альбомов"])}</span></div></div><div onclick="tab('tpl')">${st((f.length?f:TPL.slice(0,2)).map(t=>cv(t)))}<div><b>Избранное</b><span>${f.length?n(f.length,["шаблон","шаблона","шаблонов"]):"пока пусто"}</span></div></div>`;
+ const L=a[0];$("meBig").innerHTML=L?`<div class="mbig" onclick="openAlbum(${L.id})"><div class="bx">${acv(L)}<em></em></div><b>${L.title}</b><span>Последний альбом</span></div>`:""}
 document.querySelector('#nav [data-t="me"]').addEventListener("click",drawMe);setTimeout(drawMe,0);
 </script>
 </body>
