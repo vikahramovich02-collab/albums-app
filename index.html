@@ -1378,6 +1378,11 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .dtop{align-items:center;gap:8px}.dtop .cbtn{margin-right:auto}
 .harc{display:none}#kinds{margin-top:0}
 .sec.hsec{display:flex;margin-top:20px;margin-bottom:12px}.sec.hsec b,.sec.hsec span{padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-radius:0}.sec.hsec b{font-size:inherit}
+.tab[data-t="tpl"].ov #tseg{display:none}
+.tlb{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 8px}.tlb:first-child{margin-top:0}
+.sch.tpl2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px}.sch.tpl2::-webkit-scrollbar{display:none}
+.sch.tpl2 button{flex:none;height:44px;padding:0 16px 0 6px;border-radius:999px;background:var(--soft);box-shadow:none;font-size:15px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap}
+.sch.tpl2 .sdot{width:32px;height:32px;margin-right:8px}
 </style>
 </head>
 <body>
@@ -1706,11 +1711,11 @@ const tclick=t=>cv(t).replace('<div class="cv ',`<div onclick="openTpl('${t.id}'
 let FAV=new Set;try{FAV=new Set(JSON.parse(localStorage.getItem("pp_fav")||"[]"))}catch(e){}let TQ="";
 const HRT=id=>`<button class="hrt ${FAV.has(id)?"on":""}" data-fav="${id}" aria-label="В избранное"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.500s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 7.500 2.700c0 5.600-7.500 10.200-7.500 10.200z"/></svg></button>`,tq=t=>!TQ||(t.t1+" "+t.cat+" "+STYN[t.style]).toLowerCase().includes(TQ);
 document.addEventListener("click",e=>{const h=e.target.closest("[data-fav]");if(!h)return;e.stopPropagation();e.preventDefault();const id=h.dataset.fav;FAV.has(id)?FAV.delete(id):FAV.add(id);try{localStorage.setItem("pp_fav",JSON.stringify([...FAV]))}catch(_){}drawTpl();drawFtpl();toast(FAV.has(id)?"Добавили в избранное":"Убрали из избранного")},true);
-function drawTpl(){if(tcat==="ser"){const R=["3/4","1/1","4/5","3/4","5/6","1/1"],L=Object.keys(SERDEF).flatMap(k=>SERDEF[k].st.slice(0,2).map((st,j)=>[k,st,j]));
+function drawTpl(){document.querySelector('.tab[data-t="tpl"]').classList.toggle("ov",tcat==="all"&&!TQ);if(tcat==="ser"){const R=["3/4","1/1","4/5","3/4","5/6","1/1"],L=Object.keys(SERDEF).flatMap(k=>SERDEF[k].st.slice(0,2).map((st,j)=>[k,st,j]));
  $("phero").style.backgroundImage=`url(${IMG("mountains")})`;$("pht").textContent="Коллекции альбомов";
  $("tbody").innerHTML=`<p class="sub" style="margin:4px 4px 14px">Один стиль на все альбомы: поездка за поездкой, год за годом. Меняются только название, цвет и фото.</p><div class="pins">${L.map(([k,st,j],i)=>{const e=SERDEF[k].ex[j];return `<div class="pin" onclick="SR.st='${st}';openSerPage('${k}')"><div class="pbx" style="aspect-ratio:${R[i%6]}">${serCv(k,st,j,e[0],e[1],e[2])}</div><b>${k}</b><span>Коллекция · ${STN[st].toLowerCase()}</span></div>`}).join("")}</div>`;return}
  if(tcat==="all"&&!TQ){const K=Object.keys(SERDEF),CT=["Свадебные","Школьные","Семейные","Путешествия","Журналы","Корпоративные"],go=c=>`$('tseg').querySelector('[data-c=&quot;${c}&quot;]').click()`,nm=c=>c==="Корпоративные"?"Для компании":c;
- $("tbody").innerHTML=`<div class="tov"><div class="tqk">${[["ser","Коллекции",serCv(K[1],kst(K[1]),0,...SERDEF[K[1]].ex[0])],...CT.map(c=>[c,nm(c),cv(TPL.find(t=>t.cat===c))])].map(([c,n,h])=>`<div onclick="${go(c)}"><div class="bx">${h}</div><span>${n}</span></div>`).join("")}</div>
+ $("tbody").innerHTML=`<div class="tov"><small class="tlb">Коллекции</small><div class="sch tpl2">${K.map(k=>`<button onclick="openSerPage('${k}')">${sdot(k,kst(k))}${k}</button>`).join("")}</div><small class="tlb">Шаблоны</small><div class="sch tpl2">${CT.map(c=>`<button onclick="${go(c)}"><span class="sdot">${cv(TPL.find(t=>t.cat===c))}</span>${nm(c)}</button>`).join("")}</div>
  <div class="sec"><b>Коллекции альбомов</b><span onclick="${go("ser")}">Все ›</span></div>
  <div class="tbig">${K.map((k,j)=>`<div onclick="openSerPage('${k}')"><div class="wall">${[...Array(12)].map((_,i)=>{const D=SERDEF[k],st=kst(k),q=(i*5+Math.floor(i/3)*2)%6,e=D.ex[q];return serCv(k,st,st==="art"?q:(q+Math.floor(i/3)*3)%palN(st),e[0],e[1],e[2])}).join("")}</div><i>0${j+1}</i><b>${k}</b><span>${SERDEF[k].s.replace(/\.$/,"")}</span><u>+</u></div>`).join("")}</div>
  ${CT.map(c=>{const l=TPL.filter(t=>t.cat===c);return l.length?`<div class="sec"><b>${nm(c)}</b><span onclick="${go(c)}">Все ›</span></div><div class="trow">${l.map(t=>`<div onclick="openTpl('${t.id}')"><div class="bx">${cv(t)}${HRT(t.id)}</div><b>${t.t1.replace(/,$/,"")}</b><span>${STYN[t.style]}</span></div>`).join("")}</div>`:""}).join("")}</div>`;return}
