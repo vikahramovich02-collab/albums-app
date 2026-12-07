@@ -1405,6 +1405,16 @@ form.ask{padding:0 8px}.ask button{flex:none;width:40px;height:40px;border-radiu
 .ty5{background:#F3B9D3;color:#1E9A55}.ty5 b{left:8cqw;top:3cqw;font-family:Unbounded,sans-serif;font-weight:800;font-size:40cqw;line-height:.9;letter-spacing:-.05em}.ty5 em{right:8cqw;top:9cqw;font-weight:600;font-size:4cqw;letter-spacing:.08em;text-transform:uppercase;writing-mode:vertical-rl}.ty5 .p{right:8cqw;bottom:12cqw;width:38cqw;height:30cqw;rotate:4deg;box-shadow:0 1cqw 3cqw rgba(0,0,0,.2)}.ty5 small{left:8cqw;bottom:5cqw}
 .ty3 b,.ty3 em{font-size:9.4cqw}
 .tab[data-t="tpl"].ov{background:linear-gradient(#fff 0 60%,var(--soft) 60%) local}.tblk{padding-bottom:24px;min-height:0}
+#seg{width:auto;overflow-x:auto;scrollbar-width:none;margin:18px -20px 0;padding:0 20px;flex-wrap:nowrap}#seg::-webkit-scrollbar{display:none}
+#seg button{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}#seg button i{font-style:normal;font-size:12px;font-weight:600;color:var(--mut)}
+.aall{display:block!important}.asec{display:flex;align-items:baseline;gap:8px;margin:26px 0 12px}.asec b{font-size:19px;font-weight:600}.asec span{font-size:14px;color:var(--mut)}
+.aall .agrid{margin-top:0}
+.ag .c u{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);height:28px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:12px;font-weight:600;line-height:28px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag .c u.kd{background:var(--ink);color:#fff}.ag .c u.kr{background:#E5484D;color:#fff}.ag .c u.kx{background:rgba(255,255,255,.94);color:var(--mut)}
+.ag .c s{position:absolute;left:10px;right:10px;bottom:10px;height:4px;border-radius:4px;background:rgba(255,255,255,.5);overflow:hidden}.ag .c s i{display:block;height:100%;background:#fff;border-radius:4px}
+.ag em{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--blue,#0064FF);margin-top:3px}
+.ag.off .c{filter:grayscale(1);opacity:.6}
+.abn{background:var(--soft);border-radius:22px;padding:16px;margin-top:14px}.abn b{display:block;font-size:16px;font-weight:600}.abn p{font-size:14px;line-height:1.4;color:var(--mut);margin-top:4px}.abn .pill{width:100%;height:48px;margin-top:12px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 </head>
@@ -2366,6 +2376,40 @@ const ZC=[
 (function(){try{const A=(k,st,q)=>{const e=SERDEF[k].ex[q];return serCv(k,st,q,e[0],e[1],e[2])},L=[[A("Путешествия","art",3),"Путешествия"],[ZC[0],"Праздники"],[A("Путешествия","art",1),"Путешествия"],[ZC[1],"Праздники"],[ZC[2],"Праздники"],[ZC[3],"Праздники"],[A("Путешествия","art",2),"Путешествия"]];
  $("harc").innerHTML=L.map(([h,k],j)=>`<u style="--a:${(j-3)*14}deg;--d:${j*60}ms;z-index:${9-Math.abs(j-3)}" onclick="openSerPage('${k}')">${h}</u>`).join("")}catch(e){}})();
 $("tqIn").oninput=e=>{TQ=e.target.value.trim().toLowerCase();drawTpl()};
+
+/* ---------- Мои альбомы: все сценарии ---------- */
+Object.assign(ALBUMS[0],{when:"черновик · сегодня"});Object.assign(ALBUMS[1],{when:"будет 9 декабря"});Object.assign(ALBUMS[2],{rated:0});
+ALBUMS.push(
+ {id:11,title:"Новый год дома",photos:["newyear","family","baby","dacha"],status:"draft",pct:100,pay:1,cvs:"classic",date:"декабрь 2026",book:"Classic 20×20",when:"макет готов"},
+ {id:12,title:"Тимбилдинг",photos:["img/co-2.webp","img/co-0.webp","img/co-1.webp","img/co-4.webp"],status:"draft",pct:40,co:[3,5],cvs:"day",date:"2026",book:"Lite 20×20",when:"фото прислали 3 из 5"},
+ {id:13,title:"Грузия 2023",photos:["img/tr-3-0.webp","img/tr-3-1.webp","img/tr-3-2.webp","img/tr-3-3.webp"],status:"work",stage:0,cvs:"full",date:"2023",book:"Classic 20×20",no:"48 302",when:"проверяем макет"},
+ {id:14,title:"Стамбул 2024",photos:["img/tr-2-0.webp","img/tr-2-1.webp","img/tr-2-2.webp","img/tr-2-3.webp"],status:"work",stage:4,cvs:"full",date:"2024",book:"Lite 20×20",no:"48 177",when:"приедет 9 декабря"},
+ {id:15,title:"Матвею 1 год",photos:["matvey","baby","family","peony"],status:"work",stage:5,cvs:"classic",date:"2026",book:"Premium 25×25",no:"48 051",when:"хранится до 14 декабря"},
+ {id:16,title:"Байкал 2022",photos:["img/tr-4-0.webp","img/tr-4-1.webp","img/tr-4-2.webp","img/tr-4-3.webp"],status:"work",stage:2,issue:1,cvs:"full",date:"2022",book:"Classic 20×20",no:"47 960",when:"ответим сегодня"},
+ {id:17,title:"Париж 2021",photos:["img/tr-5-0.webp","img/tr-5-1.webp","img/tr-5-2.webp","img/tr-5-3.webp"],status:"done",rated:5,cvs:"full",date:"2021",book:"Classic 20×20",no:"46 120",when:"получен 12 сентября"},
+ {id:18,title:"Дача, лето",photos:["dacha","retro-family","family","peonies"],status:"cancel",stage:0,cvs:"day",date:"2026",book:"Lite 20×20",no:"47 402",when:"деньги вернули 3 ноября"});
+const AIM=p=>/[\/:]/.test(p)?p:IMG(p);
+const AST=a=>a.status==="cancel"?{g:"done",t:"Отменён",k:"x"}:a.issue?{g:"act",t:"Решаем проблему",k:"r",c:"Открыть"}:a.status==="draft"?(a.pay?{g:"act",t:"Ждёт оплаты",k:"d",c:"Оплатить"}:a.co?{g:"act",t:"Собираем фото",k:"d",c:"Напомнить"}:{g:"act",t:`Черновик · ${a.pct}%`,k:"d",c:"Продолжить"}):a.status==="work"?(a.stage>=5?{g:"act",t:"Можно забирать",k:"d",c:"Как забрать"}:{g:"work",t:STAGES[a.stage],k:"w"}):(a.rated?{g:"done",t:"Получен",k:"w",c:"Заказать ещё"}:{g:"done",t:"Оцените альбом",k:"w",c:"+50 пиков"});
+statusText=a=>AST(a).t;
+drawAlbums=function(){const G={act:"Ждут вас",work:"В работе",done:"Готовы"},N=k=>ALBUMS.filter(a=>AST(a).g===k).length;
+ $("seg").innerHTML=[["all","Все",ALBUMS.length],["act",G.act,N("act")],["work",G.work,N("work")],["done",G.done,N("done")]].map(([f,t,n])=>`<button class="${filt===f?"on":""}" data-f="${f}">${t}<i>${n}</i></button>`).join("");
+ const card=a=>{const s=AST(a),pr=a.status==="draft"?a.pct:a.status==="work"?Math.round((a.stage+1)/STAGES.length*100):0;return `<div class="ag ${a.status==="cancel"?"off":""}" onclick="openAlbum(${a.id})"><div class="c" style="background-image:url(${AIM(a.photos[0])})"><u class="k${s.k}">${s.t}</u>${pr&&a.status!=="cancel"?`<s><i style="width:${pr}%"></i></s>`:""}</div><b>${a.title}</b><span>${a.when}</span>${s.c?`<em>${s.c} ›</em>`:""}</div>`},
+ NEW=`<div class="ag new" onclick="openFlow()"><div class="c"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></div><b>Новый альбом</b><span>за 4 шага</span></div>`;
+ const sec=(k,first)=>{const l=ALBUMS.filter(a=>AST(a).g===k);return l.length||first?`<div class="asec"><b>${G[k]}</b><span>${l.length}</span></div><div class="agrid">${first?NEW:""}${l.map(card).join("")}</div>`:""};
+ const g=$("agrid");g.className="aall";
+ if(filt==="all")g.innerHTML=sec("act",1)+sec("work")+sec("done");
+ else{const l=ALBUMS.filter(a=>AST(a).g===filt);g.innerHTML=l.length?`<div class="agrid" style="margin-top:18px">${l.map(card).join("")}</div>`:`<div class="tempty"><b>Здесь пока пусто</b><p>${filt==="work"?"Заказанные альбомы появятся здесь, пока мы их печатаем и везём.":filt==="done"?"Полученные альбомы останутся здесь, их можно заказать ещё раз.":"Черновиков и альбомов, которые ждут вас, нет."}</p><button class="pill" onclick="openFlow()">Собрать альбом</button></div>`}};
+{const _o=openAlbum;openAlbum=function(id){_o(id);const a=ALBUMS.find(x=>x.id===id),T=document.querySelector("#dscroll .dtitle");if(!T)return;let h="";
+ const B=(t,d,btn,fn)=>`<div class="abn"><b>${t}</b><p>${d}</p>${btn?`<button class="pill" onclick="${fn}">${btn}</button>`:""}</div>`;
+ if(a.status==="cancel"){document.querySelectorAll("#dscroll .track,#dscroll .track~.pill,#dscroll .track~.lnk").forEach(e=>e.remove());h=B("Заказ отменён",`Деньги вернули на карту 3 ноября. Макет сохранён, его можно заказать снова.`,"Заказать снова",`repeatOrder(${a.id})`)}
+ else if(a.issue)h=B("Решаем проблему","Вы написали: «Задерживается». Мы проверяем заказ на производстве и ответим сегодня.","Открыть обращение",`claim(${a.id})`);
+ else if(a.pay)h=B("Макет готов, ждёт оплаты","Проверьте развороты и оплатите. После оплаты альбом уйдёт в печать.","Перейти к оплате",`repeatOrder(${a.id})`);
+ else if(a.co)h=B(`Фото прислали ${a.co[0]} из ${a.co[1]}`,"Альбом собирается вместе. Напомните остальным или продолжайте без них.","Напомнить",`toast('Напоминание отправили')`);
+ else if(a.status==="work"&&a.stage>=5)h=B("Можно забирать","Пункт выдачи: Минск, пр. Независимости, 58. Хранится до 14 декабря. Покажите номер заказа.","Получил альбом",`toast('Отметили: альбом у вас')`);
+ else if(a.status==="work"&&a.stage===4)h=B("Альбом в пути","Курьер привезёт 9 декабря, с 10:00 до 18:00. Позвонит за час.");
+ if(h)T.insertAdjacentHTML("afterend",h);
+ if(a.pay||a.co){const t=document.querySelector("#dscroll .track");if(a.pay&&t){t.nextElementSibling&&t.nextElementSibling.remove();t.remove()}}}}
+drawAlbums();
 </script>
 </body>
 </html>
